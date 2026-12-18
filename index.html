@@ -84,6 +84,110 @@ pre{background:#0b1017;border:1px solid var(--line);border-radius:11px;
 .ver.off{background:rgba(159,176,204,.12);color:var(--sub)}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--sub);font-size:13.5px;text-align:center}
 @media(max-width:560px){.query-bar{flex-direction:column;align-items:stretch}.field,select{width:100%}}
+
+/* ---- 總覽頁多色升級樣式 ---- */
+.ov-hero-banner{
+  position:relative;overflow:hidden;border-radius:16px;padding:24px 24px 20px;margin-bottom:20px;
+  background:linear-gradient(135deg,rgba(62,166,255,.16) 0%,rgba(52,211,166,.12) 38%,rgba(167,139,250,.14) 72%,rgba(255,180,84,.12) 100%);
+  border:1px solid rgba(130,170,255,.28);
+}
+.ov-hero-banner h2{
+  margin:0 0 6px;font-size:clamp(22px,3.2vw,28px);
+  background:linear-gradient(90deg,#7cc4ff 0%,#5eead4 38%,#c4b5fd 72%,#fcd34d 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.ov-hero-banner .muted{margin:0;color:#c7d4ea}
+.ov-stats{
+  display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));
+  margin-bottom:22px;
+}
+.ov-stat{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px;
+  position:relative;overflow:hidden;transition:transform .18s ease,border-color .18s ease;
+}
+.ov-stat:hover{transform:translateY(-2px)}
+.ov-stat::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+}
+.ov-stat.c-blue::before{background:linear-gradient(180deg,#3ea6ff,#22d3ee)}
+.ov-stat.c-teal::before{background:linear-gradient(180deg,#34d3a6,#10b981)}
+.ov-stat.c-amber::before{background:linear-gradient(180deg,#ffb454,#f97316)}
+.ov-stat.c-violet::before{background:linear-gradient(180deg,#a78bfa,#f472b6)}
+.ov-stat .num-big{font-size:clamp(22px,2.8vw,27px);font-weight:800;line-height:1.2;margin-bottom:4px}
+.ov-stat.c-blue .num-big{color:#60bfff}
+.ov-stat.c-teal .num-big{color:#4de2b8}
+.ov-stat.c-amber .num-big{color:#ffc470}
+.ov-stat.c-violet .num-big{color:#c4b5fd}
+.ov-stat .lbl{font-size:13px;color:var(--sub)}
+
+.ov-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-bottom:24px}
+.ov-card{
+  position:relative;overflow:hidden;border-radius:16px;padding:20px 20px 18px;
+  background:var(--panel);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:10px;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.ov-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.32)}
+.ov-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px}
+.ov-card.t-blue{background:linear-gradient(180deg,rgba(62,166,255,.11) 0%,var(--panel) 48%);border-color:rgba(62,166,255,.32)}
+.ov-card.t-blue::before{background:linear-gradient(90deg,#3ea6ff,#22d3ee)}
+.ov-card.t-teal{background:linear-gradient(180deg,rgba(52,211,166,.11) 0%,var(--panel) 48%);border-color:rgba(52,211,166,.32)}
+.ov-card.t-teal::before{background:linear-gradient(90deg,#34d3a6,#10b981)}
+.ov-card.t-amber{background:linear-gradient(180deg,rgba(255,180,84,.11) 0%,var(--panel) 48%);border-color:rgba(255,180,84,.34)}
+.ov-card.t-amber::before{background:linear-gradient(90deg,#ffb454,#f97316)}
+.ov-card.t-violet{background:linear-gradient(180deg,rgba(167,139,250,.13) 0%,var(--panel) 48%);border-color:rgba(167,139,250,.34)}
+.ov-card.t-violet::before{background:linear-gradient(90deg,#a78bfa,#f472b6)}
+
+.ov-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ov-icon{
+  width:38px;height:38px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;flex-shrink:0;
+}
+.t-blue .ov-icon{background:rgba(62,166,255,.18);color:#7cc4ff;border:1px solid rgba(62,166,255,.35)}
+.t-teal .ov-icon{background:rgba(52,211,166,.18);color:#5eead4;border:1px solid rgba(52,211,166,.35)}
+.t-amber .ov-icon{background:rgba(255,180,84,.18);color:#fcd34d;border:1px solid rgba(255,180,84,.35)}
+.t-violet .ov-icon{background:rgba(167,139,250,.20);color:#d8b4fe;border:1px solid rgba(167,139,250,.38)}
+
+.ov-pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.3px}
+.t-blue .ov-pill{background:rgba(62,166,255,.16);color:#7cc4ff}
+.t-teal .ov-pill{background:rgba(52,211,166,.16);color:#5eead4}
+.t-amber .ov-pill{background:rgba(255,180,84,.16);color:#fcd34d}
+.t-violet .ov-pill{background:rgba(167,139,250,.18);color:#d8b4fe}
+
+.ov-card h4{margin:2px 0 0;font-size:17.5px;color:var(--ink)}
+.ov-card p{margin:0;color:#b8c7df;font-size:14.5px;line-height:1.68;flex:1}
+.ov-jump{
+  align-self:flex-start;margin-top:4px;padding:6px 12px;border-radius:8px;border:none;
+  font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:filter .15s ease,transform .15s ease;
+}
+.ov-jump:hover{filter:brightness(1.12);transform:translateX(2px)}
+.t-blue .ov-jump{background:rgba(62,166,255,.18);color:#8fd0ff}
+.t-teal .ov-jump{background:rgba(52,211,166,.18);color:#76f0cc}
+.t-amber .ov-jump{background:rgba(255,180,84,.18);color:#ffd28e}
+.t-violet .ov-jump{background:rgba(167,139,250,.20);color:#e2ccff}
+
+.ov-flow-box{
+  border-radius:16px;padding:20px 22px;
+  background:linear-gradient(135deg,#131d31 0%,#161c33 50%,#181b2e 100%);
+  border:1px solid var(--line);
+}
+.ov-flow-title{font-size:14.5px;font-weight:700;color:var(--ink);margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.ov-flow-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.ov-step{
+  padding:8px 13px;border-radius:10px;font-size:13.5px;font-weight:600;
+  border:1px solid transparent;line-height:1.35;
+}
+.ov-step span{display:block;font-size:11.5px;font-weight:400;opacity:.85;margin-top:2px}
+.ov-step.s1{background:rgba(62,166,255,.16);color:#8fd0ff;border-color:rgba(62,166,255,.35)}
+.ov-step.s2{background:rgba(34,211,238,.15);color:#67e8f9;border-color:rgba(34,211,238,.35)}
+.ov-step.s3{background:rgba(52,211,166,.15);color:#6ee7b7;border-color:rgba(52,211,166,.35)}
+.ov-step.s4{background:rgba(255,180,84,.15);color:#fcd34d;border-color:rgba(255,180,84,.35)}
+.ov-step.s5{background:rgba(244,114,182,.16);color:#f9a8d4;border-color:rgba(244,114,182,.35)}
+.ov-arrow{color:#7a90b5;font-size:16px;font-weight:700;user-select:none}
+.ov-flow-note{margin:0;color:#b8c7df;font-size:14px;padding-top:12px;border-top:1px dashed var(--line)}
+@media(max-width:640px){.ov-arrow{display:none}.ov-flow-steps{display:grid;grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -110,15 +214,87 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--sub);font-siz
 
   <!-- 總覽 -->
   <section class="panel active" id="overview">
-    <h2>專案地圖</h2>
-    <p class="muted">從「直接用現成的」到「自己蓋一套」，四條主線一目了然。</p>
-    <div class="grid">
-      <div class="card"><h4>1. 開源硬體方案庫</h4><p>立創開源平台沉澱 <b style="color:var(--ink)">5 萬+</b> 開源專案，每個都是「原理圖+PCB+BOM+程式碼」全套；嘉立創 EDA 內建 <b style="color:var(--ink)">140 萬</b> 器件庫並可經 API/CLI 由 AI 直接操作。</p></div>
-      <div class="card"><h4>2. 自行車零件資料庫</h4><p>現成資源用 BikeLab-pedia（相容標準）+ bikegeo（3200+ 车架幾何）；自建核心是把「接口規格」與「版本」兩件事管住。</p></div>
-      <div class="card"><h4>3. 資料庫與 API 架構</h4><p>PostgreSQL 三層表（標準庫→零件庫→BOM 版本控制），配 React 18 + Express + Sequelize，用 JSONB 做相容性查詢。</p></div>
-      <div class="card"><h4>4. Jev 決策模型</h4><p>TypeSafe AI 的「系統一」模型，不生成文字、只輸出帶機率的結構化判斷，三種原語 Noul／Choice／Score，延遲 70–500ms。</p></div>
+    <div class="ov-hero-banner">
+      <h2>專案地圖</h2>
+      <p class="muted">從「直接用現成的」到「自己蓋一套」，四條主線一目了然。</p>
     </div>
-    <div class="callout">一句話串起來：<b>開源平台給方案模板 → 嘉立創 EDA 給器件與即時庫存 → 自建資料庫管規格與版本 → React/Express 做介面 → Jev 做快速判斷決策。</b>這就是華強北那套 AI 系統能自動生成可下單 BOM 的底層邏輯。</div>
+
+    <div class="ov-stats">
+      <div class="ov-stat c-blue">
+        <div class="num-big">5 萬+</div>
+        <div class="lbl">OSHWHub 開源硬體專案</div>
+      </div>
+      <div class="ov-stat c-teal">
+        <div class="num-big">140 萬</div>
+        <div class="lbl">嘉立創 EDA 免費器件庫</div>
+      </div>
+      <div class="ov-stat c-amber">
+        <div class="num-big">3,200+</div>
+        <div class="lbl">bikegeo 車架幾何資料</div>
+      </div>
+      <div class="ov-stat c-violet">
+        <div class="num-big">70–500ms</div>
+        <div class="lbl">Jev 系統一決策延遲</div>
+      </div>
+    </div>
+
+    <div class="ov-grid">
+      <div class="ov-card t-blue">
+        <div class="ov-card-head">
+          <span class="ov-icon">⚡</span>
+          <span class="ov-pill">主線 01 · 硬體方案</span>
+        </div>
+        <h4>開源硬體方案庫</h4>
+        <p>立創開源平台沉澱 <b style="color:#fff">5 萬+</b> 開源專案，每個都是「原理圖+PCB+BOM+程式碼」全套；嘉立創 EDA 內建 <b style="color:#fff">140 萬</b> 器件庫並可經 API/CLI 由 AI 直接操作。</p>
+        <button class="ov-jump" data-jump="oshw">前往開源硬體 →</button>
+      </div>
+
+      <div class="ov-card t-teal">
+        <div class="ov-card-head">
+          <span class="ov-icon">🚲</span>
+          <span class="ov-pill">主線 02 · 零件標準</span>
+        </div>
+        <h4>自行車零件資料庫</h4>
+        <p>現成資源用 BikeLab-pedia（相容標準）+ bikegeo（3200+ 車架幾何）；自建核心是把「接口規格」與「版本」兩件事管住。</p>
+        <button class="ov-jump" data-jump="bike">前往自行車零件 →</button>
+      </div>
+
+      <div class="ov-card t-amber">
+        <div class="ov-card-head">
+          <span class="ov-icon">🗄</span>
+          <span class="ov-pill">主線 03 · 系統架構</span>
+        </div>
+        <h4>資料庫與 API 架構</h4>
+        <p>PostgreSQL 三層表（標準庫→零件庫→BOM 版本控制），配 React 18 + Express + Sequelize，用 JSONB 做相容性查詢。</p>
+        <button class="ov-jump" data-jump="schema">前往資料庫架構 →</button>
+      </div>
+
+      <div class="ov-card t-violet">
+        <div class="ov-card-head">
+          <span class="ov-icon">🧠</span>
+          <span class="ov-pill">主線 04 · AI 決策</span>
+        </div>
+        <h4>Jev 決策模型</h4>
+        <p>TypeSafe AI 的「系統一」模型，不生成文字、只輸出帶機率的結構化判斷，三種原語 Noul／Choice／Score，延遲 70–500ms。</p>
+        <button class="ov-jump" data-jump="jev">前往 Jev 模型 →</button>
+      </div>
+    </div>
+
+    <div class="ov-flow-box">
+      <div class="ov-flow-title">一句話串起來：從想法到可下單 BOM 的底層邏輯</div>
+      <div class="ov-flow-steps">
+        <div class="ov-step s1">1. 開源平台<span>提供方案模板</span></div>
+        <span class="ov-arrow">→</span>
+        <div class="ov-step s2">2. 嘉立創 EDA<span>器件與即時庫存</span></div>
+        <span class="ov-arrow">→</span>
+        <div class="ov-step s3">3. 自建資料庫<span>管規格與版本</span></div>
+        <span class="ov-arrow">→</span>
+        <div class="ov-step s4">4. React / Express<span>視覺化操作介面</span></div>
+        <span class="ov-arrow">→</span>
+        <div class="ov-step s5">5. Jev 決策模型<span>快速判斷與分類</span></div>
+      </div>
+      <p class="ov-flow-note">這就是華強北那套 AI 系統能自動生成可下單 BOM 的完整串接流程；你可以直接點擊上方卡片跳轉各主題，或切換到「<a href="#" class="ov-jump-inline" data-jump="demo" style="color:#6ee7b7;font-weight:600">相容性查詢演示</a>」實際操作看看。</p>
+    </div>
   </section>
 
   <!-- 開源硬體 -->
@@ -294,6 +470,13 @@ btns.forEach(b=>b.addEventListener('click',()=>{
   panels.forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));
   window.scrollTo({top:0,behavior:'smooth'});
 }));
+document.querySelectorAll('[data-jump]').forEach(el=>el.addEventListener('click',e=>{
+  e.preventDefault();
+  const target=el.dataset.jump;
+  const tabBtn=document.querySelector('.tab-btn[data-tab="'+target+'"]');
+  if(tabBtn) tabBtn.click();
+}));
+
 
 /* ---- 範例零件資料 ---- */
 const PARTS=[
