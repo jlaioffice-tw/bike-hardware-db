@@ -314,6 +314,71 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--sub);font-siz
 .an-bike-banner strong{color:#fff;font-size:15px}
 .an-bike-tag{font-size:12px;padding:2px 10px;border-radius:999px;font-weight:700;color:#0b1019}
 
+
+/* ---- 總覽 6 卡片補齊與 3x2 平衡版面 ---- */
+.ov-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ov-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ov-stat{cursor:pointer}
+.ov-stat.c-rose::before{background:linear-gradient(180deg,#f43f5e,#fb7185)}
+.ov-stat.c-cyan::before{background:linear-gradient(180deg,#06b6d4,#38bdf8)}
+.ov-stat.c-rose .num-big{color:#fb7185}
+.ov-stat.c-cyan .num-big{color:#38bdf8}
+
+.ov-card.t-rose{background:linear-gradient(180deg,rgba(244,63,94,.12) 0%,var(--panel) 48%);border-color:rgba(244,63,94,.34)}
+.ov-card.t-rose::before{background:linear-gradient(90deg,#f43f5e,#fb7185)}
+.t-rose .ov-icon{background:rgba(244,63,94,.18);color:#fda4af;border:1px solid rgba(244,63,94,.35)}
+.t-rose .ov-pill{background:rgba(244,63,94,.16);color:#fda4af}
+.t-rose .ov-jump{background:rgba(244,63,94,.18);color:#fecdd3}
+
+.ov-card.t-cyan{background:linear-gradient(180deg,rgba(6,182,212,.12) 0%,var(--panel) 48%);border-color:rgba(6,182,212,.34)}
+.ov-card.t-cyan::before{background:linear-gradient(90deg,#06b6d4,#38bdf8)}
+.t-cyan .ov-icon{background:rgba(6,182,212,.18);color:#67e8f9;border:1px solid rgba(6,182,212,.35)}
+.t-cyan .ov-pill{background:rgba(6,182,212,.16);color:#67e8f9}
+.t-cyan .ov-jump{background:rgba(6,182,212,.18);color:#a5f3fc}
+
+.ov-step.s0{background:rgba(244,63,94,.16);color:#fda4af;border-color:rgba(244,63,94,.35)}
+.ov-step.s6{background:rgba(6,182,212,.16);color:#67e8f9;border-color:rgba(6,182,212,.35)}
+@media(max-width:900px){
+  .ov-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:580px){
+  .ov-stats{grid-template-columns:1fr 1fr}
+  .ov-grid{grid-template-columns:1fr}
+}
+
+
+.ov-card-slot{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ov-card-title-top{
+  margin:0;padding:0 4px;font-size:17.5px;font-weight:800;line-height:1.3;
+  display:flex;align-items:center;gap:8px;
+}
+.ov-card-title-top.t-rose{color:#fb7185}
+.ov-card-title-top.t-blue{color:#60bfff}
+.ov-card-title-top.t-teal{color:#4de2b8}
+.ov-card-title-top.t-amber{color:#ffc470}
+.ov-card-title-top.t-violet{color:#c4b5fd}
+.ov-card-title-top.t-cyan{color:#38bdf8}
+.ov-card-title-top .ov-num-dot{
+  width:22px;height:22px;border-radius:999px;font-size:12px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ov-card-title-top.t-rose .ov-num-dot{background:rgba(244,63,94,.2);color:#fda4af;border:1px solid rgba(244,63,94,.45)}
+.ov-card-title-top.t-blue .ov-num-dot{background:rgba(62,166,255,.2);color:#8fd0ff;border:1px solid rgba(62,166,255,.45)}
+.ov-card-title-top.t-teal .ov-num-dot{background:rgba(52,211,166,.2);color:#76f0cc;border:1px solid rgba(52,211,166,.45)}
+.ov-card-title-top.t-amber .ov-num-dot{background:rgba(255,180,84,.2);color:#ffd28e;border:1px solid rgba(255,180,84,.45)}
+.ov-card-title-top.t-violet .ov-num-dot{background:rgba(167,139,250,.22);color:#e2ccff;border:1px solid rgba(167,139,250,.45)}
+.ov-card-title-top.t-cyan .ov-num-dot{background:rgba(6,182,212,.2);color:#67e8f9;border:1px solid rgba(6,182,212,.45)}
+.ov-card-slot .ov-card{flex:1}
+.ov-step[data-jump]{cursor:pointer;transition:transform .15s ease,filter .15s ease}
+.ov-step[data-jump]:hover{transform:translateY(-2px);filter:brightness(1.12)}
+
+.ov-card-slot .ov-stat{
+  margin:0;border-radius:14px 14px 8px 8px;padding:13px 16px;
+}
+.ov-card-slot .ov-stat .num-big{font-size:clamp(20px,2.4vw,25px);margin-bottom:2px}
+.ov-card-slot .ov-card{border-radius:8px 8px 16px 16px}
+.ov-card-slot .ov-card-title-top{padding:2px 4px 0}
 </style>
 </head>
 <body>
@@ -343,84 +408,123 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--sub);font-siz
   <section class="panel active" id="overview">
     <div class="ov-hero-banner">
       <h2>專案地圖</h2>
-      <p class="muted">從「直接用現成的」到「自己蓋一套」，四條主線一目了然。</p>
-    </div>
-
-    <div class="ov-stats">
-      <div class="ov-stat c-blue">
-        <div class="num-big">5 萬+</div>
-        <div class="lbl">OSHWHub 開源硬體專案</div>
-      </div>
-      <div class="ov-stat c-teal">
-        <div class="num-big">140 萬</div>
-        <div class="lbl">嘉立創 EDA 免費器件庫</div>
-      </div>
-      <div class="ov-stat c-amber">
-        <div class="num-big">3,200+</div>
-        <div class="lbl">bikegeo 車架幾何資料</div>
-      </div>
-      <div class="ov-stat c-violet">
-        <div class="num-big">70–500ms</div>
-        <div class="lbl">Jev 系統一決策延遲</div>
-      </div>
+      <p class="muted">從「整車零件圖解」到「相容性查詢演示」，六大主題頁面一目了然，點擊任一數據卡或主線卡片即可直接跳轉。</p>
     </div>
 
     <div class="ov-grid">
-      <div class="ov-card t-blue">
-        <div class="ov-card-head">
-          <span class="ov-icon">⚡</span>
-          <span class="ov-pill">主線 01 · 硬體方案</span>
+      <div class="ov-card-slot">
+        <div class="ov-stat c-rose" data-jump="anatomy">
+          <div class="num-big">7 種車型</div>
+          <div class="lbl">整車零件圖解（126 處標示）</div>
         </div>
-        <h4>開源硬體方案庫</h4>
-        <p>立創開源平台沉澱 <b style="color:#fff">5 萬+</b> 開源專案，每個都是「原理圖+PCB+BOM+程式碼」全套；嘉立創 EDA 內建 <b style="color:#fff">140 萬</b> 器件庫並可經 API/CLI 由 AI 直接操作。</p>
-        <button class="ov-jump" data-jump="oshw">前往開源硬體 →</button>
+        <h4 class="ov-card-title-top t-rose" data-jump="anatomy" style="cursor:pointer"><span class="ov-num-dot">1</span>整車零件圖解</h4>
+        <div class="ov-card t-rose">
+          <div class="ov-card-head">
+            <span class="ov-icon">🧩</span>
+            <span class="ov-pill">頁面 01 · 整車結構</span>
+          </div>
+          <p>涵蓋公路／礫石、折疊小車、硬尾登山、全避震、電輔、兒童與城市車共 <b style="color:#fff">7 種車種</b>專屬側視圖，內含 <b style="color:#fff">126 個</b>「編號＋中文名稱」互動標示與相容規格。</p>
+          <button type="button" class="ov-jump" data-jump="anatomy">前往整車圖解 →</button>
+        </div>
       </div>
 
-      <div class="ov-card t-teal">
-        <div class="ov-card-head">
-          <span class="ov-icon">🚲</span>
-          <span class="ov-pill">主線 02 · 零件標準</span>
+      <div class="ov-card-slot">
+        <div class="ov-stat c-blue" data-jump="oshw">
+          <div class="num-big">5 萬+</div>
+          <div class="lbl">OSHWHub 開源硬體專案</div>
         </div>
-        <h4>自行車零件資料庫</h4>
-        <p>現成資源用 BikeLab-pedia（相容標準）+ bikegeo（3200+ 車架幾何）；自建核心是把「接口規格」與「版本」兩件事管住。</p>
-        <button class="ov-jump" data-jump="bike">前往自行車零件 →</button>
+        <h4 class="ov-card-title-top t-blue" data-jump="oshw" style="cursor:pointer"><span class="ov-num-dot">2</span>開源硬體方案庫</h4>
+        <div class="ov-card t-blue">
+          <div class="ov-card-head">
+            <span class="ov-icon">⚡</span>
+            <span class="ov-pill">頁面 02 · 硬體方案</span>
+          </div>
+          <p>立創開源平台沉澱 <b style="color:#fff">5 萬+</b> 開源專案，每個都是「原理圖+PCB+BOM+程式碼」全套；嘉立創 EDA 內建 <b style="color:#fff">140 萬</b> 器件庫並可經 API/CLI 由 AI 直接操作。</p>
+          <button type="button" class="ov-jump" data-jump="oshw">前往開源硬體 →</button>
+        </div>
       </div>
 
-      <div class="ov-card t-amber">
-        <div class="ov-card-head">
-          <span class="ov-icon">🗄</span>
-          <span class="ov-pill">主線 03 · 系統架構</span>
+      <div class="ov-card-slot">
+        <div class="ov-stat c-teal" data-jump="bike">
+          <div class="num-big">140 萬</div>
+          <div class="lbl">嘉立創 EDA 免費器件庫</div>
         </div>
-        <h4>資料庫與 API 架構</h4>
-        <p>PostgreSQL 三層表（標準庫→零件庫→BOM 版本控制），配 React 18 + Express + Sequelize，用 JSONB 做相容性查詢。</p>
-        <button class="ov-jump" data-jump="schema">前往資料庫架構 →</button>
+        <h4 class="ov-card-title-top t-teal" data-jump="bike" style="cursor:pointer"><span class="ov-num-dot">3</span>自行車零件資料庫</h4>
+        <div class="ov-card t-teal">
+          <div class="ov-card-head">
+            <span class="ov-icon">🚲</span>
+            <span class="ov-pill">頁面 03 · 零件標準</span>
+          </div>
+          <p>現成資源用 BikeLab-pedia（相容標準）+ bikegeo（3200+ 車架幾何）；自建核心是把「接口規格」與「版本」兩件事管住，並已附 2015 價格表資料稽核。</p>
+          <button type="button" class="ov-jump" data-jump="bike">前往自行車零件 →</button>
+        </div>
       </div>
 
-      <div class="ov-card t-violet">
-        <div class="ov-card-head">
-          <span class="ov-icon">🧠</span>
-          <span class="ov-pill">主線 04 · AI 決策</span>
+      <div class="ov-card-slot">
+        <div class="ov-stat c-amber" data-jump="schema">
+          <div class="num-big">3,200+</div>
+          <div class="lbl">bikegeo 車架幾何資料</div>
         </div>
-        <h4>Jev 決策模型</h4>
-        <p>TypeSafe AI 的「系統一」模型，不生成文字、只輸出帶機率的結構化判斷，三種原語 Noul／Choice／Score，延遲 70–500ms。</p>
-        <button class="ov-jump" data-jump="jev">前往 Jev 模型 →</button>
+        <h4 class="ov-card-title-top t-amber" data-jump="schema" style="cursor:pointer"><span class="ov-num-dot">4</span>資料庫與 API 架構</h4>
+        <div class="ov-card t-amber">
+          <div class="ov-card-head">
+            <span class="ov-icon">🗄</span>
+            <span class="ov-pill">頁面 04 · 系統架構</span>
+          </div>
+          <p>PostgreSQL 三層表（標準庫→零件庫→BOM 版本控制），配 React 18 + Express + Sequelize，用 JSONB 做相容性查詢。</p>
+          <button type="button" class="ov-jump" data-jump="schema">前往資料庫架構 →</button>
+        </div>
+      </div>
+
+      <div class="ov-card-slot">
+        <div class="ov-stat c-violet" data-jump="jev">
+          <div class="num-big">70–500ms</div>
+          <div class="lbl">Jev 系統一決策延遲</div>
+        </div>
+        <h4 class="ov-card-title-top t-violet" data-jump="jev" style="cursor:pointer"><span class="ov-num-dot">5</span>Jev 決策模型</h4>
+        <div class="ov-card t-violet">
+          <div class="ov-card-head">
+            <span class="ov-icon">🧠</span>
+            <span class="ov-pill">頁面 05 · AI 決策</span>
+          </div>
+          <p>TypeSafe AI 的「系統一」模型，不生成文字、只輸出帶機率的結構化判斷，三種原語 Noul／Choice／Score，延遲 70–500ms。</p>
+          <button type="button" class="ov-jump" data-jump="jev">前往 Jev 模型 →</button>
+        </div>
+      </div>
+
+      <div class="ov-card-slot">
+        <div class="ov-stat c-cyan" data-jump="demo">
+          <div class="num-big">185 筆</div>
+          <div class="lbl">相容性查詢演示零件庫</div>
+        </div>
+        <h4 class="ov-card-title-top t-cyan" data-jump="demo" style="cursor:pointer"><span class="ov-num-dot">6</span>相容性查詢演示</h4>
+        <div class="ov-card t-cyan">
+          <div class="ov-card-head">
+            <span class="ov-icon">🔍</span>
+            <span class="ov-pill">頁面 06 · 實作演示</span>
+          </div>
+          <p>模擬 PostgreSQL <code>interface_json @&gt;</code> 包含查詢，已整合 <b style="color:#fff">12 筆</b>示範資料＋<b style="color:#fff">173 筆</b> 2015 價格表精選去重實料，共 <b style="color:#fff">185 筆</b>可即時篩選。</p>
+          <button type="button" class="ov-jump" data-jump="demo">前往查詢演示 →</button>
+        </div>
       </div>
     </div>
 
     <div class="ov-flow-box">
-      <div class="ov-flow-title">一句話串起來：從想法到可下單 BOM 的底層邏輯</div>
+      <div class="ov-flow-title">一句話串起來：六大頁面從「看懂整車」到「可查詢 BOM」的完整流程</div>
       <div class="ov-flow-steps">
-        <div class="ov-step s1">1. 開源平台<span>提供方案模板</span></div>
+        <div class="ov-step s0" data-jump="anatomy">1. 整車零件圖解<span>7 車種部位認識</span></div>
         <span class="ov-arrow">→</span>
-        <div class="ov-step s2">2. 嘉立創 EDA<span>器件與即時庫存</span></div>
+        <div class="ov-step s1" data-jump="oshw">2. 開源平台<span>提供方案模板</span></div>
         <span class="ov-arrow">→</span>
-        <div class="ov-step s3">3. 自建資料庫<span>管規格與版本</span></div>
+        <div class="ov-step s3" data-jump="bike">3. 零件資料庫<span>管規格與版本</span></div>
         <span class="ov-arrow">→</span>
-        <div class="ov-step s4">4. React / Express<span>視覺化操作介面</span></div>
+        <div class="ov-step s4" data-jump="schema">4. 資料庫與 API<span>PostgreSQL + 後端</span></div>
         <span class="ov-arrow">→</span>
-        <div class="ov-step s5">5. Jev 決策模型<span>快速判斷與分類</span></div>
+        <div class="ov-step s5" data-jump="jev">5. Jev 決策模型<span>快速判斷與分類</span></div>
+        <span class="ov-arrow">→</span>
+        <div class="ov-step s6" data-jump="demo">6. 相容性查詢演示<span>185 筆即時篩選</span></div>
       </div>
-      <p class="ov-flow-note">這就是華強北那套 AI 系統能自動生成可下單 BOM 的完整串接流程；你可以直接點擊上方卡片跳轉各主題，或切換到「<a href="#" class="ov-jump-inline" data-jump="demo" style="color:#6ee7b7;font-weight:600">相容性查詢演示</a>」實際操作看看。</p>
+      <p class="ov-flow-note">上方 6 張數據卡、6 張主線卡片與此流程條皆與導覽列一一對應，點擊即可直接切換到對應頁面操作。</p>
     </div>
   </section>
 
@@ -480,6 +584,21 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--sub);font-siz
       </tbody>
     </table></div>
     <div class="callout">鐵律：<b>絕不能原地改寫 BOM。</b>坐墊、外胎、變速手一變，版本號就變，舊版本必須留給已在市場的車——原地改寫後，文件只描述今天的車、服務不了去年的車。</div>
+    <h3>已整合：2015 供應商價格表稽核摘要（All_Price_list_20151008_v6.5.xlsm）</h3>
+    <p class="muted" style="margin-top:-4px">已從原始 <b>11,888</b> 筆資料（84 類、167 家供應商）中去重篩選 <b style="color:#34d3a6">173</b> 筆代表性零件整合進「相容性查詢演示」；以下為偵測到的不符合項目：</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>不符合項目</th><th>筆數</th><th>代表案例／原因</th></tr></thead>
+      <tbody>
+        <tr><td><b style="color:#ffb454">重複料號衝突</b></td><td>2,094 組（多出 6,588 筆）</td><td>違反 UNIQUE(part_number, version)；例：REFERENCE <code>TANDEM</code> 同時用於 FOB Freight 與 Carton_Box</td></tr>
+        <tr><td><b style="color:#ffb454">缺料號／N/A</b></td><td>30 筆</td><td>TRANSART Decal（空白）、FJM/SCB Painting（N/A）、GATES Crank（TBD/N/A）</td></tr>
+        <tr><td><b style="color:#ffb454">缺規格描述</b></td><td>2 筆</td><td>SCB Painting 第 6128、6129 列描述為 <code>N/A</code></td></tr>
+        <tr><td><b style="color:#ffb454">零價格紀錄</b></td><td>1 筆</td><td>SUNRISE 硬叉 <code>HSC70035</code>（第 1197 列）COST$ = 0 NTD</td></tr>
+        <tr><td><b style="color:#ffb454">非實體零件項目</b></td><td>219 筆</td><td>Painting（93）、Decal（73）、Carton_Box（20）、Owner Manual（17）、FOB Freight（11）等</td></tr>
+        <tr><td><b style="color:#ffb454">工作表筆數不一致</b></td><td>+2,921 筆差異</td><td><code>files</code> 總表顯示 8,967 筆，但 <code>PriceList</code> 實際有 11,888 筆</td></tr>
+        <tr><td><b style="color:#ffb454">幣別代碼與舊匯率</b></td><td>938 筆 VAT</td><td>使用非 ISO 代碼 <code>VAT</code>（含稅人民幣），且 GuideLine 為 2015/10 匯率（NTD=29.3）</td></tr>
+        <tr><td><b style="color:#ffb454">缺少結構化欄位</b></td><td>全表 11,888 筆</td><td>缺少 <code>interface_json</code>、<code>version</code>、<code>qty_per_bike</code>、<code>spare_ratio</code>，規格皆為自由文字</td></tr>
+      </tbody>
+    </table></div>
   </section>
 
   <!-- 整車零件圖解 -->
@@ -590,7 +709,7 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
   <!-- 演示 -->
   <section class="panel" id="demo">
     <h2>零件相容性查詢演示</h2>
-    <p class="muted">模擬 <code>interface_json @&gt; {...}</code> 的 JSONB 包含查詢——選一個接口規格，即時筛出相容零件。</p>
+    <p class="muted">模擬 <code>interface_json @&gt; {...}</code> 的 JSONB 包含查詢（已整合示範資料 12 筆＋2015 價格表精選去重實料 <b>173</b> 筆，共 <b>185</b> 筆）——選一個接口規格，即時篩出相容零件。</p>
 
     <div class="query-bar">
       <div class="field">
@@ -622,34 +741,24 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
 /* ---- 頁籤切換 ---- */
 const btns=[...document.querySelectorAll('.tab-btn')];
 const panels=[...document.querySelectorAll('.panel')];
-btns.forEach(b=>b.addEventListener('click',()=>{
-  btns.forEach(x=>x.classList.toggle('active',x===b));
-  panels.forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));
+function switchTab(target){
+  const targetBtn=btns.find(x=>x.dataset.tab===target);
+  const targetPanel=panels.find(p=>p.id===target);
+  if(!targetBtn||!targetPanel) return;
+  btns.forEach(x=>x.classList.toggle('active',x===targetBtn));
+  panels.forEach(p=>p.classList.toggle('active',p===targetPanel));
   window.scrollTo({top:0,behavior:'smooth'});
-}));
+}
+btns.forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 document.querySelectorAll('[data-jump]').forEach(el=>el.addEventListener('click',e=>{
   e.preventDefault();
-  const target=el.dataset.jump;
-  const tabBtn=document.querySelector('.tab-btn[data-tab="'+target+'"]');
-  if(tabBtn) tabBtn.click();
+  e.stopPropagation();
+  switchTab(el.dataset.jump);
 }));
 
 
 /* ---- 範例零件資料 ---- */
-const PARTS=[
- {no:'RD-M8100',name:'後撥 12 速',cat:'後撥',brand:'Shimano',iface:{塔基:'Microspline',速別:'12'},ver:'2.0',active:true,cost:2600},
- {no:'RD-M7100',name:'後撥 11 速',cat:'後撥',brand:'Shimano',iface:{塔基:'HG',速別:'11'},ver:'1.0',active:true,cost:1400},
- {no:'X01-REAR',name:'後撥 12 速',cat:'後撥',brand:'SRAM',iface:{塔基:'XD',速別:'12'},ver:'1.2',active:true,cost:3100},
- {no:'BB-BSA24',name:'五通軸心',cat:'五通',brand:'Shimano',iface:{五通:'BSA',軸徑:'24mm'},ver:'1.0',active:true,cost:900},
- {no:'BB-PF30',name:'五通軸心',cat:'五通',brand:'SRAM',iface:{五通:'PF30',軸徑:'30mm'},ver:'1.0',active:false,cost:1100},
- {no:'BB-T47',name:'五通軸心',cat:'五通',brand:'Wheels Mfg',iface:{五通:'T47',軸徑:'30mm'},ver:'2.0',active:true,cost:1300},
- {no:'WH-BOOST',name:'輪組 29er',cat:'輪組',brand:'DT Swiss',iface:{軸:'Boost148',輪徑:'ETRTO622',剎車:'中鎖'},ver:'1.1',active:true,cost:7800},
- {no:'WH-QR135',name:'輪組 700C',cat:'輪組',brand:'Shimano',iface:{軸:'快拆135',輪徑:'ETRTO622',剎車:'六釘'},ver:'1.0',active:true,cost:4200},
- {no:'RS-M8120',name:'卡鉗 四活塞',cat:'剎車',brand:'Shimano',iface:{剎車:'平裝',轉子:'203'},ver:'1.0',active:true,cost:2900},
- {no:'CR-MAXX',name:'外胎 29x2.4',cat:'外胎',brand:'Maxxis',iface:{輪徑:'ETRTO622',胎寬:'2.4'},ver:'3.0',active:true,cost:1500},
- {no:'CS-M8100',name:'飛輪 10-51T',cat:'飛輪',brand:'Shimano',iface:{塔基:'Microspline',速別:'12'},ver:'1.0',active:true,cost:2300},
- {no:'SET-KIT',name:'傳動套裝',cat:'飛輪',brand:'SRAM',iface:{塔基:'XD',速別:'12'},ver:'1.0',active:false,cost:3600}
-];
+const PARTS=[{"no": "RD-M8100", "name": "後撥 12 速", "cat": "後撥", "brand": "Shimano", "iface": {"塔基": "Microspline", "速別": "12"}, "ver": "2.0", "active": true, "cost": 2600, "src": "示範資料"}, {"no": "RD-M7100", "name": "後撥 11 速", "cat": "後撥", "brand": "Shimano", "iface": {"塔基": "HG", "速別": "11"}, "ver": "1.0", "active": true, "cost": 1400, "src": "示範資料"}, {"no": "X01-REAR", "name": "後撥 12 速", "cat": "後撥", "brand": "SRAM", "iface": {"塔基": "XD", "速別": "12"}, "ver": "1.2", "active": true, "cost": 3100, "src": "示範資料"}, {"no": "BB-BSA24", "name": "五通軸心", "cat": "五通", "brand": "Shimano", "iface": {"五通": "BSA", "軸徑": "24mm"}, "ver": "1.0", "active": true, "cost": 900, "src": "示範資料"}, {"no": "BB-PF30", "name": "五通軸心", "cat": "五通", "brand": "SRAM", "iface": {"五通": "PF30", "軸徑": "30mm"}, "ver": "1.0", "active": false, "cost": 1100, "src": "示範資料"}, {"no": "BB-T47", "name": "五通軸心", "cat": "五通", "brand": "Wheels Mfg", "iface": {"五通": "T47", "軸徑": "30mm"}, "ver": "2.0", "active": true, "cost": 1300, "src": "示範資料"}, {"no": "WH-BOOST", "name": "輪組 29er", "cat": "輪組", "brand": "DT Swiss", "iface": {"軸": "Boost148", "輪徑": "ETRTO622", "剎車": "中鎖"}, "ver": "1.1", "active": true, "cost": 7800, "src": "示範資料"}, {"no": "WH-QR135", "name": "輪組 700C", "cat": "輪組", "brand": "Shimano", "iface": {"軸": "快拆135", "輪徑": "ETRTO622", "剎車": "六釘"}, "ver": "1.0", "active": true, "cost": 4200, "src": "示範資料"}, {"no": "RS-M8120", "name": "卡鉗 四活塞", "cat": "剎車", "brand": "Shimano", "iface": {"剎車": "平裝", "轉子": "203"}, "ver": "1.0", "active": true, "cost": 2900, "src": "示範資料"}, {"no": "CR-MAXX", "name": "外胎 29x2.4", "cat": "外胎", "brand": "Maxxis", "iface": {"輪徑": "ETRTO622", "胎寬": "2.4"}, "ver": "3.0", "active": true, "cost": 1500, "src": "示範資料"}, {"no": "CS-M8100", "name": "飛輪 10-51T", "cat": "飛輪", "brand": "Shimano", "iface": {"塔基": "Microspline", "速別": "12"}, "ver": "1.0", "active": true, "cost": 2300, "src": "示範資料"}, {"no": "SET-KIT", "name": "傳動套裝", "cat": "飛輪", "brand": "SRAM", "iface": {"塔基": "XD", "速別": "12"}, "ver": "1.0", "active": false, "cost": 3600, "src": "示範資料"}, {"no": "132834", "name": "WH FR STANS GRAIL 700 24H DSC CL VZKR", "cat": "輪組", "brand": "NOTUBES", "iface": {"輪徑": "ETRTO622", "剎車": "中鎖"}, "ver": "2015.10", "active": true, "cost": 2707, "usd": 92.4, "curr": "USD", "src": "2015價格表"}, {"no": "132835", "name": "WH RR STANS GRAIL 700 28H DSC CL 11 VZKR", "cat": "輪組", "brand": "NOTUBES", "iface": {"輪徑": "ETRTO622", "剎車": "中鎖"}, "ver": "2015.10", "active": true, "cost": 4061, "usd": 138.6, "curr": "USD", "src": "2015價格表"}, {"no": "CXR 60 ULTIMATE", "name": "CXR 60MM FRONT CARBON CLINCHER WTS MY16 CDALE#", "cat": "輪組", "brand": "MAVIC", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 15494, "usd": 528.8, "curr": "USD", "src": "2015價格表"}, {"no": "CA-6A01", "name": "WHEEL FR FORMULA C ZERO 29 CARBON S-MAX, WHEEL", "cat": "輪組", "brand": "FORMULA", "iface": {"輪徑": "ETRTO622", "軸": "12x142"}, "ver": "2015.10", "active": true, "cost": 8982, "usd": 306.55, "curr": "USD", "src": "2015價格表"}, {"no": "CA-6A40", "name": "27.5\" MTB DISC, 28/28H, SB HUB, SUPERMAX FRONT", "cat": "輪組", "brand": "FORMULA", "iface": {"輪徑": "ETRTO584", "軸": "快拆135"}, "ver": "2015.10", "active": true, "cost": 8982, "usd": 306.55, "curr": "USD", "src": "2015價格表"}, {"no": "CA-6A11", "name": "WHEEL FR FORMULA C ZERO 27 CARBON S-MAX, WHEEL", "cat": "輪組", "brand": "FORMULA", "iface": {"軸": "12x142"}, "ver": "2015.10", "active": true, "cost": 8982, "usd": 306.55, "curr": "USD", "src": "2015價格表"}, {"no": "RACING 5", "name": "700C, CLINCHER, ALLOY RIM, FRONT 20H/100MM, RE", "cat": "輪組", "brand": "FULCRUM", "iface": {"輪徑": "ETRTO622"}, "ver": "2015.10", "active": true, "cost": 3641, "usd": 124.28, "curr": "NTD", "src": "2015價格表"}, {"no": "CROSSMAX ST 29", "name": "WHEEL FR MAVIC CROSSMAX ST 29 LEFTY, INCLUDE R", "cat": "輪組", "brand": "MAVIC", "iface": {"輪徑": "ETRTO622"}, "ver": "2015.10", "active": true, "cost": 8028, "usd": 274.0, "curr": "USD", "src": "2015價格表"}, {"no": "WHGT42003", "name": "MY15 DLSY, F-6 2013.04.01, U-BRAKE", "cat": "車架", "brand": "WCF", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 2197, "usd": 74.98, "curr": "NTD", "src": "2015價格表"}, {"no": "WHGT52002", "name": "MY15 ROB WISE SIG, F-5 2013.11.06, U-BRAKE", "cat": "車架", "brand": "WCF", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 2186, "usd": 74.6, "curr": "NTD", "src": "2015價格表"}, {"no": "WHGT52601", "name": "MY15 RUCKUS ZERO, F-3 2013.10.29,DISC", "cat": "車架", "brand": "WCF", "iface": {"輪徑": "ETRTO622"}, "ver": "2015.10", "active": true, "cost": 2298, "usd": 78.43, "curr": "NTD", "src": "2015價格表"}, {"no": "G151MBXXX", "name": "15/700C/TRAFFIC 2.0-3.0/POST MOUNT", "cat": "車架", "brand": "YONG QI", "iface": {"輪徑": "ETRTO622", "剎車": "柱裝"}, "ver": "2015.10", "active": true, "cost": 1089, "usd": 37.16, "curr": "USD", "src": "2015價格表"}, {"no": "FE-AG3C01", "name": "MY15, GT SPEED SERIES PRO, 20\", V-BRAKE", "cat": "車架", "brand": "FOREVER", "iface": {"輪徑": "20吋"}, "ver": "2015.10", "active": true, "cost": 3010, "usd": 102.72, "curr": "NTD", "src": "2015價格表"}, {"no": "FE-AG3C02", "name": "MY15, GT SPEED SERIES PRO XL, 20\", V-BRAKE", "cat": "車架", "brand": "FOREVER", "iface": {"輪徑": "20吋"}, "ver": "2015.10", "active": true, "cost": 3010, "usd": 102.72, "curr": "NTD", "src": "2015價格表"}, {"no": "FE-AG3C03", "name": "MY15, GT SPEED SERIES PRO XXL, 20\", V-BRAKE", "cat": "車架", "brand": "FOREVER", "iface": {"輪徑": "20吋"}, "ver": "2015.10", "active": true, "cost": 3010, "usd": 102.72, "curr": "NTD", "src": "2015價格表"}, {"no": "FE-AG3C05", "name": "MY15, GT SPEED SERIES PRO XXXL, 20\", V-BRAKE", "cat": "車架", "brand": "FOREVER", "iface": {"輪徑": "20吋"}, "ver": "2015.10", "active": true, "cost": 3010, "usd": 102.72, "curr": "NTD", "src": "2015價格表"}, {"no": "KK-51-GTF-36", "name": "GT MOHAWK, ALUMINUM, 36H, 100MM OLD, BLACK ANO", "cat": "前花鼓", "brand": "KK", "iface": {"軸": "15x100"}, "ver": "2015.10", "active": true, "cost": 61, "usd": 2.08, "curr": "NTD", "src": "2015價格表"}, {"no": "GT219F", "name": "FRONT TRACK HUB,HIGH FLANGE,2 PCS SEALED BEARI", "cat": "前花鼓", "brand": "KK", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 234, "usd": 7.99, "curr": "NTD", "src": "2015價格表"}, {"no": "GT51FB-AL-36", "name": "2012 GT MOHAWK DESIGN, LOW FLANGE, 2 X SEALED ", "cat": "前花鼓", "brand": "KK", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 264, "usd": 9.01, "curr": "NTD", "src": "2015價格表"}, {"no": "GT51FB-AL-28", "name": "GT MOHAWK, ALUMINUM, 28H, 100MM OLD, BLACK ANO", "cat": "前花鼓", "brand": "KK", "iface": {"軸": "15x100"}, "ver": "2015.10", "active": true, "cost": 269, "usd": 9.17, "curr": "NTD", "src": "2015價格表"}, {"no": "HBM475", "name": "FRONT HUB, (02) HB-M475-L QR 32H BLACK OLD:100", "cat": "前花鼓", "brand": "SHIMANO", "iface": {"剎車": "六釘"}, "ver": "2015.10", "active": true, "cost": 180, "usd": 6.13, "curr": "USD", "src": "2015價格表"}, {"no": "HBM618", "name": "FRONT HUB, HB-M618, DEORE, FOR CENTER LOCK DIS", "cat": "前花鼓", "brand": "SHIMANO", "iface": {"剎車": "中鎖", "軸": "15x100"}, "ver": "2015.10", "active": true, "cost": 353, "usd": 12.05, "curr": "USD", "src": "2015價格表"}, {"no": "HBM640", "name": "FRONT HUB, HB-M640, ZEE FOR CENTER LOCK DISC, ", "cat": "前花鼓", "brand": "SHIMANO", "iface": {"剎車": "中鎖"}, "ver": "2015.10", "active": true, "cost": 628, "usd": 21.43, "curr": "USD", "src": "2015價格表"}, {"no": "HBM678", "name": "FRONT HUB, HB-M678, SLX, FOR CENTER LOCK DISC ", "cat": "前花鼓", "brand": "SHIMANO", "iface": {"剎車": "中鎖", "軸": "15x100"}, "ver": "2015.10", "active": true, "cost": 508, "usd": 17.35, "curr": "USD", "src": "2015價格表"}, {"no": "GT51RB-AL-28", "name": "2 SEALED BEARING, 14GX28H, ALLOY AXLE, OLD 112", "cat": "後花鼓", "brand": "KK", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 283, "usd": 9.65, "curr": "NTD", "src": "2015價格表"}, {"no": "GT51RB-AL-36", "name": "2 SEALED BEARING, 14GX36H, ALLOY AXLE, OLD 112", "cat": "後花鼓", "brand": "KK", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 283, "usd": 9.65, "curr": "NTD", "src": "2015價格表"}, {"no": "KK-51-GTR-36", "name": "GT MOHAWK FLIP/FLOP DESIGN (THREAD:M30*1/ 1.37", "cat": "後花鼓", "brand": "KK", "iface": {"軸": "Boost110"}, "ver": "2015.10", "active": true, "cost": 80, "usd": 2.72, "curr": "NTD", "src": "2015價格表"}, {"no": "KK-51-GTR-M30", "name": "GT MOHAWK FLIP/FLOP DESIGN (THREAD:M30*1/ 1.37", "cat": "後花鼓", "brand": "KK", "iface": {"軸": "Boost110"}, "ver": "2015.10", "active": true, "cost": 70, "usd": 2.4, "curr": "NTD", "src": "2015價格表"}, {"no": "FHM4050", "name": "FREEHUB, FH-M4050, FOR CENTER LOCK ROTOR, 32H ", "cat": "後花鼓", "brand": "SHIMANO", "iface": {"剎車": "中鎖", "軸": "快拆135"}, "ver": "2015.10", "active": true, "cost": 267, "usd": 9.11, "curr": "USD", "src": "2015價格表"}, {"no": "FHM475", "name": "FREEHUB(02) FH-M475L QR 32H 8/9/10-SPEED OLD:1", "cat": "後花鼓", "brand": "SHIMANO", "iface": {"剎車": "六釘", "軸": "快拆135"}, "ver": "2015.10", "active": true, "cost": 263, "usd": 8.97, "curr": "USD", "src": "2015價格表"}, {"no": "FHM618", "name": "FREEHUB, FH-M618, DEORE, FOR CENTER LOCKDISC, ", "cat": "後花鼓", "brand": "SHIMANO", "iface": {"剎車": "中鎖", "軸": "12x142"}, "ver": "2015.10", "active": true, "cost": 598, "usd": 20.41, "curr": "USD", "src": "2015價格表"}, {"no": "FHM645", "name": "FREEHUB, FH-M645, ZEE, FOR CENTER LOCK (W/O LO", "cat": "後花鼓", "brand": "SHIMANO", "iface": {"剎車": "中鎖"}, "ver": "2015.10", "active": true, "cost": 762, "usd": 26.02, "curr": "USD", "src": "2015價格表"}, {"no": "RACE KING-29", "name": "29X2.2 RACE KING ( C263 SL) BLK/BLK 84TPI/3 PL", "cat": "外胎", "brand": "CONTINENTAL", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 197, "usd": 6.71, "curr": "NTD", "src": "2015價格表"}, {"no": "TRAIL KING-275", "name": "27.5X2.4 TRAILKING ( C287 SL ) BLK/BLK WIRE", "cat": "外胎", "brand": "CONTINENTAL", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 234, "usd": 7.99, "curr": "NTD", "src": "2015價格表"}, {"no": "DER KAISER PROJEKT-275", "name": "27.5X2.40 DER KAISER PROJEKT /WIRE/6-PLY DH CA", "cat": "外胎", "brand": "CONTINENTAL", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 468, "usd": 15.97, "curr": "NTD", "src": "2015價格表"}, {"no": "MOUNTAIN KING II-275", "name": "27.5X2.4 MOUNTAIN KING II ( C287 SL) BLK/BLK 8", "cat": "外胎", "brand": "CONTINENTAL", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 234, "usd": 7.99, "curr": "NTD", "src": "2015價格表"}, {"no": "RACE KING-275", "name": "27.5X2.2 RACE KING ( C263 SL) BLK/BLK 84TPI/3 ", "cat": "外胎", "brand": "CONTINENTAL", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 164, "usd": 5.59, "curr": "NTD", "src": "2015價格表"}, {"no": "X-KING-275", "name": "27.5X2.2 X-KING ( C275 SL) BLK/BLK 84TPI/3 PLY", "cat": "外胎", "brand": "CONTINENTAL", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 290, "usd": 9.9, "curr": "NTD", "src": "2015價格表"}, {"no": "RAPID ROB", "name": "27.5X2.25, K-GUARD, 57-584 B/B-SK HS391 SBC", "cat": "外胎", "brand": "SCHWALBE", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 150, "usd": 5.13, "curr": "EUR", "src": "2015價格表"}, {"no": "RAPID ROB K-GUARD", "name": "27.5X2.25 RAPID ROB K-GUARD 57-584 B/B-SK HS39", "cat": "外胎", "brand": "SCHWALBE", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 150, "usd": 5.13, "curr": "EUR", "src": "2015價格表"}, {"no": "SCRATCH PRO (SCPR144BW01", "name": "COVER: C84 BLACK, RAIL: T2.0 NO PAINT, BASE:NY", "cat": "坐墊", "brand": "PROLOGO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 566, "usd": 19.32, "curr": "USD", "src": "2015價格表"}, {"no": "KAPPA EVO DEA T2.0(KEDE2", "name": "COVER: HARD BLACK, RAIL: T2.0 NO PAINT, BASE: ", "cat": "坐墊", "brand": "PROLOGO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 437, "usd": 14.91, "curr": "USD", "src": "2015價格表"}, {"no": "NAGO EVO DEA T2.0 (NADE2", "name": "COVER: HARD BLACK, RAIL: T2.0 NO PAINT, BASE: ", "cat": "坐墊", "brand": "PROLOGO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 604, "usd": 20.61, "curr": "USD", "src": "2015價格表"}, {"no": "#2071", "name": "2071HRN;3841 BLACK COVER; C1: WHITE+BLACK+GREE", "cat": "坐墊", "brand": "JUSTEK", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 108, "usd": 3.7, "curr": "USD", "src": "2015價格表"}, {"no": "KAPPA EVO DEA(KEDE200WW0", "name": "COVER: C84 WHITE, RAIL: T2.0 WHITE MATT, BASE:", "cat": "坐墊", "brand": "PROLOGO", "iface": {"五通": "BSA"}, "ver": "2015.10", "active": true, "cost": 429, "usd": 14.65, "curr": "USD", "src": "2015價格表"}, {"no": "1285URN", "name": "RAIL COLOR AND TYPE:MG BLACK PAINT, COVER GRAP", "cat": "坐墊", "brand": "JUSTEK", "iface": {"剎車": "柱裝"}, "ver": "2015.10", "active": true, "cost": 205, "usd": 7.0, "curr": "USD", "src": "2015價格表"}, {"no": "350 R", "name": "350 R, 650B, COIL SPRING W/ AIR PRELOAD, REBOU", "cat": "避震前叉", "brand": "MARZOCCHI", "iface": {"輪徑": "ETRTO584", "軸": "15x100"}, "ver": "2015.10", "active": true, "cost": 4868, "usd": 166.13, "curr": "NTD", "src": "2015價格表"}, {"no": "DJ1", "name": "Ø32MM ALUMINUM, BLACK ANODIZED, TAPERED ALUMIN", "cat": "避震前叉", "brand": "MARZOCCHI", "iface": {"剎車": "柱裝"}, "ver": "2015.10", "active": true, "cost": 3557, "usd": 121.41, "curr": "NTD", "src": "2015價格表"}, {"no": "LEFTY 2.0 SUPERMAX CARBO", "name": "JEKYLL 1 SMAX CRB PBR+ 160 27 50 110 GRN, JEKY", "cat": "避震前叉", "brand": "DURA SHOX", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 13481, "usd": 460.09, "curr": "USD", "src": "2015價格表"}, {"no": "LEFTY 2.0 CARBON XLR 100", "name": "F-SI BLE L20 CRB XLR 100 29 55 097 BLE, F-SI B", "cat": "避震前叉", "brand": "DURA SHOX", "iface": {"輪徑": "ETRTO622"}, "ver": "2015.10", "active": true, "cost": 13253, "usd": 452.33, "curr": "USD", "src": "2015價格表"}, {"no": "LEFTY PBR 2.0 100 29", "name": "F-SI 3 L20 PBR 100 29 55 097 GRY, F-SI 3 L20 P", "cat": "避震前叉", "brand": "DURA SHOX", "iface": {"輪徑": "ETRTO622"}, "ver": "2015.10", "active": true, "cost": 8644, "usd": 295.0, "curr": "USD", "src": "2015價格表"}, {"no": "SUPERMAX PBR 130 29", "name": "SUPERMAX LEFTY 29 130 PBR, 29\", ALLOY SUSPENSI", "cat": "避震前叉", "brand": "CANNONDALE", "iface": {"輪徑": "ETRTO622", "剎車": "柱裝"}, "ver": "2015.10", "active": true, "cost": 11803, "usd": 402.83, "curr": "USD", "src": "2015價格表"}, {"no": "SUPERMAX PBR 140 27", "name": "SUPERMAX LEFTY 27.5 140 ARC, 650B\", ALLOY SUSP", "cat": "避震前叉", "brand": "CANNONDALE", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 11368, "usd": 387.99, "curr": "USD", "src": "2015價格表"}, {"no": "SUPER MAX PBR 160 27", "name": "SUPERMAX LEFTY 27.5 160 PBR, 650B\", ALLOY SUSP", "cat": "避震前叉", "brand": "CANNONDALE", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 11992, "usd": 409.3, "curr": "USD", "src": "2015價格表"}, {"no": "SISL2", "name": "HOLLOWGRAM SISL2 CRANK ARM, LEFT", "cat": "曲柄組", "brand": "CANNONDALE", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 3477, "usd": 118.66, "curr": "USD", "src": "2015價格表"}, {"no": "UC131A", "name": "HOLLOWGRAM SI CRANK ARM, LEFT, BB30A", "cat": "曲柄組", "brand": "POST MODERNE", "iface": {"五通": "BB30"}, "ver": "2015.10", "active": true, "cost": 735, "usd": 25.08, "curr": "NTD", "src": "2015價格表"}, {"no": "FCE6000SCM", "name": "CRANK ARM SET FOR STEPS, FC-E6000, 170MM, CRAN", "cat": "曲柄組", "brand": "SHIMANO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 269, "usd": 9.18, "curr": "USD", "src": "2015價格表"}, {"no": "131776, 131778, 131780", "name": "CRANKARM LT TH SLFG BB30A BLK 170/172.5/175L, ", "cat": "曲柄組", "brand": "TH (FSA)", "iface": {"五通": "BB30"}, "ver": "2015.10", "active": true, "cost": 262, "usd": 8.95, "curr": "NTD", "src": "2015價格表"}, {"no": "131777, 131779, 131781", "name": "CRANKARM RT TH SLFG BB30A BLK 170/172.5/175L, ", "cat": "曲柄組", "brand": "TH (FSA)", "iface": {"五通": "BB30"}, "ver": "2015.10", "active": true, "cost": 262, "usd": 8.95, "curr": "NTD", "src": "2015價格表"}, {"no": "440", "name": "A120-0059, 14GX36H,SIZE:20\" 406, A/V, DOUBLE-D", "cat": "輪圈", "brand": "ALIENATION", "iface": {"輪徑": "20吋"}, "ver": "2015.10", "active": true, "cost": 180, "usd": 6.15, "curr": "USD", "src": "2015價格表"}, {"no": "545D", "name": "545D 700C DI BR PRE SE 40 BL 10P2446 CAN", "cat": "輪圈", "brand": "DT SWISS", "iface": {"輪徑": "ETRTO622"}, "ver": "2015.10", "active": true, "cost": 299, "usd": 10.22, "curr": "NTD", "src": "2015價格表"}, {"no": "A004 SLEEVED (SAMSARA)", "name": "A120-0809, 14GX36H, SIZE:20\" 451, A/V, DOUBLE-", "cat": "輪圈", "brand": "ALIENATION", "iface": {"輪徑": "20吋"}, "ver": "2015.10", "active": true, "cost": 202, "usd": 6.9, "curr": "USD", "src": "2015價格表"}, {"no": "ACE24-26", "name": "ALLOY DOUBLE WALL RIM ; PIN JOINT // 26\" 32H A", "cat": "輪圈", "brand": "ALEX", "iface": {"輪徑": "ETRTO559"}, "ver": "2015.10", "active": true, "cost": 89, "usd": 3.04, "curr": "NTD", "src": "2015價格表"}, {"no": "ACE24-29", "name": "ALLOY DOUBLE WALL RIM ; PIN JOINT // 700C 32H ", "cat": "輪圈", "brand": "ALEX", "iface": {"輪徑": "ETRTO622"}, "ver": "2015.10", "active": true, "cost": 108, "usd": 3.67, "curr": "NTD", "src": "2015價格表"}, {"no": "ASD7-275", "name": "ALLOY DOUBLE WALL DISC RIM ; PIN JOINT // 650B", "cat": "輪圈", "brand": "ALEX", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 82, "usd": 2.81, "curr": "NTD", "src": "2015價格表"}, {"no": "ASD7-29", "name": "ALLOY DOUBLE WALL DISC RIM ; PIN JOINT // 700C", "cat": "輪圈", "brand": "ALEX", "iface": {"輪徑": "ETRTO622"}, "ver": "2015.10", "active": true, "cost": 82, "usd": 2.81, "curr": "NTD", "src": "2015價格表"}, {"no": "ASD7-700", "name": "ALLOY DOUBLE WALL DISC RIM ; PIN JOINT // 700C", "cat": "輪圈", "brand": "ALEX", "iface": {"輪徑": "ETRTO622"}, "ver": "2015.10", "active": true, "cost": 82, "usd": 2.81, "curr": "NTD", "src": "2015價格表"}, {"no": "HILO ACE", "name": "X-FUSION HILO ACE 31.6MM 380MM, X-FUSION HILO ", "cat": "坐管", "brand": "X-FUSION", "iface": {"管徑": "31.6mm"}, "ver": "2015.10", "active": true, "cost": 1817, "usd": 62.0, "curr": "USD", "src": "2015價格表"}, {"no": "JD-SP67.2", "name": "ALLOY S/POST ; ALLOY MIRCO ADJ CLAMP / SEATPOS", "cat": "坐管", "brand": "JD", "iface": {"管徑": "27.2mm"}, "ver": "2015.10", "active": true, "cost": 239, "usd": 8.15, "curr": "NTD", "src": "2015價格表"}, {"no": "8SP13CF25031607-101A1", "name": "CROSSFIRE SEATPOST, Ø31.6MM, L: 250MM, 7 & 8MM", "cat": "坐管", "brand": "FUNN", "iface": {"管徑": "31.6mm"}, "ver": "2015.10", "active": true, "cost": 159, "usd": 5.43, "curr": "NTD", "src": "2015價格表"}, {"no": "JD-SP67T.1", "name": "ALLOY S/POST ; ALLOY MIRCO ADJ CLAMP / 25.4/27", "cat": "坐管", "brand": "JD", "iface": {"管徑": "27.2mm"}, "ver": "2015.10", "active": true, "cost": 155, "usd": 5.3, "curr": "NTD", "src": "2015價格表"}, {"no": "SP-260", "name": "ADJ S/POST ; ALLOY MICRO ADJ CLAMP // 30.9/31.", "cat": "坐管", "brand": "LEECHI (PROMAX)", "iface": {"管徑": "31.6mm"}, "ver": "2015.10", "active": true, "cost": 796, "usd": 27.16, "curr": "NTD", "src": "2015價格表"}, {"no": "SP-102", "name": "ALLOY S/POST//ALLOY Φ25.4 Φ25.6 Φ26.8 Φ27.2 LE", "cat": "坐管", "brand": "HL CORP", "iface": {"管徑": "27.2mm"}, "ver": "2015.10", "active": true, "cost": 37, "usd": 1.26, "curr": "USD", "src": "2015價格表"}, {"no": "SP-181-AL", "name": "ALLOY S/POST//27.2 X 220MM W/PIVOTAL ADJUST, B", "cat": "坐管", "brand": "HL CORP", "iface": {"管徑": "27.2mm"}, "ver": "2015.10", "active": true, "cost": 95, "usd": 3.25, "curr": "USD", "src": "2015價格表"}, {"no": "SP-217", "name": "ALLOY S/POST ; ALLOY MICRO ADJ CLAMP//DIE-CAST", "cat": "坐管", "brand": "HL CORP", "iface": {"管徑": "31.6mm"}, "ver": "2015.10", "active": true, "cost": 86, "usd": 2.92, "curr": "USD", "src": "2015價格表"}, {"no": "UC114", "name": "3D FORGED STEM, 31.8 CLAMP // OPI STEM, AL6061", "cat": "龍頭", "brand": "POST MODERNE", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 365, "usd": 12.46, "curr": "NTD", "src": "2015價格表"}, {"no": "HS13RP1145DA03DMO", "name": "HS13RP3245DA7/AL6061,0° RISE, STEER CLAMP D: 1", "cat": "龍頭", "brand": "FUNN", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 220, "usd": 7.51, "curr": "NTD", "src": "2015價格表"}, {"no": "AS-CD11", "name": "3D FORGED STEM, 31.8 CLAMP // ALLOY FORGED STE", "cat": "龍頭", "brand": "KALLOY", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 84, "usd": 2.88, "curr": "NTD", "src": "2015價格表"}, {"no": "LCS-7970", "name": "BMX TYPE STEM // GT CNC MTBMX DESIGN 28.6*31.8", "cat": "龍頭", "brand": "LEADTEC", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 374, "usd": 12.78, "curr": "NTD", "src": "2015價格表"}, {"no": "JD-ST23A.T", "name": "3D FORGED STEM, 31.8 CLAMP", "cat": "龍頭", "brand": "JD", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 157, "usd": 5.37, "curr": "NTD", "src": "2015價格表"}, {"no": "CDA-2.1", "name": "3D FORGED STEM, 31.8 CLAMP", "cat": "龍頭", "brand": "LEECHI (PROMAX)", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 84, "usd": 2.88, "curr": "NTD", "src": "2015價格表"}, {"no": "DA-250", "name": "3D FORGED STEM, 31.8 CLAMP", "cat": "龍頭", "brand": "LEECHI (PROMAX)", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 81, "usd": 2.78, "curr": "NTD", "src": "2015價格表"}, {"no": "S-29", "name": "3D FORGED STEM, 31.8 CLAMP", "cat": "龍頭", "brand": "LEECHI (PROMAX)", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 187, "usd": 6.39, "curr": "NTD", "src": "2015價格表"}, {"no": "AG282D20C0104", "name": "15/20\"/305MM", "cat": "硬叉", "brand": "YONG QI", "iface": {"輪徑": "20吋"}, "ver": "2015.10", "active": true, "cost": 275, "usd": 9.4, "curr": "USD", "src": "2015價格表"}, {"no": "GK-305BMX-320L", "name": "100% CR-MO 28.6M THREADLESS 1 PIECE CNC STEERE", "cat": "硬叉", "brand": "YS FORK", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 421, "usd": 14.38, "curr": "NTD", "src": "2015價格表"}, {"no": "YS-1223OEM", "name": "GT PRO FORK, CR-MO 1-1/8 BUTTED STEERER, 31.8 ", "cat": "硬叉", "brand": "YS FORK", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 356, "usd": 12.14, "curr": "NTD", "src": "2015價格表"}, {"no": "AG282D20C0106", "name": "15/20\"315MM", "cat": "硬叉", "brand": "YONG QI", "iface": {"輪徑": "20吋"}, "ver": "2015.10", "active": true, "cost": 432, "usd": 14.73, "curr": "USD", "src": "2015價格表"}, {"no": "AG403D26C0107", "name": "15/26\"/460MM/DISC BRAKE", "cat": "硬叉", "brand": "YONG QI", "iface": {"輪徑": "ETRTO559"}, "ver": "2015.10", "active": true, "cost": 343, "usd": 11.7, "curr": "USD", "src": "2015價格表"}, {"no": "AG388D28C0103", "name": "15/700C/380MM", "cat": "硬叉", "brand": "YONG QI", "iface": {"輪徑": "ETRTO622"}, "ver": "2015.10", "active": true, "cost": 394, "usd": 13.46, "curr": "USD", "src": "2015價格表"}, {"no": "AG514D26C0101", "name": "16/26\"", "cat": "硬叉", "brand": "YONG QI", "iface": {"輪徑": "ETRTO559"}, "ver": "2015.10", "active": true, "cost": 530, "usd": 18.1, "curr": "USD", "src": "2015價格表"}, {"no": "AG301D20C0114", "name": "16/20\"", "cat": "硬叉", "brand": "YONG QI", "iface": {"輪徑": "20吋"}, "ver": "2015.10", "active": true, "cost": 322, "usd": 11.0, "curr": "USD", "src": "2015價格表"}, {"no": "CSM90.9AU0.BS0.OE", "name": "9-SPEED CASSETTE ; MTB//CASSETTE SPROCKET M90,", "cat": "飛輪", "brand": "SUNRACE", "iface": {"速別": "9"}, "ver": "2015.10", "active": true, "cost": 147, "usd": 5.02, "curr": "NTD", "src": "2015價格表"}, {"no": "CSHG2009", "name": "CASSETTE SPROCKET, CS-HG200-9, 9-SPEED, 11-13-", "cat": "飛輪", "brand": "SHIMANO", "iface": {"輪徑": "ETRTO559", "塔基": "HG"}, "ver": "2015.10", "active": true, "cost": 198, "usd": 6.77, "curr": "USD", "src": "2015價格表"}, {"no": "CSHG207", "name": "CASSETTE SPROCKET CS-HG20 7-SPEED BROWN 12-14-", "cat": "飛輪", "brand": "SHIMANO", "iface": {"輪徑": "ETRTO559", "塔基": "HG"}, "ver": "2015.10", "active": true, "cost": 82, "usd": 2.81, "curr": "USD", "src": "2015價格表"}, {"no": "CSHG209", "name": "CASSETTE SPROCKET, CS-HG20 9-SPEED BROWN 11-13", "cat": "飛輪", "brand": "SHIMANO", "iface": {"塔基": "HG"}, "ver": "2015.10", "active": true, "cost": 198, "usd": 6.77, "curr": "USD", "src": "2015價格表"}, {"no": "CSHG318", "name": "CASSETTE SPROCKET, CS-HG31, 8-SPEED, 11-13-15-", "cat": "飛輪", "brand": "SHIMANO", "iface": {"輪徑": "ETRTO559", "塔基": "HG"}, "ver": "2015.10", "active": true, "cost": 111, "usd": 3.78, "curr": "USD", "src": "2015價格表"}, {"no": "CSHG417", "name": "CASSETTE SPROCKET, CS-HG41 7-SPEED, 11-13-15-1", "cat": "飛輪", "brand": "SHIMANO", "iface": {"塔基": "HG"}, "ver": "2015.10", "active": true, "cost": 112, "usd": 3.83, "curr": "USD", "src": "2015價格表"}, {"no": "CSHG418", "name": "CASSETTE SPROCKET, CS-HG41, 8-SPEED, 11-13-15-", "cat": "飛輪", "brand": "SHIMANO", "iface": {"塔基": "HG"}, "ver": "2015.10", "active": true, "cost": 131, "usd": 4.48, "curr": "USD", "src": "2015價格表"}, {"no": "MFTZ21STJ", "name": "MULTIPLE FREEWHEEL SPROCKET, MF-TZ21 TOURNEY, ", "cat": "飛輪", "brand": "SHIMANO", "iface": {"輪徑": "20吋"}, "ver": "2015.10", "active": true, "cost": 89, "usd": 3.05, "curr": "USD", "src": "2015價格表"}, {"no": "CK-141CS", "name": "M1: LEFT AND RIGHT CRANK ARMS, SB BLACK 165, 1", "cat": "大盤", "brand": "TH (FSA)", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 1734, "usd": 59.17, "curr": "NTD", "src": "2015價格表"}, {"no": "FC2403", "name": "FRONT CHAINWHEEL,FC-2403, CLARIS 175MM OCTALIN", "cat": "大盤", "brand": "SHIMANO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 727, "usd": 24.8, "curr": "USD", "src": "2015價格表"}, {"no": "FC3503", "name": "FRONT CHAINWHEEL, FC-3503, SORA TRIPLE, 165MM ", "cat": "大盤", "brand": "SHIMANO", "iface": {"五通": "BSA"}, "ver": "2015.10", "active": true, "cost": 1076, "usd": 36.73, "curr": "USD", "src": "2015價格表"}, {"no": "FC3550", "name": "FRONT CHAINWHEEL, FC-3550, SORA COMPACT DRIVE ", "cat": "大盤", "brand": "SHIMANO", "iface": {"五通": "BSA"}, "ver": "2015.10", "active": true, "cost": 987, "usd": 33.67, "curr": "USD", "src": "2015價格表"}, {"no": "FC4650", "name": "FRONT CHAINWHEEL,FC-4650, COMPACT DRIVE TYPE,1", "cat": "大盤", "brand": "SHIMANO", "iface": {"五通": "BSA"}, "ver": "2015.10", "active": true, "cost": 1147, "usd": 39.14, "curr": "USD", "src": "2015價格表"}, {"no": "FC4700", "name": "FRONT CHAINWHEEL, FC-4700, TIAGRA DOUBLE 175MM", "cat": "大盤", "brand": "SHIMANO", "iface": {"五通": "BSA"}, "ver": "2015.10", "active": true, "cost": 1207, "usd": 41.2, "curr": "USD", "src": "2015價格表"}, {"no": "FCCX50", "name": "FRONT CHAINWHEEL,FC-CX50,FOR CYCLOCROSS DOUBLE", "cat": "大盤", "brand": "SHIMANO", "iface": {"五通": "BSA"}, "ver": "2015.10", "active": true, "cost": 1345, "usd": 45.92, "curr": "USD", "src": "2015價格表"}, {"no": "FCM361", "name": "FRONT CHAINWHEEL, FC-M361-L, FOR REAR 8/7SPEED", "cat": "大盤", "brand": "SHIMANO", "iface": {"速別": "7"}, "ver": "2015.10", "active": true, "cost": 348, "usd": 11.87, "curr": "USD", "src": "2015價格表"}, {"no": "BR2400", "name": "CALIPER BRAKE, BR-2400, CLARIS FRONT, CS49, 27", "cat": "後煞車", "brand": "SHIMANO", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 217, "usd": 7.4, "curr": "USD", "src": "2015價格表"}, {"no": "BR3500", "name": "CALIPER BRAKE, BR-3500, SORA FRONT, CS49, 27.5", "cat": "後煞車", "brand": "SHIMANO", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 223, "usd": 7.6, "curr": "USD", "src": "2015價格表"}, {"no": "BR4600", "name": "CALIPER BRAKE, BR-4600, TIAGRA FRONT, CS49, 27", "cat": "後煞車", "brand": "SHIMANO", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 265, "usd": 9.03, "curr": "USD", "src": "2015價格表"}, {"no": "PRIME SPORT", "name": "PRIME SPORT REAR PM 203MM L-SERIES BLACK W/ CR", "cat": "後煞車", "brand": "HAYES", "iface": {"剎車": "柱裝"}, "ver": "2015.10", "active": true, "cost": 870, "usd": 29.68, "curr": "NTD", "src": "2015價格表"}, {"no": "DSK-310", "name": "MECHANICAL DISC W/ROTOR//MECHANICAL DISC BRAKE", "cat": "後煞車", "brand": "LEECHI (PROMAX)", "iface": {"剎車": "柱裝"}, "ver": "2015.10", "active": true, "cost": 176, "usd": 6.0, "curr": "USD", "src": "2015價格表"}, {"no": "DSK-717RA", "name": "MECHANICAL DISC W/ROTOR // MECHANICAL FIXED TY", "cat": "後煞車", "brand": "LEECHI (PROMAX)", "iface": {"剎車": "柱裝"}, "ver": "2015.10", "active": true, "cost": 187, "usd": 6.39, "curr": "NTD", "src": "2015價格表"}, {"no": "HD-M290", "name": "HYDRAULIC DISC W/ROTOR // 160MM ROTOR, MATCH W", "cat": "後煞車", "brand": "TEKTRO", "iface": {"剎車": "柱裝"}, "ver": "2015.10", "active": true, "cost": 360, "usd": 12.3, "curr": "NTD", "src": "2015價格表"}, {"no": "HD-M330", "name": "HYDRAULIC DISC W/ROTOR // 160MM ROTOR, MATCH W", "cat": "後煞車", "brand": "TEKTRO", "iface": {"輪徑": "ETRTO622"}, "ver": "2015.10", "active": true, "cost": 403, "usd": 13.76, "curr": "USD", "src": "2015價格表"}, {"no": "BRM375", "name": "CABLE TYPE DISC-BRAKE, BR-M375-L FRONT W/ADAPT", "cat": "前煞車", "brand": "SHIMANO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 173, "usd": 5.91, "curr": "USD", "src": "2015價格表"}, {"no": "BRR317", "name": "CABLE TYPE DISC-BRAKE FOR ROAD, BR-R317,FRONT ", "cat": "前煞車", "brand": "SHIMANO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 335, "usd": 11.45, "curr": "USD", "src": "2015價格表"}, {"no": "BRR561", "name": "CALIPER BRAKE, BR-R561-L, FRONT, CS49, 27.5MM ", "cat": "前煞車", "brand": "SHIMANO", "iface": {"輪徑": "ETRTO584"}, "ver": "2015.10", "active": true, "cost": 386, "usd": 13.16, "curr": "USD", "src": "2015價格表"}, {"no": "RENDER R", "name": "MECHANICAL DISC W/ROTOR/ 140MM FORK MOUNT WITH", "cat": "前煞車", "brand": "LEECHI (PROMAX)", "iface": {"剎車": "柱裝"}, "ver": "2015.10", "active": true, "cost": 206, "usd": 7.03, "curr": "NTD", "src": "2015價格表"}, {"no": "HELIX 6B", "name": "HYDRAULIC DISC W/ROTOR, POST MOUNT, HOSE LENGT", "cat": "前煞車", "brand": "BENGAL", "iface": {"剎車": "柱裝"}, "ver": "2015.10", "active": true, "cost": 392, "usd": 13.39, "curr": "NTD", "src": "2015價格表"}, {"no": "MB-700T", "name": "MECHANICAL DISC W/ROTOR, POST MOUNT,OD-160L FO", "cat": "前煞車", "brand": "BENGAL", "iface": {"剎車": "柱裝"}, "ver": "2015.10", "active": true, "cost": 237, "usd": 8.08, "curr": "NTD", "src": "2015價格表"}, {"no": "DYNO SPORT", "name": "DYNO SPORT FRONT PM 160MM L- SERIES BLACK W/O ", "cat": "前煞車", "brand": "HAYES", "iface": {"剎車": "柱裝"}, "ver": "2015.10", "active": true, "cost": 445, "usd": 15.18, "curr": "NTD", "src": "2015價格表"}, {"no": "PRIME COMP", "name": "PRIME COMP FRONT PM 160MM L-SERIES BLACK W/ CR", "cat": "前煞車", "brand": "HAYES", "iface": {"剎車": "柱裝"}, "ver": "2015.10", "active": true, "cost": 967, "usd": 33.0, "curr": "NTD", "src": "2015價格表"}, {"no": "CNHG53KMC", "name": "BICYCLE CHAIN CN-HG53 110LINKS BULK", "cat": "鏈條", "brand": "SHIMANO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 141, "usd": 4.82, "curr": "USD", "src": "2015價格表"}, {"no": "CN6701", "name": "BICYCLE CHAIN, CN-6701, ULTEGRA, FOR 10-SPEED,", "cat": "鏈條", "brand": "SHIMANO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 294, "usd": 10.03, "curr": "JPY", "src": "2015價格表"}, {"no": "CNHG700", "name": "BICYCLE CHAIN, CN-6800, ULTEGRA, FOR 11-SPEED,", "cat": "鏈條", "brand": "SHIMANO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 320, "usd": 10.93, "curr": "JPY", "src": "2015價格表"}, {"no": "CN-910", "name": "CN-910 FOR 10 SPEED 110L INCL LINK", "cat": "鏈條", "brand": "TH (FSA)", "iface": {"速別": "10"}, "ver": "2015.10", "active": true, "cost": 178, "usd": 6.07, "curr": "NTD", "src": "2015價格表"}, {"no": "CN-906", "name": "9 SPEED, 114LINK", "cat": "鏈條", "brand": "TH (FSA)", "iface": {"速別": "9"}, "ver": "2015.10", "active": true, "cost": 115, "usd": 3.93, "curr": "NTD", "src": "2015價格表"}, {"no": "XX1", "name": "CHAIN PC XX1, 112 LINKS WITH POWER LOCK, 11 SP", "cat": "鏈條", "brand": "SRAM", "iface": {"速別": "11"}, "ver": "2015.10", "active": true, "cost": 715, "usd": 24.41, "curr": "NTD", "src": "2015價格表"}, {"no": "PC1170", "name": "CN PC1170 108LI W/ PWR.LCK 11S 50PC", "cat": "鏈條", "brand": "SRAM", "iface": {"速別": "11"}, "ver": "2015.10", "active": true, "cost": 393, "usd": 13.42, "curr": "NTD", "src": "2015價格表"}, {"no": "RED", "name": "CN PCRED22 108LI W/ PWR.LCK 11S 50PC", "cat": "鏈條", "brand": "SRAM", "iface": {"速別": "11"}, "ver": "2015.10", "active": true, "cost": 586, "usd": 20.0, "curr": "NTD", "src": "2015價格表"}, {"no": "FD2400", "name": "FRONT DERAILLEUR, FD-2400, CLARIS BAND-TYPE 34", "cat": "前撥", "brand": "SHIMANO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 164, "usd": 5.61, "curr": "USD", "src": "2015價格表"}, {"no": "FD2403", "name": "FRONT DERAILLEUR, FD-2403, CLARIS BAND-TYPE 34", "cat": "前撥", "brand": "SHIMANO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 179, "usd": 6.12, "curr": "USD", "src": "2015價格表"}, {"no": "FD3500", "name": "FRONT DERAILLEUR, SORA, FD-3500 BAND-TYPE 34.9", "cat": "前撥", "brand": "SHIMANO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 224, "usd": 7.65, "curr": "USD", "src": "2015價格表"}, {"no": "FDM1903", "name": "FRONT DERAILLEUR, FD-M190-3, TOP-SWING, DUAL-P", "cat": "前撥", "brand": "SHIMANO", "iface": {"剎車": "中鎖"}, "ver": "2015.10", "active": true, "cost": 78, "usd": 2.66, "curr": "USD", "src": "2015價格表"}, {"no": "FDM190A6", "name": "FRONT DERAILLEUR, FD-M190A-6,TOP-SWING, DUAL-P", "cat": "前撥", "brand": "SHIMANO", "iface": {"剎車": "中鎖"}, "ver": "2015.10", "active": true, "cost": 78, "usd": 2.66, "curr": "USD", "src": "2015價格表"}, {"no": "FDM1913", "name": "FRONT DERAILLEUR, FD-M191-3, TOP-SWING, DUAL-P", "cat": "前撥", "brand": "SHIMANO", "iface": {"剎車": "中鎖"}, "ver": "2015.10", "active": true, "cost": 76, "usd": 2.6, "curr": "USD", "src": "2015價格表"}, {"no": "FDM1916", "name": "FRONT DERAILLEUR, FD-M191-6,TOP-SWING, DUAL-PU", "cat": "前撥", "brand": "SHIMANO", "iface": {"剎車": "中鎖"}, "ver": "2015.10", "active": true, "cost": 76, "usd": 2.6, "curr": "USD", "src": "2015價格表"}, {"no": "FDM3106", "name": "FRONT DERAILLEUR, FD-M310 TOP-SWING DUAL-PULL ", "cat": "前撥", "brand": "SHIMANO", "iface": {"剎車": "中鎖"}, "ver": "2015.10", "active": true, "cost": 98, "usd": 3.33, "curr": "USD", "src": "2015價格表"}, {"no": "8HB13FU73031815-101F1", "name": "FLAT OUT, SINGLE BUTTED, BACK SWEEP 7°, 730MM,", "cat": "車把", "brand": "FUNN", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 197, "usd": 6.71, "curr": "NTD", "src": "2015價格表"}, {"no": "8HB13FU73031815-101F5", "name": "FLAT OUT, SINGLE BUTTED, BACK SWEEP 7°, 730MM,", "cat": "車把", "brand": "FUNN", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 197, "usd": 6.71, "curr": "NTD", "src": "2015價格表"}, {"no": "8HB13PG68031815-101F5", "name": "31.8MM, R15, BACK SWEEP: 6, LENGTH: 680MM", "cat": "車把", "brand": "FUNN", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 91, "usd": 3.1, "curr": "NTD", "src": "2015價格表"}, {"no": "8HB13PG69031815-101D3", "name": "PG HANDLEBAR, 31.8MM, R15°, W690, BACKSWEEP:6°", "cat": "車把", "brand": "FUNN", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 122, "usd": 4.15, "curr": "NTD", "src": "2015價格表"}, {"no": "8HB13PG69031815-101D4", "name": "PG HANDLEBAR, 31.8MM, R15°, W690, BACKSWEEP:6°", "cat": "車把", "brand": "FUNN", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 122, "usd": 4.15, "curr": "NTD", "src": "2015價格表"}, {"no": "8HB13PG69031815-101D5", "name": "PG HANDLEBAR, 31.8MM, R15°, W690, BACKSWEEP:6°", "cat": "車把", "brand": "FUNN", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 122, "usd": 4.15, "curr": "NTD", "src": "2015價格表"}, {"no": "8HB13PG69031815-101D6", "name": "PG HANDLEBAR, 31.8MM, R15°, W690, BACKSWEEP:6°", "cat": "車把", "brand": "FUNN", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 3809, "usd": 130.0, "curr": "USD", "src": "2015價格表"}, {"no": "8HB13PG69031815-101F6", "name": "PG HANDLEBAR, 31.8MM, R15°, W690, BACKSWEEP:6°", "cat": "車把", "brand": "FUNN", "iface": {"夾徑": "31.8mm"}, "ver": "2015.10", "active": true, "cost": 89, "usd": 3.04, "curr": "NTD", "src": "2015價格表"}, {"no": "SB-R502E", "name": "DUAL CONTROL LEVERS WITH INNER ROUTE CABLES, 2", "cat": "後變把", "brand": "MICRO SHIFT", "iface": {"速別": "10"}, "ver": "2015.10", "active": true, "cost": 842, "usd": 28.75, "curr": "NTD", "src": "2015價格表"}, {"no": "BS-M10", "name": "BAR END SHIFTERS, RIGHT SIDE INDEX/FRICTION TR", "cat": "後變把", "brand": "MICRO SHIFT", "iface": {"速別": "10"}, "ver": "2015.10", "active": true, "cost": 468, "usd": 15.97, "curr": "NTD", "src": "2015價格表"}, {"no": "SB-R472", "name": "DUAL CONTROL LEVERS FOR 2 X 7S, RIGHT SIDE ONL", "cat": "後變把", "brand": "MICRO SHIFT", "iface": {"速別": "7"}, "ver": "2015.10", "active": true, "cost": 345, "usd": 11.76, "curr": "NTD", "src": "2015價格表"}, {"no": "BS-C11", "name": "BAR END SHIFTERS, FOR 2*11 SPEED , LEFT SIDE O", "cat": "後變把", "brand": "MICRO SHIFT", "iface": {"速別": "11"}, "ver": "2015.10", "active": true, "cost": 632, "usd": 21.57, "curr": "NTD", "src": "2015價格表"}, {"no": "SL-R761-2", "name": "XPRESS SHIFTERS FOR 2 X 11S, ROAD RD COMPATIBL", "cat": "後變把", "brand": "MICRO SHIFT", "iface": {"速別": "11"}, "ver": "2015.10", "active": true, "cost": 351, "usd": 11.98, "curr": "NTD", "src": "2015價格表"}, {"no": "SL-R760-2", "name": "XPRESS SHIFTERS FOR 2 X 10S, ROAD RD COMPATIBL", "cat": "後變把", "brand": "MICRO SHIFT", "iface": {"速別": "10"}, "ver": "2015.10", "active": true, "cost": 281, "usd": 9.58, "curr": "NTD", "src": "2015價格表"}, {"no": "SL-R769-2", "name": "XPRESS SHIFTERS FOR 2 X 9S, ROAD RD COMPATIBLE", "cat": "後變把", "brand": "MICRO SHIFT", "iface": {"速別": "9"}, "ver": "2015.10", "active": true, "cost": 197, "usd": 6.71, "curr": "NTD", "src": "2015價格表"}, {"no": "SL-R769-3", "name": "XPRESS SHIFTERS FOR 3 X 9S, ROAD RD COMPATIBLE", "cat": "後變把", "brand": "MICRO SHIFT", "iface": {"速別": "9"}, "ver": "2015.10", "active": true, "cost": 197, "usd": 6.71, "curr": "NTD", "src": "2015價格表"}, {"no": "RD-R46M", "name": "FOR REAR MEGA SPROCKET 34T", "cat": "後撥", "brand": "MICRO SHIFT", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 253, "usd": 8.63, "curr": "NTD", "src": "2015價格表"}, {"no": "RD2400", "name": "REAR DERAILLEUR, RD-2400, CLARIS SS 8-SPEED DI", "cat": "後撥", "brand": "SHIMANO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 208, "usd": 7.1, "curr": "USD", "src": "2015價格表"}, {"no": "RD3500", "name": "REAR DERAILLEUR, RD-3500, SORA GS 9-SPEED DIRE", "cat": "後撥", "brand": "SHIMANO", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 302, "usd": 10.31, "curr": "USD", "src": "2015價格表"}, {"no": "X9", "name": "RD X9 SHORT CAGE 9SPD", "cat": "後撥", "brand": "SRAM", "iface": {"速別": "9"}, "ver": "2015.10", "active": true, "cost": 855, "usd": 29.17, "curr": "USD", "src": "2015價格表"}, {"no": "X5", "name": "RD X5 9S MID CAGE BLK", "cat": "後撥", "brand": "SRAM", "iface": {"速別": "9"}, "ver": "2015.10", "active": true, "cost": 442, "usd": 15.07, "curr": "USD", "src": "2015價格表"}, {"no": "GX", "name": "RD GX 11SPD MEDIUM CAGE BLK", "cat": "後撥", "brand": "SRAM", "iface": {"速別": "11"}, "ver": "2015.10", "active": true, "cost": 1383, "usd": 47.2, "curr": "USD", "src": "2015價格表"}, {"no": "X7", "name": "RD X7 TYPE 2.1 LONG CAGE 10SPD BLK", "cat": "後撥", "brand": "SRAM", "iface": {"速別": "10"}, "ver": "2015.10", "active": true, "cost": 748, "usd": 25.53, "curr": "USD", "src": "2015價格表"}, {"no": "CAA0753K-10SERIES", "name": "ZS44/28.6/H15|ZS56/40 TOP = CAA0210K, BOTTOM =", "cat": "碗組", "brand": "CANE CREEK", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 211, "usd": 7.19, "curr": "NTD", "src": "2015價格表"}, {"no": "#125195", "name": "LOWER CUP,HEADSHOCK", "cat": "碗組", "brand": "TANGESEIKI", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 38, "usd": 1.28, "curr": "NTD", "src": "2015價格表"}, {"no": "#125196", "name": "UPPER CUP , HEADSHOCK", "cat": "碗組", "brand": "TANGESEIKI", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 47, "usd": 1.6, "curr": "NTD", "src": "2015價格表"}, {"no": "NO.23/CC", "name": "INTEGRATED TYPE ; SEALED BEARING / ECONOMICAL ", "cat": "碗組", "brand": "TH (FSA)", "iface": {"輪徑": "20吋"}, "ver": "2015.10", "active": true, "cost": 84, "usd": 2.88, "curr": "NTD", "src": "2015價格表"}, {"no": "NO.44E", "name": "INTEGRATED TYPE ; SEALED BEARING / 1-1/8 TOP M", "cat": "碗組", "brand": "TH (FSA)", "iface": {"剎車": "六釘", "軸": "15x100"}, "ver": "2015.10", "active": true, "cost": 107, "usd": 3.64, "curr": "NTD", "src": "2015價格表"}, {"no": "NO.57BP", "name": "STANDARD OPTION - 25MM MATTE BLACK TOP COVER (", "cat": "碗組", "brand": "TH (FSA)", "iface": {"剎車": "六釘"}, "ver": "2015.10", "active": true, "cost": 64, "usd": 2.17, "curr": "NTD", "src": "2015價格表"}, {"no": "VP-MH307PC", "name": "THREAD TYPE ; SEMI-INTERGRATED // H=20.5 25.4-", "cat": "碗組", "brand": "VP", "iface": {"輪徑": "20吋"}, "ver": "2015.10", "active": true, "cost": 93, "usd": 3.19, "curr": "NTD", "src": "2015價格表"}, {"no": "NO.10P", "name": "SEMI-INTEGRATED TYPE ; CATRIDGE/BALL RETAINER ", "cat": "碗組", "brand": "TH (FSA)", "iface": {"軸": "15x100"}, "ver": "2015.10", "active": true, "cost": 30, "usd": 1.02, "curr": "NTD", "src": "2015價格表"}, {"no": "NW-480", "name": "PLASTIC OPC BODY, AXLE :9/16\" BORON, REFLECTOR", "cat": "踏板", "brand": "FPD", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 80, "usd": 2.72, "curr": "NTD", "src": "2015價格表"}, {"no": "NWL-316RP", "name": "ALLOY OPC BODY, AXLE :9/16\" BORON, REFLECTOR :", "cat": "踏板", "brand": "FPD", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 113, "usd": 3.87, "curr": "NTD", "src": "2015價格表"}, {"no": "NWL-393L", "name": "ALLOY OPC BODY, AXLE :9/16\" BORON, REFLECTOR :", "cat": "踏板", "brand": "FPD", "iface": {"規格": "待人工補充"}, "ver": "2015.10", "active": true, "cost": 81, "usd": 2.78, "curr": "NTD", "src": "2015價格表"}];
 
 const catSel=document.getElementById('cat');
 const stdSel=document.getElementById('std');
@@ -667,8 +776,11 @@ function render(list,filter){
   if(!list.length){result.innerHTML='<div class="callout" style="border-color:var(--amber)">查無符合 <b>'+filter+'</b> 的零件。</div>';return;}
   let rows=list.map(p=>{
     const specs=Object.entries(p.iface).map(([k,v])=>'<span class="spec-tag">'+k+': '+v+'</span>').join('');
-    return '<tr><td><b style="color:var(--ink)">'+p.no+'</b><br><span style="font-size:12.5px;color:var(--sub)">'+p.name+'</span></td>'+
-      '<td>'+specs+'</td><td>NT$ '+p.cost+'</td>'+
+    const priceTxt = p.usd ? ('NT$ '+p.cost+'<br><span style="font-size:12px;color:var(--sub)">US$ '+p.usd+'</span>') : ('NT$ '+p.cost);
+    const brandTxt = p.brand ? (' · '+p.brand) : '';
+    const srcBadge = p.src==='2015價格表' ? ' <span style="font-size:11px;color:#fcd34d;background:rgba(255,180,84,.12);padding:1px 6px;border-radius:4px">2015表</span>' : '';
+    return '<tr><td><b style="color:var(--ink)">'+p.no+'</b>'+srcBadge+'<br><span style="font-size:12.5px;color:var(--sub)">'+p.cat+brandTxt+'｜'+p.name+'</span></td>'+
+      '<td>'+specs+'</td><td>'+priceTxt+'</td>'+
       '<td><span class="ver '+(p.active?'on':'off')+'">v'+p.ver+' · '+(p.active?'有效':'已失效')+'</span></td></tr>';
   }).join('');
   result.innerHTML='<p class="muted" style="margin:6px 0 10px">符合條件 <span class="count">'+list.length+'</span> 件（僅列 is_active=true）</p>'+
