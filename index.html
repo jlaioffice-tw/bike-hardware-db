@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能硬體與自行車零件資料庫</title>
+<style>
+:root{
+  --bg:#0f1420; --panel:#161d2e; --panel2:#1d2739; --line:#2a3650;
+  --ink:#e8edf7; --sub:#9fb0cc; --accent:#3ea6ff; --accent2:#34d3a6;
+  --amber:#ffb454; --chip:#233049;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.7;
+  font-size:16px; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+header.hero{
+  padding:40px 20px 28px;
+  background:radial-gradient(1200px 400px at 20% -10%,#1b3a5c 0%,transparent 60%),
+             linear-gradient(180deg,#12233d 0%,var(--bg) 100%);
+  border-bottom:1px solid var(--line);
+}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+.badge{display:inline-block;font-size:12.5px;letter-spacing:.5px;
+  color:var(--accent2);border:1px solid var(--line);border-radius:20px;
+  padding:4px 12px;background:var(--panel);margin-bottom:14px}
+h1{font-size:clamp(26px,4.5vw,40px);margin:0 0 10px;line-height:1.25}
+.lead{color:var(--sub);font-size:clamp(15px,2vw,17px);max-width:760px;margin:0}
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(15,20,32,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 18px}
+.tab-btn{flex:0 0 auto;min-height:44px;padding:8px 16px;border-radius:9px;
+  background:transparent;color:var(--sub);border:1px solid transparent;
+  font-size:15px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.tab-btn:hover{color:var(--ink);background:var(--panel)}
+.tab-btn.active{color:#fff;background:var(--accent);border-color:var(--accent)}
+main{padding:30px 0 60px}
+section.panel{display:none;animation:fade .25s ease}
+section.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(21px,3vw,27px);margin:0 0 6px}
+h3{font-size:19px;margin:26px 0 10px;color:var(--accent)}
+.muted{color:var(--sub);margin:0 0 20px;font-size:15px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}
+.card h4{margin:0 0 8px;font-size:16.5px}
+.card p{margin:0;color:var(--sub);font-size:14.5px}
+.card .tag{color:var(--accent2);font-size:13px;font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--panel);
+  border-radius:11px;overflow:hidden;font-size:14.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel2);color:var(--ink);font-weight:600}
+td{color:var(--sub)}
+tr:last-child td{border-bottom:none}
+.tbl-scroll{overflow-x:auto;border-radius:11px}
+code,pre{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+pre{background:#0b1017;border:1px solid var(--line);border-radius:11px;
+  padding:15px 16px;overflow-x:auto;font-size:13px;line-height:1.55;color:#cfe0f5;margin:8px 0}
+.kw{color:#3ea6ff}.str{color:#34d3a6}.com{color:#6b7a94}.num{color:#ffb454}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:8px;
+  padding:5px 11px;font-size:13.5px}
+.callout{border-left:4px solid var(--accent2);background:var(--panel);
+  padding:13px 16px;border-radius:0 10px 10px 0;margin:16px 0;color:var(--ink);font-size:14.5px}
+/* 互動查詢 */
+.query-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:150px;flex:1}
+.field label{font-size:13.5px;color:var(--sub)}
+.field select{min-height:44px;background:var(--panel2);color:var(--ink);
+  border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:15px;font-family:inherit}
+.btn{min-height:44px;padding:0 20px;border:none;border-radius:9px;cursor:pointer;
+  background:var(--accent);color:#fff;font-size:15px;font-family:inherit;font-weight:600}
+.btn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.count{color:var(--amber);font-weight:600}
+.spec-tag{display:inline-block;background:var(--chip);border:1px solid var(--line);
+  border-radius:6px;padding:2px 8px;font-size:12.5px;color:var(--accent);margin:2px 3px 2px 0}
+.ver{font-size:12px;padding:2px 8px;border-radius:20px}
+.ver.on{background:rgba(52,211,166,.15);color:var(--accent2)}
+.ver.off{background:rgba(159,176,204,.12);color:var(--sub)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--sub);font-size:13.5px;text-align:center}
+@media(max-width:560px){.query-bar{flex-direction:column;align-items:stretch}.field,select{width:100%}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">開源硬體 · 自行車零件 · 資料架構 · Jev 決策</span>
+    <h1>智能硬體與自行車零件資料庫</h1>
+    <p class="lead">把開源方案庫、零件相容性標準、自建資料庫的欄位設計、React+Express 後端架構，以及 Jev 決策模型入門整合成一頁速查網站，並附一個可實際操作的零件相容性查詢演示。</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap">
+    <button class="tab-btn active" data-tab="overview">總覽</button>
+    <button class="tab-btn" data-tab="oshw">開源硬體方案庫</button>
+    <button class="tab-btn" data-tab="bike">自行車零件資料庫</button>
+    <button class="tab-btn" data-tab="schema">資料庫與 API 架構</button>
+    <button class="tab-btn" data-tab="jev">Jev 決策模型</button>
+    <button class="tab-btn" data-tab="demo">相容性查詢演示</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 總覽 -->
+  <section class="panel active" id="overview">
+    <h2>專案地圖</h2>
+    <p class="muted">從「直接用現成的」到「自己蓋一套」，四條主線一目了然。</p>
+    <div class="grid">
+      <div class="card"><h4>1. 開源硬體方案庫</h4><p>立創開源平台沉澱 <b style="color:var(--ink)">5 萬+</b> 開源專案，每個都是「原理圖+PCB+BOM+程式碼」全套；嘉立創 EDA 內建 <b style="color:var(--ink)">140 萬</b> 器件庫並可經 API/CLI 由 AI 直接操作。</p></div>
+      <div class="card"><h4>2. 自行車零件資料庫</h4><p>現成資源用 BikeLab-pedia（相容標準）+ bikegeo（3200+ 车架幾何）；自建核心是把「接口規格」與「版本」兩件事管住。</p></div>
+      <div class="card"><h4>3. 資料庫與 API 架構</h4><p>PostgreSQL 三層表（標準庫→零件庫→BOM 版本控制），配 React 18 + Express + Sequelize，用 JSONB 做相容性查詢。</p></div>
+      <div class="card"><h4>4. Jev 決策模型</h4><p>TypeSafe AI 的「系統一」模型，不生成文字、只輸出帶機率的結構化判斷，三種原語 Noul／Choice／Score，延遲 70–500ms。</p></div>
+    </div>
+    <div class="callout">一句話串起來：<b>開源平台給方案模板 → 嘉立創 EDA 給器件與即時庫存 → 自建資料庫管規格與版本 → React/Express 做介面 → Jev 做快速判斷決策。</b>這就是華強北那套 AI 系統能自動生成可下單 BOM 的底層邏輯。</div>
+  </section>
+
+  <!-- 開源硬體 -->
+  <section class="panel" id="oshw">
+    <h2>開源硬體方案庫</h2>
+    <p class="muted">能直接抄的方案 + 能直接買的核心板。</p>
+
+    <h3>立創開源硬體平台（OSHWHub）</h3>
+    <p class="muted" style="margin-top:-4px">嘉立創 2019 年推出，5 萬+ 開源專案、100 萬開發者；每個專案一鍵線上開啟，直接對接立創商城庫存價格、PCB 打樣、SMT 貼片。</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>可直接複刻的 AI 硬體專案</th><th>核心配置</th><th>說明</th></tr></thead>
+      <tbody>
+        <tr><td>光波導 AR 眼鏡 Btai1</td><td>全志 V821 + 杰理 JL7016 + MicroLED</td><td>640×480 單綠顯示、800 萬相機、磁吸電池</td></tr>
+        <tr><td>實戰派 S31 開發板</td><td>ESP32-S31 + 16MB Flash</td><td>GC0308 相機、2 吋觸控、ES8389 音訊、IMU</td></tr>
+        <tr><td>CyberDuck 具身智能平台</td><td>泰山派 RK3566 主控</td><td>相機+雷射環+TOF，低本多模態</td></tr>
+        <tr><td>表面肌電智慧手錶</td><td>8 通道 sEMG + BLE</td><td>手勢辨識交互</td></tr>
+        <tr><td>關燈神器</td><td>CI13161 離線語音晶片</td><td>離線語音控制舵機</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>嘉立創 EDA（零件資料來源）</h3>
+    <p>內建超 140 萬免費器件與封裝庫，多關聯 3D 模型，直接對接立創商城即時庫存價格。關鍵在於提供完整 <b style="color:var(--ink)">API 與 CLI 能力，可經腳本或 AI 直接操作</b>，從畫工程到輸出製造檔案全自動——這是 AI 自動生成 BOM 的技術底座。</p>
+
+    <h3>其他可用資源</h3>
+    <div class="chips">
+      <span class="chip">Seeed XIAO 系列（ESP32-S3 / nRF52840 / RP2350）</span>
+      <span class="chip">塗鴉 Tuya T5（Wi-Fi6+BLE5.4、TuyaOpen）</span>
+      <span class="chip">NVIDIA JetBot（GitHub 完整設計檔）</span>
+      <span class="chip">阿莫電子論壇 amobbs.com</span>
+    </div>
+  </section>
+
+  <!-- 自行車 -->
+  <section class="panel" id="bike">
+    <h2>自行車零件資料庫</h2>
+    <p class="muted">直接用現成的，或自己蓋。</p>
+
+    <h3>現成資源</h3>
+    <div class="grid">
+      <div class="card"><span class="tag">相容性標準</span><h4>BikeLab-pedia</h4><p>依 9 大叢集整理——傳動（HG/XD/Microspline/UDH）、五通（BSA/BB30/PF30/T47）、剎車（平裝/柱裝、中鎖/六釘）、軸（快拆/桶軸/Boost 148）、輪胎（ETRTO）、碗組（SHIS）。判斷「能不能裝」的核心。</p></div>
+      <div class="card"><span class="tag">幾何參數</span><h4>bikegeo</h4><p>社區已貢獻 3200+ 款車架幾何資料，可匯入官方幾何表做差分對比，支援 DXF/DWG/STEP 輸出。</p></div>
+      <div class="card"><span class="tag">現成 ERP</span><h4>React 可直接複刻</h4><p>Supreme ERP（React+Node+MySQL，多級 BOM+序列號追蹤）、Cycl.io、BOM 物料管理系統、零件屋。</p></div>
+    </div>
+
+    <h3>自建資料庫：一份可下單、可報價、可追溯的零件表</h3>
+    <p class="muted" style="margin-top:-4px">成败關鍵在欄位設計，每行必須有這 6 個欄位：</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>欄位</th><th>範例</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td>零件名+位置</td><td>後撥，7 速，直裝</td><td>不看圖就能辨識</td></tr>
+        <tr><td>品牌與型號</td><td>廠商自有編號</td><td>日後做替代決策</td></tr>
+        <tr><td>每車數量</td><td>1、2、或一套</td><td>整車訂單轉零件訂單</td></tr>
+        <tr><td><b style="color:var(--ink)">接口規格</b></td><td>夾持徑、軸標準、安裝座</td><td><b style="color:var(--amber)">唯一決定能否裝上的欄位</b></td></tr>
+        <tr><td><b style="color:var(--ink)">版本 / 日期</b></td><td>該行對應修訂版</td><td><b style="color:var(--amber)">防止同時訂到兩個版本</b></td></tr>
+        <tr><td>備件比例</td><td>每百輛幾件</td><td>決定备件備貨量</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout">鐵律：<b>絕不能原地改寫 BOM。</b>坐墊、外胎、變速手一變，版本號就變，舊版本必須留給已在市場的車——原地改寫後，文件只描述今天的車、服務不了去年的車。</div>
+  </section>
+
+  <!-- 架構 -->
+  <section class="panel" id="schema">
+    <h2>資料庫與 API 架構</h2>
+    <p class="muted">PostgreSQL 三層表 + React/Express 後端。</p>
+
+    <h3>資料庫三層設計</h3>
+    <div class="chips">
+      <span class="chip">standards 標準庫</span><span class="chip">→</span>
+      <span class="chip">parts 零件主表（版本控制）</span><span class="chip">→</span>
+      <span class="chip">bom 整車引用（鎖定版本）</span>
+    </div>
+<pre><span class="com">-- 零件主表：接口規格(JSONB) + 版本控制，聯合唯一鍵</span>
+<span class="kw">CREATE TABLE</span> parts (
+  part_number <span class="kw">VARCHAR</span>(<span class="num">50</span>) <span class="kw">NOT NULL</span>,   <span class="com">-- 廠商編號</span>
+  name        <span class="kw">VARCHAR</span>(<span class="num">200</span>) <span class="kw">NOT NULL</span>,
+  category    <span class="kw">VARCHAR</span>(<span class="num">50</span>)  <span class="kw">NOT NULL</span>,   <span class="com">-- 後撥/五通/輪組…</span>
+  interface_json <span class="kw">JSONB</span> <span class="kw">NOT NULL</span>,        <span class="com">-- 【核心1】{"五通":"BSA","軸":"Boost148"}</span>
+  version     <span class="kw">VARCHAR</span>(<span class="num">20</span>) <span class="kw">DEFAULT</span> <span class="str">'1.0'</span>,<span class="com">-- 【核心2】版本號</span>
+  is_active   <span class="kw">BOOLEAN</span> <span class="kw">DEFAULT</span> <span class="kw">TRUE</span>,
+  qty_per_bike <span class="kw">INT</span> <span class="kw">DEFAULT</span> <span class="num">1</span>,
+  spare_ratio <span class="kw">DECIMAL</span>(<span class="num">3</span>,<span class="num">2</span>) <span class="kw">DEFAULT</span> <span class="num">0.05</span>,
+  <span class="kw">UNIQUE</span>(part_number, version)
+);
+
+<span class="com">-- 相容性查詢：PostgreSQL JSONB 包含運算符 @&gt;</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> parts
+<span class="kw">WHERE</span> is_active = <span class="kw">TRUE</span>
+  <span class="kw">AND</span> interface_json @&gt; <span class="str">'{&quot;塔基&quot;:&quot;Microspline&quot;}'</span>;</pre>
+
+    <h3>後端 API 端點（Node.js + Express + Sequelize）</h3>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>方法</th><th>端點</th><th>功能</th></tr></thead>
+      <tbody>
+        <tr><td><b style="color:var(--accent2)">GET</b></td><td>/api/parts?category=&brand=</td><td>零件列表（可篩選）</td></tr>
+        <tr><td><b style="color:var(--accent2)">GET</b></td><td>/api/parts/compatible?category=&standard_name=</td><td>相容性查詢（JSONB @&gt;）</td></tr>
+        <tr><td><b style="color:var(--accent2)">POST</b></td><td>/api/parts/:part_number/upgrade</td><td>版本升級（舊版失效，事務安全）</td></tr>
+        <tr><td><b style="color:var(--accent2)">GET</b></td><td>/api/boms/:model_id</td><td>取整車 BOM + 總成本</td></tr>
+        <tr><td><b style="color:var(--accent2)">GET</b></td><td>/api/boms/:model_id/purchase-list</td><td>依生產數生成採購清單（含备件）</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout">技術棧：<b>React 18 + TypeScript + Ant Design + Vite</b>（前端）／<b>Node.js + Express + Sequelize + PostgreSQL</b>（後端）。版本升級用 <code>sequelize.transaction()</code> 保證原子性，不提供直接改規格介面——必須走 upgrade。</div>
+  </section>
+
+  <!-- Jev -->
+  <section class="panel" id="jev">
+    <h2>Jev 決策模型入門</h2>
+    <p class="muted">TypeSafe AI 的「系統一」模型——為判斷而生，不生成文字。</p>
+
+    <h3>三種問題原語</h3>
+    <div class="grid">
+      <div class="card"><span class="tag">Noul</span><h4>是非判斷</h4><p>判斷某陳述是否為真，回傳 0~1 機率（接近 1 為是）。例：「這則訊息 convey 緊急嗎」。</p></div>
+      <div class="card"><span class="tag">Choice</span><h4>多選一</h4><p>在你給定的選項中選一個，回傳選中項及各選項機率。例：「該由 billing 還是 technical 處理」。</p></div>
+      <div class="card"><span class="tag">Score</span><h4>量表打分</h4><p>在有序檔位中打分（如 0–5 分），回傳具體分值。</p></div>
+    </div>
+
+    <h3>最小呼叫範例</h3>
+<pre><span class="kw">from</span> typesafe_sdk <span class="kw">import</span> Choice, Noul, TypeSafeClient
+
+client = TypeSafeClient()  <span class="com"># 需設定 TYPESAFE_API_KEY</span>
+resp = client.system_one(
+    state=<span class="str">"我已經試著連線 Stripe 帳號好幾天了..."</span>,
+    questions={
+        <span class="str">"department"</span>: Choice(
+            instructions=<span class="str">"哪個團隊該處理"</span>,
+            criteria={<span class="str">"billing"</span>:<span class="str">"付款問題"</span>, <span class="str">"technical"</span>:<span class="str">"Bug"</span>}),
+        <span class="str">"is_urgent"</span>: Noul(instructions=<span class="str">"訊息傳達急迫性"</span>),
+    })
+print(resp.answers[<span class="str">"department"</span>].choice)  <span class="com"># technical</span></pre>
+
+    <div class="grid">
+      <div class="card"><h4>優勢</h4><p>延遲低至 70–500ms、成本極低、RLCD 訓練確保機率準確，直接回傳 JSON 供程式呼叫。</p></div>
+      <div class="card"><h4>限制</h4><p>只接受文字（不支援圖/音/影）、無串流輸出、閉源僅雲端 API、無法本地部署。</p></div>
+    </div>
+  </section>
+
+  <!-- 演示 -->
+  <section class="panel" id="demo">
+    <h2>零件相容性查詢演示</h2>
+    <p class="muted">模擬 <code>interface_json @&gt; {...}</code> 的 JSONB 包含查詢——選一個接口規格，即時筛出相容零件。</p>
+
+    <div class="query-bar">
+      <div class="field">
+        <label for="cat">接口類別（category）</label>
+        <select id="cat"></select>
+      </div>
+      <div class="field">
+        <label for="std">規格值（standard）</label>
+        <select id="std"></select>
+      </div>
+      <div class="field" style="flex:0 0 auto">
+        <label style="visibility:hidden">動作</label>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="run">查詢相容零件</button>
+          <button class="btn sec" id="reset">重置</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="result"></div>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap">此網站彙整對話中的開源硬體、自行車零件資料庫、API 架構與 Jev 決策內容；資料僅供架構參考。</div>
+</footer>
+
+<script>
+/* ---- 頁籤切換 ---- */
+const btns=[...document.querySelectorAll('.tab-btn')];
+const panels=[...document.querySelectorAll('.panel')];
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>x.classList.toggle('active',x===b));
+  panels.forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+/* ---- 範例零件資料 ---- */
+const PARTS=[
+ {no:'RD-M8100',name:'後撥 12 速',cat:'後撥',brand:'Shimano',iface:{塔基:'Microspline',速別:'12'},ver:'2.0',active:true,cost:2600},
+ {no:'RD-M7100',name:'後撥 11 速',cat:'後撥',brand:'Shimano',iface:{塔基:'HG',速別:'11'},ver:'1.0',active:true,cost:1400},
+ {no:'X01-REAR',name:'後撥 12 速',cat:'後撥',brand:'SRAM',iface:{塔基:'XD',速別:'12'},ver:'1.2',active:true,cost:3100},
+ {no:'BB-BSA24',name:'五通軸心',cat:'五通',brand:'Shimano',iface:{五通:'BSA',軸徑:'24mm'},ver:'1.0',active:true,cost:900},
+ {no:'BB-PF30',name:'五通軸心',cat:'五通',brand:'SRAM',iface:{五通:'PF30',軸徑:'30mm'},ver:'1.0',active:false,cost:1100},
+ {no:'BB-T47',name:'五通軸心',cat:'五通',brand:'Wheels Mfg',iface:{五通:'T47',軸徑:'30mm'},ver:'2.0',active:true,cost:1300},
+ {no:'WH-BOOST',name:'輪組 29er',cat:'輪組',brand:'DT Swiss',iface:{軸:'Boost148',輪徑:'ETRTO622',剎車:'中鎖'},ver:'1.1',active:true,cost:7800},
+ {no:'WH-QR135',name:'輪組 700C',cat:'輪組',brand:'Shimano',iface:{軸:'快拆135',輪徑:'ETRTO622',剎車:'六釘'},ver:'1.0',active:true,cost:4200},
+ {no:'RS-M8120',name:'卡鉗 四活塞',cat:'剎車',brand:'Shimano',iface:{剎車:'平裝',轉子:'203'},ver:'1.0',active:true,cost:2900},
+ {no:'CR-MAXX',name:'外胎 29x2.4',cat:'外胎',brand:'Maxxis',iface:{輪徑:'ETRTO622',胎寬:'2.4'},ver:'3.0',active:true,cost:1500},
+ {no:'CS-M8100',name:'飛輪 10-51T',cat:'飛輪',brand:'Shimano',iface:{塔基:'Microspline',速別:'12'},ver:'1.0',active:true,cost:2300},
+ {no:'SET-KIT',name:'傳動套裝',cat:'飛輪',brand:'SRAM',iface:{塔基:'XD',速別:'12'},ver:'1.0',active:false,cost:3600}
+];
+
+const catSel=document.getElementById('cat');
+const stdSel=document.getElementById('std');
+const result=document.getElementById('result');
+
+/* 收集每個 category 下所有標準值 */
+function allCats(){const s=new Set();PARTS.forEach(p=>Object.keys(p.iface).forEach(k=>s.add(k)));return[...s];}
+function stdsFor(cat){const s=new Set();PARTS.forEach(p=>{if(p.iface[cat]!==undefined)s.add(p.iface[cat])});return[...s];}
+
+function fillCats(){catSel.innerHTML='';allCats().forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;catSel.appendChild(o)});fillStds();}
+function fillStds(){stdSel.innerHTML='';stdsFor(catSel.value).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;stdSel.appendChild(o)});}
+catSel.addEventListener('change',fillStds);
+
+function render(list,filter){
+  if(!list.length){result.innerHTML='<div class="callout" style="border-color:var(--amber)">查無符合 <b>'+filter+'</b> 的零件。</div>';return;}
+  let rows=list.map(p=>{
+    const specs=Object.entries(p.iface).map(([k,v])=>'<span class="spec-tag">'+k+': '+v+'</span>').join('');
+    return '<tr><td><b style="color:var(--ink)">'+p.no+'</b><br><span style="font-size:12.5px;color:var(--sub)">'+p.name+'</span></td>'+
+      '<td>'+specs+'</td><td>NT$ '+p.cost+'</td>'+
+      '<td><span class="ver '+(p.active?'on':'off')+'">v'+p.ver+' · '+(p.active?'有效':'已失效')+'</span></td></tr>';
+  }).join('');
+  result.innerHTML='<p class="muted" style="margin:6px 0 10px">符合條件 <span class="count">'+list.length+'</span> 件（僅列 is_active=true）</p>'+
+    '<div class="tbl-scroll"><table><thead><tr><th>零件</th><th>接口規格</th><th>單價</th><th>版本狀態</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function run(){
+  const c=catSel.value,s=stdSel.value;
+  const list=PARTS.filter(p=>p.active && p.iface[c]===s);
+  render(list,c+' = '+s);
+}
+document.getElementById('run').addEventListener('click',run);
+document.getElementById('reset').addEventListener('click',()=>{fillCats();result.innerHTML='';});
+
+/* 初始化 */
+fillCats();
+result.innerHTML='<div class="callout">預設示範：塔基 = Microspline 的相容零件。</div>'+
+  '<script>/*noop*/</'+'script>';
+/* 首次自動示範一次 */
+catSel.value='塔基';fillStds();stdSel.value='Microspline';run();
+</script>
+</body>
+</html>
