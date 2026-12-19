@@ -688,26 +688,30 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--sub);font-siz
 
     <div class="bike-switcher" id="bike-switcher" style="display:none"></div>
 
-    <div class="query-bar" id="an-compat-bar" style="margin-top:22px;margin-bottom:10px">
-      <div class="field">
-        <label for="an-bike-select" id="an-lbl-bike">車種選擇（12 種）</label>
-        <select id="an-bike-select"></select>
+    <div class="query-bar" id="an-compat-bar" style="margin-top:22px;margin-bottom:10px;flex-direction:column;align-items:stretch;gap:12px">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+        <div class="field" style="flex:1 1 280px;max-width:460px">
+          <label for="an-bike-select" id="an-lbl-bike">車種選擇（12 種）</label>
+          <select id="an-bike-select"></select>
+        </div>
+        <div class="field" style="flex:2 1 280px;min-width:240px">
+          <label style="visibility:hidden">info</label>
+          <div id="an-compat-hint" style="font-size:13px;color:var(--sub);padding:9px 12px;background:rgba(15,23,42,.55);border:1px solid var(--line);border-radius:8px;min-height:42px;display:flex;align-items:center"></div>
+        </div>
       </div>
-      <div class="field" style="flex:0 0 180px">
-        <label for="an-wheel-size" id="an-lbl-wheel">輪徑（ETRTO）</label>
-        <select id="an-wheel-size"></select>
-      </div>
-      <div class="field" style="flex:0 0 150px">
-        <label for="an-front-rings" id="an-lbl-rings">前齒盤（1x/2x/3x）</label>
-        <select id="an-front-rings"></select>
-      </div>
-      <div class="field">
-        <label for="an-compat-speed" id="an-lbl-speed">後飛輪速別（speed）</label>
-        <select id="an-compat-speed"></select>
-      </div>
-      <div class="field" style="flex:2;min-width:220px">
-        <label style="visibility:hidden">info</label>
-        <div id="an-compat-hint" style="font-size:13px;color:var(--sub);padding:9px 12px;background:rgba(15,23,42,.55);border:1px solid var(--line);border-radius:8px;min-height:42px;display:flex;align-items:center"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding-top:10px;border-top:1px solid var(--line)">
+        <div class="field" style="flex:1 1 200px">
+          <label for="an-wheel-size" id="an-lbl-wheel">輪徑（ETRTO）</label>
+          <select id="an-wheel-size"></select>
+        </div>
+        <div class="field" style="flex:1 1 180px">
+          <label for="an-front-rings" id="an-lbl-rings">前齒盤（1x/2x/3x）</label>
+          <select id="an-front-rings"></select>
+        </div>
+        <div class="field" style="flex:1 1 200px">
+          <label for="an-compat-speed" id="an-lbl-speed">後飛輪速別（speed）</label>
+          <select id="an-compat-speed"></select>
+        </div>
       </div>
     </div>
     <div class="an-stage">
@@ -1398,13 +1402,13 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
   const anLblBike = document.getElementById('an-lbl-bike');
 
   const AN_SPD_META = {
-    '1s':  {zh:'單速／內變（無外變速器）', en:'Single-Speed / IGH', noteZh:'單速鏈條 1/8" 或 3/32"，免保養、適合城市／BMX／內變載貨車。', noteEn:'1/8" or 3/32" chain; low-maintenance for BMX, city, or IGH cargo bikes.'},
-    '6-8': {zh:'6–8 速（傳統 HG）', en:'6–8 Speed (HG)', noteZh:'相容傳統 HG 棘輪座與 6–8 速鏈條，常見於入門通勤、童車與折疊車。', noteEn:'Uses standard HG freehub and 6–8s chain; common on entry, kids & folding bikes.'},
-    '9':   {zh:'9 速（HG）', en:'9 Speed (HG)', noteZh:'入門公路（Sora）、平把健身、折疊與 XC 入門常用，相容 HG 棘輪座。', noteEn:'Entry road (Sora), hybrid, folding & entry MTB on HG freehub.'},
-    '10':  {zh:'10 速（HG）', en:'10 Speed (HG)', noteZh:'留意公路（Tiagra）與登山拉線比不同，建議同系統搭配。', noteEn:'Watch road vs MTB pull ratios; match within the same groupset.'},
-    '11':  {zh:'11 速（HG11 / XD）', en:'11 Speed (HG11 / XD)', noteZh:'公路 11 速需寬體 HG11；SRAM 10T 飛輪需搭 XD 棘輪座。', noteEn:'Road 11s needs HG11; SRAM 10T cog requires XD freehub.'},
-    '12':  {zh:'12 速（MS / XD / XDR）', en:'12 Speed (MS / XD / XDR)', noteZh:'10T 小齒須搭 Micro Spline（Shimano）或 XD / XDR（SRAM）棘輪座。', noteEn:'10T cog requires Micro Spline (Shimano) or XD / XDR (SRAM).'},
-    '13':  {zh:'13 速（N3W / XDR）', en:'13 Speed (N3W / XDR)', noteZh:'Campagnolo Ekar 採 N3W 棘輪座；SRAM XPLR 13 速採 XDR。', noteEn:'Campagnolo Ekar uses N3W; SRAM XPLR 13s uses XDR.'}
+    '1s':  {zh:'單速／內變（無外變速器）', en:'Single-Speed / IGH'},
+    '6-8': {zh:'6–8 速（傳統 HG）', en:'6–8 Speed (HG)'},
+    '9':   {zh:'9 速（HG）', en:'9 Speed (HG)'},
+    '10':  {zh:'10 速（HG）', en:'10 Speed (HG)'},
+    '11':  {zh:'11 速（HG11 / XD）', en:'11 Speed (HG11 / XD)'},
+    '12':  {zh:'12 速（MS / XD / XDR）', en:'12 Speed (MS / XD / XDR)'},
+    '13':  {zh:'13 速（N3W / XDR）', en:'13 Speed (N3W / XDR)'}
   };
   const AN_BIKE_SPEEDS = {
     road:    ['6-8','9','10','11','12'],
@@ -1514,7 +1518,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const totTxt = totalSpeedText(fCnt, sid, en);
     const label = en ? 'Total: ' : '總速別：';
     anHintEl.innerHTML = meta
-      ? ('<span><b style="color:#5eead4">' + whlTxt + '</b><b style="color:#fcd34d">' + label + totTxt + '</b> ｜ ' + (en ? meta.noteEn : meta.noteZh) + '</span>')
+      ? ('<span><b style="color:#5eead4">' + whlTxt + '</b><b style="color:#fcd34d">' + label + totTxt + '</b></span>')
       : '';
   }
   if(anWhlEl) anWhlEl.addEventListener('change', updateCompatHint);
