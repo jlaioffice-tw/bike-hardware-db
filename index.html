@@ -642,6 +642,15 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
 .bsc-audit-table th { color:#94a3b8; font-weight:600; }
 .bsc-audit-table tr.active-row { background:rgba(56,189,248,.12); }
 .bsc-audit-wrap { max-height:260px; overflow:auto; margin-top:10px; border:1px solid rgba(148,163,184,.16); border-radius:8px; }
+
+/* === #anatomy 4-Domain Grouped BOM Overview List === */
+#an-parts-grid.an-grouped { display:block !important; }
+.an-dom-group { margin-bottom:18px; }
+.an-dom-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 12px; border-radius:9px; margin-bottom:10px; font-weight:700; font-size:13.5px; background:rgba(15,23,42,.82); border:1px solid rgba(148,163,184,.22); }
+.an-dom-head .an-dom-cnt { font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:999px; background:rgba(255,255,255,.08); }
+.an-dom-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; }
+.an-item-pin-badge { display:inline-block; margin-left:6px; padding:1px 6px; border-radius:999px; font-size:10.5px; font-weight:700; color:#0b1220; vertical-align:middle; }
+.an-item-box { font-size:10.5px; color:#64748b; margin-top:3px; }
 </style>
 </head>
 <body>
@@ -1519,30 +1528,96 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
 
     <div class="bom-models" id="bom-model-cards"></div>
 
-    <div class="bom-toolbar">
-      <div class="field" style="flex:0 0 150px">
-        <label for="bom-prod-qty">生產數量（台）</label>
-        <input type="number" min="1" step="1" id="bom-prod-qty" class="bom-input" value="50">
+    <div id="bom-spec-cost-wrap" style="margin:12px 0 16px">
+      <div class="bsc-head">
+        <div>
+          <div class="bsc-title" id="bsc-title">WJ Spec Sheet 成本結構・匯率與費用明細</div>
+          <div class="bsc-sub" id="bsc-sub">依據 WJ Spec Sheet(MY24)3.xlsm「Spec」&「Overhead」工作表建置，即時連動上方 BOM 原幣別單車成本</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <select id="bsc-preset-select" class="bom-input" style="max-width:220px;font-size:12px;padding:4px 8px"></select>
+          <button type="button" class="bsc-mini-btn" id="bsc-reset-btn">還原 Spec 預設</button>
+        </div>
       </div>
-      <div class="field" style="flex:0 0 170px;min-width:140px">
-        <label for="bom-cat-pick">品項（篩選）</label>
-        <select id="bom-cat-pick" class="bom-input"></select>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+        <div id="bsc-model-badge" style="flex:1;min-width:240px"></div>
+        <div style="display:flex;align-items:center;gap:8px;background:rgba(30,41,59,.72);border:1px solid rgba(252,211,77,.42);border-radius:8px;padding:6px 10px">
+          <label for="bom-prod-qty" id="bom-prod-qty-lbl" style="font-size:12px;font-weight:600;color:#fcd34d;white-space:nowrap">採購數量（台）</label>
+          <input type="number" min="1" step="1" id="bom-prod-qty" class="bom-input" value="50" style="width:92px;padding:4px 8px;font-size:13px;font-weight:700;text-align:right;background:#0b1220;border-color:rgba(252,211,77,.45);color:#f8fafc">
+        </div>
       </div>
-      <div class="field" style="flex:0 0 170px;min-width:140px">
-        <label for="bom-brand-pick">品牌（篩選）</label>
-        <select id="bom-brand-pick" class="bom-input"></select>
+
+      <div style="font-size:11.5px;color:#7dd3fc;font-weight:600;margin-bottom:6px" id="bsc-lbl-fees">① 費用・手續費與採購傭金明細（NTD）</div>
+      <div class="bsc-grid" style="grid-template-columns:repeat(auto-fit,minmax(195px,1fr))">
+        <div class="bsc-field">
+          <label id="bsc-l-asm">組車廠組立費用 (NTD)</label>
+          <select id="bsc-asm-opt" style="margin-bottom:5px;font-size:11.5px"></select>
+          <input type="number" id="bsc-asm" step="1">
+          <div id="bsc-asm-note" style="font-size:10px;color:#94a3b8;margin-top:3px;line-height:1.3"></div>
+        </div>
+        <div class="bsc-field">
+          <label id="bsc-l-frt">運輸費用 (NTD)</label>
+          <select id="bsc-frt-opt" style="margin-bottom:5px;font-size:11.5px"></select>
+          <input type="number" id="bsc-frt" step="1">
+          <div id="bsc-frt-note" style="font-size:10px;color:#94a3b8;margin-top:3px;line-height:1.3"></div>
+        </div>
+        <div class="bsc-field">
+          <label id="bsc-l-jl">JL 費用 / 手續費 (NTD)</label>
+          <select id="bsc-jl-opt" style="margin-bottom:5px;font-size:11.5px"></select>
+          <input type="number" id="bsc-jl" step="1">
+          <div id="bsc-jl-note" style="font-size:10px;color:#94a3b8;margin-top:3px;line-height:1.3"></div>
+        </div>
+        <div class="bsc-field">
+          <label id="bsc-l-mkt">內部行銷費用 (NTD)</label>
+          <select id="bsc-mkt-opt" style="margin-bottom:5px;font-size:11.5px"></select>
+          <input type="number" id="bsc-mkt" step="1">
+          <div id="bsc-mkt-note" style="font-size:10px;color:#94a3b8;margin-top:3px;line-height:1.3"></div>
+        </div>
+        <div class="bsc-field">
+          <label id="bsc-l-twc">台灣採購傭金 (NTD)</label>
+          <select id="bsc-twc-opt" style="margin-bottom:5px;font-size:11.5px"></select>
+          <input type="number" id="bsc-twc" step="0.01">
+          <div id="bsc-twc-note" style="font-size:10px;color:#94a3b8;margin-top:3px;line-height:1.3"></div>
+        </div>
+        <div class="bsc-field">
+          <label id="bsc-l-cnc">大陸採購傭金 (NTD)</label>
+          <select id="bsc-cnc-opt" style="margin-bottom:5px;font-size:11.5px"></select>
+          <input type="number" id="bsc-cnc" step="0.01">
+          <div id="bsc-cnc-note" style="font-size:10px;color:#94a3b8;margin-top:3px;line-height:1.3"></div>
+        </div>
       </div>
-      <div class="field" style="flex:2;min-width:220px">
-        <label for="bom-part-pick">從零件主表加入零件至目前 BOM</label>
-        <select id="bom-part-pick" class="bom-input"></select>
+
+      <div style="font-size:11.5px;color:#7dd3fc;font-weight:600;margin-bottom:6px" id="bsc-lbl-fx">② 匯率、利率、保固與報價參數</div>
+      <div class="bsc-grid">
+        <div class="bsc-field"><label>USD / NTD</label><input type="number" id="bsc-fx-ntd" step="0.1"></div>
+        <div class="bsc-field"><label>USD / JPY</label><input type="number" id="bsc-fx-jpy" step="0.5"></div>
+        <div class="bsc-field"><label>USD / RMB</label><input type="number" id="bsc-fx-rmb" step="0.05"></div>
+        <div class="bsc-field"><label>USD / EUR</label><input type="number" id="bsc-fx-eur" step="0.005"></div>
+        <div class="bsc-field"><label id="bsc-l-int">利率費用 Interest (%)</label><input type="number" id="bsc-int" step="0.5" min="0" max="15"></div>
+        <div class="bsc-field"><label id="bsc-l-war">保固預提 Warranty (%)</label><input type="number" id="bsc-war" step="0.5" min="0" max="10"></div>
+        <div class="bsc-field">
+          <label id="bsc-l-margin-opt">Margin 毛利選項</label>
+          <select id="bsc-margin-opt" style="font-size:11.5px">
+            <option value="custom">自訂報價</option>
+            <option value="0.95">Margin 5% (÷0.95)</option>
+            <option value="0.92">Margin 8% (÷0.92)</option>
+            <option value="0.90">Margin 10% (÷0.90)</option>
+            <option value="0.88">Margin 12% (÷0.88)</option>
+            <option value="0.865">Margin 13.5% (÷0.865)</option>
+          </select>
+        </div>
+        <div class="bsc-field"><label id="bsc-l-quote">目標報價 QUOTE (USD)</label><input type="number" id="bsc-quote" step="1" min="1"></div>
       </div>
-      <div class="field" style="flex:0 0 100px">
-        <label for="bom-add-qty">單車用量</label>
-        <input type="number" min="1" step="1" id="bom-add-qty" class="bom-input" value="1">
+      <div style="display:flex;align-items:center;gap:10px;margin:4px 0 8px;flex-wrap:wrap;padding:6px 10px;border-radius:8px;background:rgba(30,41,59,.45);border:1px solid rgba(252,211,77,.28)">
+        <label for="bsc-int-slider" style="font-size:11.5px;color:#cbd5e1;font-weight:600" id="bsc-l-slider">利率滑桿（所有零件 × %）：</label>
+        <input type="range" id="bsc-int-slider" min="0" max="15" step="0.5" value="5" style="flex:1;min-width:160px;max-width:300px;accent-color:#fcd34d">
+        <span id="bsc-int-readout" style="font-size:12.5px;font-weight:700;color:#fcd34d;min-width:44px">5.0%</span>
+        <span id="bsc-int-amt-note" style="font-size:11.5px;color:#93c5fd;white-space:nowrap"></span>
       </div>
-      <div class="field" style="flex:0 0 auto">
-        <button type="button" class="btn" id="bom-add-part-btn">加入 BOM</button>
-      </div>
+
+      <div class="bsc-note" id="bsc-crosscheck-note"></div>
+
     </div>
 
     <div class="bom-summary-strip" id="bom-summary-strip"></div>
@@ -1558,9 +1633,9 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
             <th>接口規格</th>
             <th style="text-align:right">單價 (原幣別)</th>
             <th style="text-align:right">單車用量</th>
-            <th style="text-align:right">單車小計</th>
+            <th style="text-align:right">單車小計 (NTD)</th>
             <th style="text-align:right">含備件採購數</th>
-            <th style="text-align:right">採購金額</th>
+            <th style="text-align:right">採購金額 (NTD)</th>
             <th>操作</th>
           </tr>
         </thead>
@@ -1599,71 +1674,6 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
       <div style="margin-top:8px">
         <button type="button" class="btn sec" id="parts-paste-btn">匯入貼上的 JSON</button>
       </div>
-    </div>
-  
-    <div id="bom-spec-cost-wrap">
-      <div class="bsc-head">
-        <div>
-          <div class="bsc-title" id="bsc-title">WJ Spec Sheet 成本結構・匯率與利率毛利折線圖</div>
-          <div class="bsc-sub" id="bsc-sub">依據 WJ Spec Sheet(MY24)3.xlsm「Spec」&「Overhead」工作表建置，即時連動上方 BOM 原幣別單車成本</div>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <select id="bsc-preset-select" class="bom-input" style="max-width:220px;font-size:12px;padding:4px 8px"></select>
-          <button type="button" class="bsc-mini-btn" id="bsc-reset-btn">還原 Spec 預設</button>
-        </div>
-      </div>
-
-      <div id="bsc-model-badge" style="margin-bottom:10px"></div>
-
-      <div style="font-size:11.5px;color:#7dd3fc;font-weight:600;margin-bottom:6px" id="bsc-lbl-fees">① 費用・手續費與採購傭金明細（NTD）</div>
-      <div class="bsc-grid">
-        <div class="bsc-field"><label id="bsc-l-asm">組車廠組立費用 (NTD)</label><input type="number" id="bsc-asm" step="1"></div>
-        <div class="bsc-field"><label id="bsc-l-frt">運輸費用 2in3out (NTD)</label><input type="number" id="bsc-frt" step="1"></div>
-        <div class="bsc-field"><label id="bsc-l-jl">JL 費用 / 手續費 (NTD)</label><input type="number" id="bsc-jl" step="1"></div>
-        <div class="bsc-field"><label id="bsc-l-mkt">內部行銷費用 (NTD)</label><input type="number" id="bsc-mkt" step="1"></div>
-        <div class="bsc-field"><label id="bsc-l-twc">台灣採購傭金 (NTD)</label><input type="number" id="bsc-twc" step="0.01"></div>
-        <div class="bsc-field"><label id="bsc-l-cnc">大陸採購傭金 (NTD)</label><input type="number" id="bsc-cnc" step="0.01"></div>
-      </div>
-
-      <div style="font-size:11.5px;color:#7dd3fc;font-weight:600;margin-bottom:6px" id="bsc-lbl-fx">② 匯率、利率、保固與報價參數</div>
-      <div class="bsc-grid">
-        <div class="bsc-field"><label>USD / NTD</label><input type="number" id="bsc-fx-ntd" step="0.1"></div>
-        <div class="bsc-field"><label>USD / JPY</label><input type="number" id="bsc-fx-jpy" step="0.5"></div>
-        <div class="bsc-field"><label>USD / RMB</label><input type="number" id="bsc-fx-rmb" step="0.05"></div>
-        <div class="bsc-field"><label>USD / EUR</label><input type="number" id="bsc-fx-eur" step="0.005"></div>
-        <div class="bsc-field"><label id="bsc-l-int">利率費用 Interest (%)</label><input type="number" id="bsc-int" step="0.5" min="0" max="15"></div>
-        <div class="bsc-field"><label id="bsc-l-war">保固預提 Warranty (%)</label><input type="number" id="bsc-war" step="0.5" min="0" max="10"></div>
-        <div class="bsc-field"><label id="bsc-l-quote">目標報價 QUOTE (USD)</label><input type="number" id="bsc-quote" step="1" min="1"></div>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px;margin:4px 0 8px;flex-wrap:wrap">
-        <label style="font-size:11.5px;color:#94a3b8" id="bsc-l-slider">快速拖動檢視利率 (%)：</label>
-        <input type="range" id="bsc-int-slider" min="0" max="10" step="0.5" value="5" style="flex:1;min-width:160px;max-width:300px;accent-color:#fcd34d">
-        <span id="bsc-int-readout" style="font-size:12.5px;font-weight:700;color:#fcd34d;min-width:44px">5.0%</span>
-        <button type="button" class="bsc-mini-btn" id="bsc-calc-twc-btn">帶入台灣傭金 (NTD零件×5%)</button>
-        <button type="button" class="bsc-mini-btn" id="bsc-use-spec-cog-btn">切換 Spec Laterite 2 試算</button>
-      </div>
-
-      <div class="bsc-kpi-row" id="bsc-kpi-row"></div>
-
-      <div class="bsc-chart-box">
-        <div class="bsc-chart-title">
-          <span id="bsc-chart-heading">利率敏感度折線圖（Interest 0% – 10%）：淨毛利率 % 與含息總成本 USD</span>
-          <span style="font-size:11px;color:#94a3b8">
-            <span style="color:#fcd34d">●</span> Net Margin % &nbsp;
-            <span style="color:#38bdf8">●</span> Total Cost w/ Int & War (USD)
-          </span>
-        </div>
-        <div id="bsc-svg-wrap" style="width:100%;overflow-x:auto"></div>
-      </div>
-
-      <div class="bsc-note" id="bsc-crosscheck-note"></div>
-
-      <details style="margin-top:10px">
-        <summary style="cursor:pointer;font-size:12.5px;color:#7dd3fc;font-weight:600" id="bsc-summary-tbl">展開 WJ Overhead 16 款車型＋Laterite 2 核對總表</summary>
-        <div class="bsc-audit-wrap">
-          <table class="bsc-audit-table" id="bsc-audit-table"></table>
-        </div>
-      </details>
     </div>
 </section>
 
@@ -2278,7 +2288,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const en = isEn();
     curBike().parts.forEach(p=>{
       const c = AN_CATS[p.cat];
-      const show = activeCat==='all' || p.cat===activeCat;
+      const show = activeCat==='all' || p.cat===activeCat || (activeCat==='frame' && p.cat==='cockpit') || (activeCat==='nonint' && p.cat==='acc');
       const btn = document.createElement('button');
       btn.className = 'an-pin dir-' + (p.dir||'r') + (p.id===activeId?' active':'');
       btn.dataset.id = p.id;
@@ -2296,22 +2306,113 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     });
   }
 
+  const AN_DOMAINS = [
+    { key:'frame',  zh:'① 車架設計與結構介面', en:'① Frame Design & Structural Interfaces', color:'#3ea6ff', bdmKey:'車架設計與結構介面' },
+    { key:'drive',  zh:'② 傳動速別與棘輪座',   en:'② Drivetrain, Speeds & Freehub',       color:'#f59e0b', bdmKey:'傳動速別與棘輪座' },
+    { key:'brake',  zh:'③ 煞車與碟盤標準',     en:'③ Brakes & Disc Rotor Standards',      color:'#ec4899', bdmKey:'煞車與碟盤標準' },
+    { key:'wheel',  zh:'④ 輪徑與輪胎標準',     en:'④ Wheel Diameter & Tire Standards',    color:'#10b981', bdmKey:'輪徑與輪胎標準' },
+    { key:'nonint', zh:'⑤ 無相容介面／附件與包裝', en:'⑤ Non-Interface / Misc & Packaging', color:'#8b5cf6', bdmKey:'無相容介面' }
+  ];
+
+  // Fallback mapping from Chinese/English BDM row keywords to bike hotspot pins
+  function findMatchingPin(parts, zhName, enName){
+    if(!parts || !parts.length) return null;
+    const enLow = String(enName||'').toLowerCase();
+    const mapRules = [
+      [['車架'], ['frame']],
+      [['前叉'], ['fork']],
+      [['頭碗'], ['headset']],
+      [['座管束'], ['seatpost clamp','clamp']],
+      [['升降座管'], ['dropper']],
+      [['座管'], ['seatpost']],
+      [['座墊'], ['saddle']],
+      [['車把'], ['handlebar','bar']],
+      [['龍頭'], ['stem']],
+      [['握把套'], ['grip','tape']],
+      [['水壺架'], ['bottle']],
+      [['停車架'], ['kickstand']],
+      [['後貨架','前貨架'], ['rack','carrier']],
+      [['土除'], ['fender','mudguard']],
+      [['大齒盤'], ['crank']],
+      [['鏈條'], ['chain']],
+      [['飛輪'], ['cassette','freewheel']],
+      [['前變速器'], ['front derailleur']],
+      [['後變速器'], ['rear derailleur']],
+      [['前變把','後變把'], ['shifter']],
+      [['踏板'], ['pedal']],
+      [['煞車組','前煞車','後煞車'], ['brake caliper','caliper','brake']],
+      [['左煞把','右煞把'], ['brake lever','lever','shifter']],
+      [['碟盤'], ['rotor','disc']],
+      [['前花鼓','後花鼓','貫通軸'], ['hub','axle']],
+      [['輪圈'], ['rim']],
+      [['鋼絲','銅頭'], ['spoke','nipple']],
+      [['外胎','內胎'], ['tire','tube']]
+    ];
+    for(const [zKeys, eKeys] of mapRules){
+      if(zKeys.some(k=>zhName.includes(k))){
+        const hit = parts.find(p => eKeys.some(ek => String(p.en||'').toLowerCase().includes(ek)) || zKeys.some(zk => String(p.name||'').includes(zk)));
+        if(hit) return hit;
+      }
+    }
+    if(enLow){
+      const tok = enLow.split(/[\s\/_,-]+/)[0];
+      if(tok && tok.length >= 4){
+        const hit = parts.find(p => String(p.en||'').toLowerCase().includes(tok));
+        if(hit) return hit;
+      }
+    }
+    return null;
+  }
+
+  function getAnBdmRows(){
+    try{
+      if(typeof BDM_ROWS !== 'undefined' && Array.isArray(BDM_ROWS)) return BDM_ROWS;
+    }catch(e){}
+    if(Array.isArray(window.__BDM_ROWS)) return window.__BDM_ROWS;
+    return null;
+  }
+
   function renderFilters(){
     const parts = curBike().parts;
-    const presentCats = new Set(parts.map(p=>p.cat));
-    const allLabel = isEn() ? ('All Parts ('+parts.length+')') : ('全部部件（'+parts.length+'）');
-    const cats = [{key:'all', label:allLabel}].concat(
-      Object.keys(AN_CATS).filter(k=>presentCats.has(k)).map(k=>({key:k, label:catLabel(k)}))
-    );
+    const en = isEn();
+    const bdm = getAnBdmRows();
     filtersEl.innerHTML = '';
-    cats.forEach(item=>{
+    if(listTitleEl){
+      listTitleEl.textContent = en
+        ? ('Full Bike Parts Overview (Ordered by 4 Core Domains · Aligned w/ PINNACLE & MUDDY FOX BOM: ' + (bdm ? bdm.length : parts.length) + ' Items)')
+        : ('全車零件總覽清單（依四大類分門別類・對齊 PINNACLE / MUDDY FOX 實車 BOM 共 ' + (bdm ? bdm.length : parts.length) + ' 項）');
+    }
+    if(!bdm){
+      const items = [{key:'all', label:(en?'All':'全部')+' ('+parts.length+')', color:''}].concat(
+        Object.keys(AN_CATS).map(k=>({ key:k, label:catLabel(k)+' ('+parts.filter(p=>p.cat===k).length+')', color:AN_CATS[k].color }))
+      );
+      items.forEach(item=>{
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'an-fbtn' + (activeCat===item.key?' active':'');
+        b.textContent = item.label;
+        b.addEventListener('click', ()=>{
+          activeCat = item.key;
+          renderFilters();
+          renderPins();
+          renderGrid();
+        });
+        filtersEl.appendChild(b);
+      });
+      return;
+    }
+    const items = [{ key:'all', label:(en?'All':'全部')+' ('+bdm.length+')', color:'' }].concat(
+      AN_DOMAINS.map(d=>{
+        const cnt = bdm.filter(r=>r[0]===d.bdmKey).length;
+        return { key:d.key, label:(en?d.en:d.zh)+' ('+cnt+')', color:d.color };
+      })
+    );
+    items.forEach(item=>{
       const b = document.createElement('button');
-      b.className = 'an-filter-btn' + (activeCat===item.key?' active':'');
+      b.type = 'button';
+      b.className = 'an-fbtn' + (activeCat===item.key?' active':'');
       b.textContent = item.label;
-      if(item.key!=='all' && activeCat===item.key){
-        b.style.background = AN_CATS[item.key].color;
-        b.style.borderColor = AN_CATS[item.key].color;
-      }
+      if(item.color && activeCat===item.key){ b.style.borderColor = item.color; b.style.color = '#fff'; }
       b.addEventListener('click', ()=>{
         activeCat = item.key;
         renderFilters();
@@ -2325,29 +2426,79 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
   function renderGrid(){
     const parts = curBike().parts;
     const en = isEn();
-    const list = activeCat==='all' ? parts : parts.filter(p=>p.cat===activeCat);
+    const bdm = getAnBdmRows();
     gridEl.innerHTML = '';
-    list.forEach(p=>{
-      const c = AN_CATS[p.cat];
-      const card = document.createElement('div');
-      card.className = 'an-item' + (p.id===activeId?' active':'');
-      card.dataset.id = p.id;
-      card.innerHTML =
-        '<span class="an-item-num" style="background:'+c.color+'">'+p.id+'</span>'+
-        '<div class="an-item-body">'+
-          '<div class="an-item-title">'+(en ? p.en : p.name)+'</div>'+
-          '<div class="an-item-en">'+(en ? p.name : p.en)+'</div>'+
-          '<span class="an-item-spec">'+partSpec(p)+'</span>'+
-        '</div>';
-      card.addEventListener('click', ()=>{
-        activeId = p.id;
-        renderDetail(activeId);
-        document.getElementById('an-img-wrap').scrollIntoView({behavior:'smooth', block:'center'});
+    if(!bdm){
+      gridEl.classList.remove('an-grouped');
+      const list = activeCat==='all' ? parts : parts.filter(p=>p.cat===activeCat);
+      list.forEach(p=>{
+        const c = AN_CATS[p.cat];
+        const card = document.createElement('div');
+        card.className = 'an-item' + (p.id===activeId?' active':'');
+        card.dataset.id = p.id;
+        card.innerHTML =
+          '<span class="an-item-num" style="background:'+c.color+'">'+p.id+'</span>'+
+          '<div class="an-item-body">'+
+            '<div class="an-item-title">'+(en ? p.en : p.name)+'</div>'+
+            '<div class="an-item-en">'+(en ? p.name : p.en)+'</div>'+
+            '<span class="an-item-spec">'+partSpec(p)+'</span>'+
+          '</div>';
+        card.addEventListener('click', ()=>{
+          activeId = p.id;
+          renderDetail(activeId);
+          document.getElementById('an-img-wrap').scrollIntoView({behavior:'smooth', block:'center'});
+        });
+        gridEl.appendChild(card);
       });
-      gridEl.appendChild(card);
+      return;
+    }
+
+    gridEl.classList.add('an-grouped');
+    const domsToShow = activeCat==='all' ? AN_DOMAINS : AN_DOMAINS.filter(d=>d.key===activeCat);
+    let seqNo = 0;
+    domsToShow.forEach(dom=>{
+      const rows = bdm.filter(r=>r[0]===dom.bdmKey);
+      if(!rows.length) return;
+      const grp = document.createElement('div');
+      grp.className = 'an-dom-group';
+      grp.innerHTML =
+        '<div class="an-dom-head" style="border-left:4px solid '+dom.color+'">'+
+          '<span style="color:'+dom.color+'">'+(en?dom.en:dom.zh)+'</span>'+
+          '<span class="an-dom-cnt" style="color:'+dom.color+'">'+rows.length+(en?' items':' 項')+'</span>'+
+        '</div>';
+      const inner = document.createElement('div');
+      inner.className = 'an-dom-grid';
+      rows.forEach(r=>{
+        seqNo++;
+        const [, , zhName, enName, boxName, ifaceSpec] = r;
+        const pin = findMatchingPin(parts, zhName, enName);
+        const card = document.createElement('div');
+        card.className = 'an-item' + (pin && pin.id===activeId ? ' active' : '');
+        card.innerHTML =
+          '<span class="an-item-num" style="background:'+dom.color+'">'+seqNo+'</span>'+
+          '<div class="an-item-body">'+
+            '<div class="an-item-title">'+(en ? enName : zhName)+
+              (pin ? '<span class="an-item-pin-badge" style="background:'+dom.color+'">'+(en?'Pin #':'圖解 #')+pin.id+'</span>' : '')+
+            '</div>'+
+            '<div class="an-item-en">'+(en ? zhName : enName)+'</div>'+
+            '<span class="an-item-spec">'+ifaceSpec+'</span>'+
+            '<div class="an-item-box">'+(en?'Box: ':'原屬箱別：')+boxName+'</div>'+
+          '</div>';
+        if(pin){
+          card.style.cursor = 'pointer';
+          card.addEventListener('click', ()=>{
+            activeId = pin.id;
+            renderDetail(activeId);
+            const iw = document.getElementById('an-img-wrap');
+            if(iw) iw.scrollIntoView({behavior:'smooth', block:'center'});
+          });
+        }
+        inner.appendChild(card);
+      });
+      grp.appendChild(inner);
+      gridEl.appendChild(grp);
     });
   }
-
   function renderAll(){
     renderLegend();
     renderSwitcher();
@@ -2698,6 +2849,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     });
   }
   function fillPartOptions(){
+    if(!partPickEl) return;
     const filtered = getFilteredParts();
     const prev = partPickEl.value;
     const en = isEn();
@@ -2860,15 +3012,65 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     });
   }
 
+  function bscGetLiveFx(){
+    const n = (id, fb)=>{ const e = document.getElementById(id); if(!e) return fb; const v = parseFloat(e.value); return isFinite(v) && v > 0 ? v : fb; };
+    return { NTD: n('bsc-fx-ntd', 30), JPY: n('bsc-fx-jpy', 140), RMB: n('bsc-fx-rmb', 8.1), EUR: n('bsc-fx-eur', 0.7524), USD: 1 };
+  }
+  function bscToNtd(amt, cur, fx){
+    const v = Number(amt) || 0;
+    const c = cur || 'NTD';
+    if(c === 'NTD') return v;
+    const r = fx[c] || fx.NTD;
+    return (v / r) * fx.NTD;
+  }
+  function bscGetLiveOverheadNtd(){
+    const n = (id)=>{ const e = document.getElementById(id); if(!e) return 0; const v = parseFloat(e.value); return isFinite(v) ? v : 0; };
+    return n('bsc-asm') + n('bsc-frt') + n('bsc-jl') + n('bsc-mkt') + n('bsc-twc') + n('bsc-cnc');
+  }
+
   function renderBomTable(){
     const bom = curBom();
     if(!bom) return;
-    prodQtyEl.value = bom.prodQty;
+    if(prodQtyEl) prodQtyEl.value = bom.prodQty;
+    if(typeof bscSyncPresetForBom === 'function') bscSyncPresetForBom(bom);
     const st = calcModel(bom);
     const en = isEn();
+    const fx = bscGetLiveFx();
+    const ohNtd = bscGetLiveOverheadNtd();
+    const prodUnits = Math.max(1, parseInt(bom.prodQty || 1, 10));
+    let partsSingleNtd = 0, partsBatchNtd = 0;
+    st.rows.forEach(r=>{
+      partsSingleNtd += bscToNtd(r.line, r.cur, fx);
+      partsBatchNtd  += bscToNtd(r.pCost, r.cur, fx);
+    });
+    const _readPct = (id, fb)=>{ const e = document.getElementById(id); if(!e) return fb; const v = parseFloat(e.value); return isFinite(v) ? v : fb; };
+    const intPct = _readPct('bsc-int', 5);
+    const warPct = _readPct('bsc-war', 1);
+    const intSingleNtd  = partsSingleNtd * (intPct / 100);
+    const warSingleNtd  = partsSingleNtd * (warPct / 100);
+    const intBatchNtd   = partsBatchNtd * (intPct / 100);
+    const warBatchNtd   = partsBatchNtd * (warPct / 100);
+    const unitTotalNtd  = partsSingleNtd + ohNtd + intSingleNtd + warSingleNtd;
+    const batchOhNtd    = ohNtd * prodUnits;
+    const batchTotalNtd = partsBatchNtd + batchOhNtd + intBatchNtd + warBatchNtd;
+    const _intNoteEl = document.getElementById('bsc-int-amt-note');
+    if(_intNoteEl){
+      _intNoteEl.textContent = (en ? 'All Parts ' : '所有零件 ') + 'NT$ ' + fmtN(Math.round(partsSingleNtd)) + ' × ' + intPct.toFixed(1) + '% = NT$ ' + fmtN(Math.round(intSingleNtd));
+    }
+    const _intSliderEl = document.getElementById('bsc-int-slider');
+    if(_intSliderEl) _intSliderEl.value = Math.max(0, Math.min(15, intPct));
+    const _intReadoutEl = document.getElementById('bsc-int-readout');
+    if(_intReadoutEl) _intReadoutEl.textContent = intPct.toFixed(1) + '%';
+    const qtyLbl = document.getElementById('bom-prod-qty-lbl');
+    if(qtyLbl) qtyLbl.textContent = en ? 'Order Qty (units)' : '採購數量（台）';
     stripEl.innerHTML =
-      '<div><b>'+bom.id+'｜'+bomDispName(bom)+'</b>　<span class="muted">'+(en?(bom.items.length+' items · Prod '+bom.prodQty+' units'):('共 '+bom.items.length+' 筆引用 · 生產 '+bom.prodQty+' 台'))+'</span></div>'+
-      '<div style="display:flex;gap:18px;flex-wrap:wrap"><span>'+(en?'Unit Cost: ':'單車成本：')+'<b>'+fmtCurTotals(st.singleByCur)+'</b></span><span>'+(en?'Batch Purchase (w/ spares): ':'整批採購（含備件）：')+'<b style="color:#fcd34d">'+fmtCurTotals(st.batchByCur)+'</b></span></div>' + (bom.notes ? '<div style="flex-basis:100%;margin-top:6px;padding:6px 10px;border-radius:7px;background:rgba(120,53,15,.26);border:1px solid rgba(251,191,36,.38);color:#fde68a;font-size:12.5px"><b>★ 專案重點註解：</b>'+String(bom.notes).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>' : '');
+      '<div><b>'+bom.id+'｜'+bomDispName(bom)+'</b>　<span class="muted">'+(en?(bom.items.length+' items · Qty '+prodUnits+' units'):('共 '+bom.items.length+' 筆引用 · 採購 '+prodUnits+' 台'))+'</span></div>'+
+      '<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:baseline">'+
+        '<span>'+(en?'Unit Cost (All-in): ':'單車成本（含費用／利息／保固）：')+'<b>NT$ '+fmtN(Math.round(unitTotalNtd))+'</b> <span class="muted" style="font-size:11.5px">('+(en?'Parts ':'零件 ')+'NT$ '+fmtN(Math.round(partsSingleNtd))+' + '+(en?'Fees ':'費用 ')+'NT$ '+fmtN(Math.round(ohNtd))+' + '+(en?'Int ':'利息 ')+intPct+'% NT$ '+fmtN(Math.round(intSingleNtd))+' + '+(en?'War ':'保固 ')+warPct+'% NT$ '+fmtN(Math.round(warSingleNtd))+')</span></span>'+
+        '<span>'+(en?'Batch Purchase (All-in): ':'整批採購（含備件／費用／利息／保固）：')+'<b style="color:#fcd34d">NT$ '+fmtN(Math.round(batchTotalNtd))+'</b> <span class="muted" style="font-size:11.5px">('+(en?'Parts ':'零件 ')+'NT$ '+fmtN(Math.round(partsBatchNtd))+' + '+(en?'Fees ':'費用 ')+'NT$ '+fmtN(Math.round(batchOhNtd))+' + '+(en?'Int ':'利息 ')+'NT$ '+fmtN(Math.round(intBatchNtd))+' + '+(en?'War ':'保固 ')+'NT$ '+fmtN(Math.round(warBatchNtd))+')</span></span>'+
+      '</div>'+
+      '<div style="flex-basis:100%;font-size:11.5px;color:#94a3b8;margin-top:2px">'+(en?'Original-currency parts total: ':'原幣別零件參考：')+fmtCurTotals(st.singleByCur)+'　|　FX: USD/NTD '+fx.NTD+' · USD/JPY '+fx.JPY+' · USD/RMB '+fx.RMB+' · USD/EUR '+fx.EUR+'</div>'+
+      (bom.notes ? '<div style="flex-basis:100%;margin-top:6px;padding:6px 10px;border-radius:7px;background:rgba(120,53,15,.26);border:1px solid rgba(251,191,36,.38);color:#fde68a;font-size:12.5px"><b>★ 專案重點註解：</b>'+String(bom.notes).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>' : '');
     const audit = BOM_AUDIT_NOTES[bom.id];
     if(auditBoxEl){
       if(audit){
@@ -2896,9 +3098,9 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
         '<td>'+specs+'</td>'+
         '<td style="text-align:right;white-space:nowrap">'+(p && p.cost !== null && p.cost !== undefined && p.cost !== '' ? fmtMoney(unit, cur) : '')+'</td>'+
         '<td style="text-align:right"><input type="number" min="1" step="1" class="bom-input-sm" data-bom-qty="'+idx+'" value="'+qty+'"></td>'+
-        '<td style="text-align:right;white-space:nowrap"><b>'+fmtMoney(line, cur)+'</b></td>'+
+        '<td style="text-align:right;white-space:nowrap"><b>NT$ '+fmtN(Math.round(bscToNtd(line, cur, fx)))+'</b>'+(cur!=='NTD'?'<br><span style="font-size:10.5px;color:#94a3b8">'+fmtMoney(line, cur)+'</span>':'')+'</td>'+
         '<td style="text-align:right">'+fmtN(pQty)+'</td>'+
-        '<td style="text-align:right;color:#fcd34d;white-space:nowrap">'+fmtMoney(pCost, cur)+'</td>'+
+        '<td style="text-align:right;color:#fcd34d;white-space:nowrap"><b>NT$ '+fmtN(Math.round(bscToNtd(pCost, cur, fx)))+'</b>'+(cur!=='NTD'?'<br><span style="font-size:10.5px;color:#94a3b8">'+fmtMoney(pCost, cur)+'</span>':'')+'</td>'+
         '<td style="white-space:nowrap"><button type="button" class="bom-btn-xs bom-btn-edit" data-bom-edit="'+idx+'">'+(en?'Edit':'修改')+'</button><button type="button" class="bom-btn-xs bom-btn-del" data-bom-del="'+idx+'">'+(en?'Remove':'移除')+'</button></td>';
       const rn = audit && audit.rowNotes && audit.rowNotes[it.no];
       if(rn){
@@ -2946,6 +3148,118 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
   function bscEl(id){ return document.getElementById(id); }
   function bscNum(id, fb){ const e = bscEl(id); if(!e) return fb; const v = parseFloat(e.value); return isFinite(v) ? v : fb; }
 
+  const WJ_FEE_OPTS = {
+    asm: [
+      { k:'jcs_26_700',  label:'金昌昇26"/700C',           val:375,  note:'26吋、700c男車組裝375穿線（不含編輪裝胎）' },
+      { k:'jcs_700_hb',  label:'金昌昇700C+H/Bartape',     val:700,  note:'組裝375穿線＋纏繞把帶325（不含編輪裝胎）' },
+      { k:'jcs_26_wh',   label:'金昌昇26"/700C+編輪裝胎',   val:615,  note:'組裝375穿線＋編輪裝胎240' },
+      { k:'jcs_26_rack', label:'金昌昇26"/700C+Rack',      val:400,  note:'女車組裝426貨架穿線（不含編輪裝胎）' },
+      { k:'jcs_700_hbw', label:'金昌昇700C+H/Bartape+Wh',  val:940,  note:'組裝400＋纏把帶200＋編輪裝胎240' },
+      { k:'jcs_20_24',   label:'金昌昇20"/24"',            val:330,  note:'20吋單速組裝330穿線（不含編輪裝胎）' },
+      { k:'eu_asm',      label:'歐洲組立',                  val:1950, note:'EUR 60.0' },
+      { k:'custom',      label:'自訂輸入',                  val:null, note:'手動輸入金額' }
+    ],
+    frt: [
+      { k:'3in4out',     label:'3in4out (155)',            val:155,  note:'((吊櫃7000+中台12000+拖5000+裝4500+卸4500)×3+(拖5000+裝4500+卸4500)×4+港務30000)/1200台 = 154.17' },
+      { k:'2in3out',     label:'2in3out (155)',            val:155,  note:'((吊櫃7000+中台12000+拖5000+裝4500+卸4500)×2+(拖5000+裝4500+卸4500)×3+港務30000)/900台 = 153.33' },
+      { k:'2in2out',     label:'2in2out (207)',            val:207,  note:'((吊櫃7000+中台12000+拖5000+裝4500+卸4500)×2+(拖5000+裝4500+卸4500)×2+港務30000)/600台 = 206.67' },
+      { k:'2in1out',     label:'2in1out (367)',            val:367,  note:'((吊櫃7000+中台12000+拖5000+裝4500+卸4500)×2+(拖5000+裝4500+卸4500)×1+港務30000)/300台 = 366.67' },
+      { k:'euro',        label:'Euro Freight (747)',       val:747,  note:"Container 40' (USD3057 ocean + EUR1440/0.75 inland)×3/600 sets = US$24.89" },
+      { k:'custom',      label:'自訂輸入',                  val:null, note:'手動輸入金額' }
+    ],
+    jl: [
+      { k:'10usd',       label:'"10 USD"',                 val:300,  note:'10 USD 手續費預設 NT$ 300' },
+      { k:'7usd',        label:'"7 USD"',                  val:210,  note:'7 USD 手續費預設 NT$ 210' },
+      { k:'5usd',        label:'"5 USD"',                  val:150,  note:'5 USD 手續費預設 NT$ 150' },
+      { k:'3.5usd',      label:'"3.5 USD"',                val:100,  note:'3.5 USD 手續費預設 NT$ 100' },
+      { k:'custom',      label:'自訂輸入',                  val:null, note:'手動輸入金額' }
+    ],
+    mkt: [
+      { k:'base',        label:'基本費用 (125)',           val:125,  note:'外箱120／小包盒5' },
+      { k:'wheel_imp',   label:'輪組進口 (0)',             val:0,    note:'無額外內部行銷費' },
+      { k:'tw_paint',    label:'台灣噴漆+零件進口 (525)',   val:525,  note:'台灣噴漆400＋基本125' },
+      { k:'fk_paint',    label:'前叉噴漆+零件進口 (225)',   val:225,  note:'前叉噴漆100＋基本125' },
+      { k:'custom',      label:'自訂輸入',                  val:null, note:'手動輸入金額' }
+    ],
+    twc: [
+      { k:'tw_all',      label:'全部台採零件 (NTD×5%)',    val:'FORMULA_TW', note:'= NTD 零件小計 × 0.05（不含外幣零件）' },
+      { k:'wj',          label:'WJ處理 (0)',               val:0,    note:'由 WJ 處理，不另計' },
+      { k:'custom',      label:'自訂輸入',                  val:null, note:'手動輸入金額' }
+    ],
+    cnc: [
+      { k:'martin',      label:'Martin採零件 ((RMB/0.9-RMB)×4.5)', val:'FORMULA_CN', note:'=(SUMIF("RMB")/0.9 - SUMIF("RMB"))×4.5' },
+      { k:'est',         label:'預估採零件 (281.93)',       val:281.93, note:'WJ values 表預估預設值' },
+      { k:'wj',          label:'WJ處理 (0)',               val:0,    note:'由 WJ 處理，不另計' },
+      { k:'custom',      label:'自訂輸入',                  val:null, note:'手動輸入金額' }
+    ]
+  };
+
+  function bscPopulateFeeOpts(){
+    Object.entries(WJ_FEE_OPTS).forEach(([grp, list])=>{
+      const sel = bscEl('bsc-'+grp+'-opt');
+      if(!sel || sel.options.length) return;
+      sel.innerHTML = '';
+      list.forEach(item=>{
+        const o = document.createElement('option');
+        o.value = item.k;
+        o.textContent = item.label;
+        sel.appendChild(o);
+      });
+    });
+  }
+
+  function bscSetFeeNote(grp, optKey){
+    const noteEl = bscEl('bsc-'+grp+'-note');
+    if(!noteEl) return;
+    const item = (WJ_FEE_OPTS[grp]||[]).find(x=>x.k===optKey);
+    noteEl.textContent = item ? item.note : '';
+  }
+
+  function bscMatchOptKey(grp, numVal){
+    const list = WJ_FEE_OPTS[grp] || [];
+    const hit = list.find(x => typeof x.val === 'number' && Math.abs(x.val - numVal) < 0.01);
+    return hit ? hit.k : 'custom';
+  }
+
+  function bscApplyFeeOpt(grp, optKey){
+    const item = (WJ_FEE_OPTS[grp]||[]).find(x=>x.k===optKey);
+    const inp = bscEl('bsc-'+grp);
+    if(!item || !inp) return;
+    if(typeof item.val === 'number'){
+      inp.value = item.val;
+    } else if(item.val === 'FORMULA_TW'){
+      const st = calcModel(curBom() || {items:[]});
+      const ntdAmt = (st.singleByCur && st.singleByCur.NTD) || 0;
+      inp.value = (ntdAmt * 0.05).toFixed(2);
+    } else if(item.val === 'FORMULA_CN'){
+      const st = calcModel(curBom() || {items:[]});
+      const rmbAmt = (st.singleByCur && st.singleByCur.RMB) || 0;
+      if(rmbAmt > 0){
+        inp.value = (((rmbAmt / 0.9) - rmbAmt) * 4.5).toFixed(2);
+      } else {
+        const rec = WJ_OVERHEAD_DB[bscActivePreset];
+        inp.value = rec ? rec.cnc : 313.25;
+      }
+    }
+    bscSetFeeNote(grp, optKey);
+  }
+
+  function bscSyncFeeOptSelections(rec){
+    bscPopulateFeeOpts();
+    const map = { asm: rec.asm, frt: rec.frt, jl: rec.jl, mkt: rec.mkt, twc: rec.twc, cnc: rec.cnc };
+    Object.entries(map).forEach(([grp, v])=>{
+      const sel = bscEl('bsc-'+grp+'-opt');
+      if(!sel) return;
+      let k = bscMatchOptKey(grp, v);
+      if(grp === 'frt' && v === 155) k = '2in3out';
+      if(grp === 'cnc' && v > 0 && k === 'custom') k = 'martin';
+      sel.value = k;
+      bscSetFeeNote(grp, k);
+    });
+    const ms = bscEl('bsc-margin-opt');
+    if(ms) ms.value = 'custom';
+  }
+
   function bscPopulateSelect(){
     const sel = bscEl('bsc-preset-select');
     if(!sel) return;
@@ -2977,6 +3291,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     bscEl('bsc-war').value = 1;
     bscEl('bsc-quote').value = rec.totalRef || 198;
     bscUseSpecCog = !!rec.cogOverride;
+    bscSyncFeeOptSelections(rec);
   }
 
   function bscCalcCogUsd(st){
@@ -3071,6 +3386,22 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     wrap.innerHTML = svg;
   }
 
+  let _bscRenderingTable = false;
+  function bscSyncPresetForBom(bom){
+    if(!bscEl('bom-spec-cost-wrap')) return;
+    if(bscEl('bsc-preset-select') && !bscEl('bsc-preset-select').options.length) bscPopulateSelect();
+    if(bom && bom.id !== bscLastBomId){
+      bscLastBomId = bom.id;
+      if(WJ_OVERHEAD_DB[bom.id]){
+        bscLoadPreset(bom.id);
+        bscUseSpecCog = false;
+      } else if(!bscActivePreset){
+        bscLoadPreset('SPEC-LATERITE-2');
+        bscUseSpecCog = false;
+      }
+    }
+  }
+
   function renderSpecCostPanel(bom, st){
     if(!bscEl('bom-spec-cost-wrap')) return;
     if(!bscEl('bsc-preset-select').options.length) bscPopulateSelect();
@@ -3105,18 +3436,17 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const landedGbp = cfrUsd * (1 + 0.145 + 0.02) / 1.4;
 
     if(bscEl('bsc-int-readout')) bscEl('bsc-int-readout').textContent = intPct.toFixed(1) + '%';
-    if(bscEl('bsc-int-slider')) bscEl('bsc-int-slider').value = Math.max(0, Math.min(10, intPct));
+    if(bscEl('bsc-int-slider')) bscEl('bsc-int-slider').value = Math.max(0, Math.min(15, intPct));
 
     // Bilingual labels
-    bscEl('bsc-title').textContent = en ? 'WJ Spec Sheet Costing, FX & Interest Margin Chart' : 'WJ Spec Sheet 成本結構・匯率與利率毛利折線圖';
+    if(bscEl('bsc-title')) bscEl('bsc-title').textContent = en ? 'WJ Spec Sheet Costing, FX & Fee Breakdown' : 'WJ Spec Sheet 成本結構・匯率與費用明細';
     bscEl('bsc-sub').textContent = en
       ? 'Built from WJ Spec Sheet(MY24)3.xlsm (Spec & Overhead sheets), linked live to multi-currency BOM cost'
       : '依據 WJ Spec Sheet(MY24)3.xlsm「Spec」&「Overhead」工作表建置，即時連動上方 BOM 原幣別單車成本';
     bscEl('bsc-lbl-fees').textContent = en ? '① Overhead, Handling & Commission Breakdown (NTD)' : '① 費用・手續費與採購傭金明細（NTD）';
     bscEl('bsc-lbl-fx').textContent   = en ? '② FX Rates, Interest, Warranty & Quote' : '② 匯率、利率、保固與報價參數';
-    bscEl('bsc-chart-heading').textContent = en
-      ? 'Interest Rate Sensitivity (0%–10%): Net Margin % vs Total Cost (USD)'
-      : '利率敏感度折線圖（Interest 0% – 10%）：淨毛利率 % 與含息總成本 USD';
+    if(bscEl('bsc-l-slider')) bscEl('bsc-l-slider').textContent = en ? 'Interest Slider (All Parts × %):' : '利率滑桿（所有零件 × %）：';
+    if(bscEl('bsc-chart-heading')) bscEl('bsc-chart-heading').textContent = '';
 
     // Badge
     const matchedTag = (bom && WJ_OVERHEAD_DB[bom.id])
@@ -3132,14 +3462,14 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
 
     const curBreakdown = Object.entries(byCur).map(([c,v])=>c+' '+fmtN(Math.round(v*100)/100)).join(' · ') || '—';
     const marginCls = netMarginPct >= 8 ? 'green' : (netMarginPct >= 0 ? 'amber' : 'red');
-    bscEl('bsc-kpi-row').innerHTML =
+    if(bscEl('bsc-kpi-row')) bscEl('bsc-kpi-row').innerHTML =
       '<div class="bsc-kpi"><div class="k-lbl">COG Total (USD)</div><div class="k-val">$'+cogUsd.toFixed(2)+'</div><div class="k-sub">'+(bscUseSpecCog&&rec.cogOverride?'Laterite 2 Spec':curBreakdown)+'</div></div>'+
       '<div class="bsc-kpi"><div class="k-lbl">Overhead (USD)</div><div class="k-val">$'+ohUsd.toFixed(2)+'</div><div class="k-sub">NT$ '+fmtN(Math.round(ohNtd*100)/100)+' ÷ '+fx.NTD+'</div></div>'+
       '<div class="bsc-kpi"><div class="k-lbl">'+(en?'Total (COG+OH)':'基礎總成本 (USD)')+'</div><div class="k-val">$'+baseTotalUsd.toFixed(2)+'</div><div class="k-sub">'+(en?'Int+War: ':'含息+保固：')+'$'+(intUsd+warUsd).toFixed(2)+'</div></div>'+
       '<div class="bsc-kpi '+marginCls+'"><div class="k-lbl">'+(en?'Net Margin %':'淨毛利率 %')+'</div><div class="k-val">'+netMarginPct.toFixed(2)+'%</div><div class="k-sub">'+(en?'Quote $':'報價 $')+quoteUsd.toFixed(0)+(rec.margin!==null&&!rec.colShift?' · Ref '+(rec.margin*100).toFixed(1)+'%':'')+'</div></div>'+
       '<div class="bsc-kpi"><div class="k-lbl">'+(en?'Est. Landed Cost (£)':'預估到岸價 (£ 參考)')+'</div><div class="k-val">£'+landedGbp.toFixed(2)+'</div><div class="k-sub">CFR $'+cfrUsd.toFixed(1)+' · Tax 14.5%</div></div>';
 
-    bscRenderSvgChart(cogUsd, ohUsd, warPct, quoteUsd, intPct, en);
+    // Chart removed per user request
 
     bscEl('bsc-crosscheck-note').innerHTML = en
       ? '<b>PINNACLE & MUDDY FOX Cross-Check:</b> All <b>16 / 16</b> models in WJ <code>Overhead</code> match existing BOM IDs (12 PINNACLE + 4 MUDDY FOX). <b>1 gap found:</b> <code>Spec</code> sheet model <b>Laterite 2</b> (<code>PN-LATERITE-2</code>) exists in the PINNACLE catalog as <code>hasBom: false</code> and is not yet populated in BOM. Also note the 4 <code>MUDDY FOX</code> rows in <code>Overhead</code> have shifted units in the Margin column (values 177–373 rather than decimals).'
@@ -3161,11 +3491,15 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
   function bscBindEvents(){
     if(!bscEl('bom-spec-cost-wrap') || bscEl('bom-spec-cost-wrap').dataset.bound) return;
     bscEl('bom-spec-cost-wrap').dataset.bound = '1';
-    const rerender = ()=> renderSpecCostPanel(curBom(), calcModel(curBom() || {items:[]}));
+    const rerender = ()=>{
+      if(_bscRenderingTable) return;
+      _bscRenderingTable = true;
+      try { renderBomTable(); } finally { _bscRenderingTable = false; }
+    };
     ['bsc-asm','bsc-frt','bsc-jl','bsc-mkt','bsc-twc','bsc-cnc','bsc-fx-ntd','bsc-fx-jpy','bsc-fx-rmb','bsc-fx-eur','bsc-int','bsc-war','bsc-quote'].forEach(id=>{
       const e = bscEl(id);
       if(e) e.addEventListener('input', ()=>{
-        if(id === 'bsc-int' && bscEl('bsc-int-slider')) bscEl('bsc-int-slider').value = e.value;
+        if(id === 'bsc-int' && bscEl('bsc-int-slider')) bscEl('bsc-int-slider').value = Math.max(0, Math.min(15, parseFloat(e.value)||0));
         rerender();
       });
     });
@@ -3186,19 +3520,39 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
       bscUseSpecCog = false;
       rerender();
     });
-    const twb = bscEl('bsc-calc-twc-btn');
-    if(twb) twb.addEventListener('click', ()=>{
-      const b = curBom();
-      const st = calcModel(b || {items:[]});
-      const ntdAmt = (st.singleByCur && st.singleByCur.NTD) || 0;
-      if(bscEl('bsc-twc')) bscEl('bsc-twc').value = (ntdAmt * 0.05).toFixed(2);
-      rerender();
+
+    bscPopulateFeeOpts();
+    Object.keys(WJ_FEE_OPTS).forEach(grp=>{
+      const sel = bscEl('bsc-'+grp+'-opt');
+      if(sel) sel.addEventListener('change', ()=>{
+        bscApplyFeeOpt(grp, sel.value);
+        rerender();
+      });
+      const inp = bscEl('bsc-'+grp);
+      if(inp) inp.addEventListener('input', ()=>{
+        if(sel && sel.value !== 'custom'){
+          sel.value = 'custom';
+          bscSetFeeNote(grp, 'custom');
+        }
+      });
     });
-    const spb = bscEl('bsc-use-spec-cog-btn');
-    if(spb) spb.addEventListener('click', ()=>{
-      bscLoadPreset('SPEC-LATERITE-2');
-      bscUseSpecCog = true;
-      rerender();
+    const mSel = bscEl('bsc-margin-opt');
+    if(mSel) mSel.addEventListener('change', ()=>{
+      const factor = parseFloat(mSel.value);
+      if(isFinite(factor) && factor > 0){
+        const b = curBom();
+        const st = calcModel(b || {items:[]});
+        const rec = WJ_OVERHEAD_DB[bscActivePreset] || WJ_OVERHEAD_DB['SPEC-LATERITE-2'];
+        const { totalUsd: bomCogUsd, fx } = bscCalcCogUsd(st);
+        const cogUsd = bscUseSpecCog && rec.cogOverride ? rec.cogOverride : bomCogUsd;
+        const ohNtd = bscNum('bsc-asm',0)+bscNum('bsc-frt',0)+bscNum('bsc-jl',0)+bscNum('bsc-mkt',0)+bscNum('bsc-twc',0)+bscNum('bsc-cnc',0);
+        const ohUsd = ohNtd / fx.NTD;
+        const intUsd = cogUsd * (bscNum('bsc-int',5)/100);
+        const warUsd = cogUsd * (bscNum('bsc-war',1)/100);
+        const targetQuote = (cogUsd + ohUsd + intUsd + warUsd) / factor;
+        if(bscEl('bsc-quote')) bscEl('bsc-quote').value = targetQuote.toFixed(2);
+        rerender();
+      }
     });
     window.addEventListener('langchange', rerender);
   }
@@ -3217,7 +3571,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     renderBomAll();
   }
 
-  prodQtyEl.addEventListener('input', ()=>{
+  if(prodQtyEl) prodQtyEl.addEventListener('input', ()=>{
     const bom = curBom();
     bom.prodQty = Math.max(1, parseInt(prodQtyEl.value||'1', 10));
     saveBoms();
@@ -3299,7 +3653,8 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
   };
   window.refreshBomLang = renderBomAll;
 
-  document.getElementById('bom-add-part-btn').addEventListener('click', ()=>{
+  const _addPartBtn = document.getElementById('bom-add-part-btn');
+  if(_addPartBtn && partPickEl && addQtyEl) _addPartBtn.addEventListener('click', ()=>{
     addPartToBom(partPickEl.value, parseInt(addQtyEl.value||'1',10), addSpareEl ? parseFloat(addSpareEl.value||'0')/100 : 0);
   });
 
@@ -4461,6 +4816,8 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
 <script>
 (function(){
   const BDM_ROWS = [["車架設計與結構介面", "Frame & Structure", "車架", "Frame", "FRAME / FORK", "五通、前後開檔、頭碗 SHIS、座管管徑、尾勾/UDH、煞車座、輪徑"], ["車架設計與結構介面", "Frame & Structure", "前叉", "Fork", "FRAME / FORK", "豎管（1-1/8\" 直管／錐形）、前軸心／開檔、煞車座、最大胎寬／輪徑"], ["車架設計與結構介面", "Frame & Structure", "頭碗", "Headset", "FRAME / FORK", "SHIS 代碼（IS / ZS / EC 上下碗內徑與豎管外徑）"], ["車架設計與結構介面", "Frame & Structure", "頭碗上蓋／梅花", "Headset Capset", "FRAME / FORK", "豎管外徑（常見 1-1/8\" = 28.6mm）"], ["車架設計與結構介面", "Frame & Structure", "頭碗墊圈", "Headset Spacer", "FRAME / FORK", "豎管外徑（常見 28.6mm / 1-1/4\"）"], ["車架設計與結構介面", "Frame & Structure", "座管束", "Seat Clamp/bolt", "FRAME / FORK", "車架立管外徑（28.6 / 31.8 / 34.9mm）"], ["車架設計與結構介面", "Frame & Structure", "座管", "Seat Post", "SMALL BOX / MISC.", "外徑（25.4 / 27.2 / 30.9 / 31.6 / 33.9 / 34.9mm）＋座弓 7×7 / 7×9mm"], ["車架設計與結構介面", "Frame & Structure", "升降座管", "Dropper Post", "SMALL BOX / MISC.", "外徑（30.9 / 31.6mm）、插入深度、內／外走線"], ["車架設計與結構介面", "Frame & Structure", "座墊", "Saddle", "SMALL BOX / MISC.", "座弓：7×7mm 圓弓（金屬）／7×9mm 橢圓弓（碳纖）"], ["車架設計與結構介面", "Frame & Structure", "車把", "Handlebar", "CONTROLS / BRAKING", "龍頭夾徑（25.4 / 26.0 / 31.8 / 35.0mm）；握把區 22.2 / 19mm"], ["車架設計與結構介面", "Frame & Structure", "龍頭", "Stem", "CONTROLS / BRAKING", "豎管夾徑（28.6 / 31.8mm）＋車把夾徑（25.4 / 26.0 / 31.8 / 35.0mm）"], ["車架設計與結構介面", "Frame & Structure", "握把套／把帶", "Grips/Tape", "CONTROLS / BRAKING", "內徑 22.2mm（成人）／19mm（童車）；彎把把帶通用"], ["車架設計與結構介面", "Frame & Structure", "水壺架螺絲", "Water Bottle Bolts", "FRAME / FORK", "M5 牙規，標準孔距 64mm"], ["車架設計與結構介面", "Frame & Structure", "停車架", "Kickstand", "SMALL BOX / MISC.", "後下叉直鎖 KSA 18mm / KSA 40mm（或中置鎖板）"], ["車架設計與結構介面", "Frame & Structure", "前貨架", "Front Rack", "SMALL BOX / MISC.", "前叉／車架鎖點孔位、輪徑間隙與煞車避位"], ["車架設計與結構介面", "Frame & Structure", "後貨架", "Rear Carrier", "SMALL BOX / MISC.", "後三角鎖點孔位、輪徑間隙與碟煞避位"], ["車架設計與結構介面", "Frame & Structure", "土除／擋泥板", "Mudguard_Fender", "SMALL BOX / MISC.", "輪徑、最大胎寬與前後叉鎖點"], ["車架設計與結構介面", "Frame & Structure", "五通走線導塊", "BB Cable Guide", "FRAME / FORK", "五通底部螺孔位置與變速線數"], ["車架設計與結構介面", "Frame & Structure", "護鏈貼", "Chainstay Protector", "FRAME / FORK", "依後下叉管形對應（無國際牙規）"], ["傳動速別與棘輪座", "Drivetrain & Speed", "大齒盤／曲柄組", "CrankSet", "DRIVETRAIN", "軸徑（24 / 30 / DUB 28.99 / GXP 22/24mm）、鏈條線、速別與齒數"], ["傳動速別與棘輪座", "Drivetrain & Speed", "五通", "BB Parts", "DRIVETRAIN", "五通（BSA 68/73/83、T47、PF30、BB30、BB86/92/386）＋曲柄軸徑"], ["傳動速別與棘輪座", "Drivetrain & Speed", "五通軸心", "BB Axle", "DRIVETRAIN", "匹配五通殼寬與曲柄固定方式（方孔／花鍵軸長）"], ["傳動速別與棘輪座", "Drivetrain & Speed", "鏈條", "Chain", "DRIVETRAIN", "單速 1/8\" 或 3/32\"；6–13 速依外寬／齒距匹配"], ["傳動速別與棘輪座", "Drivetrain & Speed", "飛輪", "Cassette_Freewheel", "DRIVETRAIN", "棘輪座（HG / HG11 / Micro Spline / XD / XDR / N3W）＋速別（6–13s）"], ["傳動速別與棘輪座", "Drivetrain & Speed", "前變把", "Shifter-Left", "DRIVETRAIN", "前齒盤段數（2x/3x）與前變速器拉線比"], ["傳動速別與棘輪座", "Drivetrain & Speed", "後變把", "Shifter-Right", "DRIVETRAIN", "速別（6–13s）與後變速器拉線比"], ["傳動速別與棘輪座", "Drivetrain & Speed", "前變速器", "Derailleur-Front", "DRIVETRAIN", "固定方式（直鎖／耳掛／抱環）、走線方向、最大齒容"], ["傳動速別與棘輪座", "Drivetrain & Speed", "後變速器", "Derailleur-Rear", "DRIVETRAIN", "速別、拉線比、最大飛輪齒數、尾勾／UDH 介面"], ["傳動速別與棘輪座", "Drivetrain & Speed", "變速線組", "Shifter Cables/Housing", "DRIVETRAIN", "4mm 變速外管＋對應內線頭型（不可與煞車外管混用）"], ["傳動速別與棘輪座", "Drivetrain & Speed", "踏板", "Pedal", "DRIVETRAIN", "曲柄牙規：9/16\"（主流）／1/2\"（1 件式曲柄／部分童車）"], ["傳動速別與棘輪座", "Drivetrain & Speed", "鏈蓋", "Chain Cover_Guard", "DRIVETRAIN", "依大齒盤齒數與五通／後下叉鎖點確認"], ["煞車與碟盤標準", "Braking & Rotor", "煞車組", "Brake Set", "CONTROLS / BRAKING", "安裝座（FM / PM / IS / V 夾 / C 夾 / U 夾）＋碟盤直徑"], ["煞車與碟盤標準", "Braking & Rotor", "左煞把", "B/Lever-Left", "CONTROLS / BRAKING", "油壓／機械線拉（短拉 C 夾／長拉 V 夾）"], ["煞車與碟盤標準", "Braking & Rotor", "右煞把", "B/Lever-Right", "CONTROLS / BRAKING", "同左煞把，須與夾器系統成對"], ["煞車與碟盤標準", "Braking & Rotor", "前煞車", "Brake-Front", "CONTROLS / BRAKING", "前叉煞車座（FM / PM / IS / V 夾 / C 夾）"], ["煞車與碟盤標準", "Braking & Rotor", "後煞車", "Brake-Rear", "CONTROLS / BRAKING", "後三角煞車座（FM / PM / IS / V 夾 / C 夾）"], ["煞車與碟盤標準", "Braking & Rotor", "煞車線組", "Brake Cables/Housing", "CONTROLS / BRAKING", "5mm 煞車外管＋公路（梨頭）／登山（圓柱頭）內線頭型"], ["煞車與碟盤標準", "Braking & Rotor", "碟盤", "Brake Rotor", "CONTROLS / BRAKING", "Center Lock（中心鎖入式）／6-Bolt（六孔式）＋140–220mm"], ["煞車與碟盤標準", "Braking & Rotor", "煞車轉接座", "Brake Adapter", "CONTROLS / BRAKING", "原始座 × 卡鉗形式（FM/PM）× 目標碟盤直徑差"], ["輪徑與輪胎標準", "Wheel & Tire Size", "輪組", "Wheelset", "WHEELSET", "ETRTO（622 / 584 / 559 / 451 / 406 / 305 / 254 / 203）＋前後軸心＋棘輪座＋碟盤"], ["輪徑與輪胎標準", "Wheel & Tire Size", "前花鼓", "Hub-Front", "WHEELSET", "QR 9×100 / 12×100 / 15×100 / Boost 15×110 / Fat 15×135mm＋碟盤鎖固介面＋孔數"], ["輪徑與輪胎標準", "Wheel & Tire Size", "後花鼓", "Hub-Rear", "WHEELSET", "QR 130 / 135 / 141 / 12×142 / Boost 12×148 / 12×157mm＋棘輪座＋碟盤鎖固介面＋孔數"], ["輪徑與輪胎標準", "Wheel & Tire Size", "貫通軸", "Thru Axle", "WHEELSET", "M12/M15 軸徑、總長、螺距（1.0 / 1.5 / 1.75mm）；UDH 固定 M12×1.0"], ["輪徑與輪胎標準", "Wheel & Tire Size", "輪圈", "Rim", "WHEELSET", "ETRTO 內徑、內寬、輻條孔數（24H–36H）、煞車邊"], ["輪徑與輪胎標準", "Wheel & Tire Size", "鋼絲／輻條", "Spokes", "WHEELSET", "15G (1.8mm) / 14G (2.0mm) / 13G (2.3mm)＋依輪圈 ERD 與花鼓尺寸算長度"], ["輪徑與輪胎標準", "Wheel & Tire Size", "銅頭", "Nipples", "WHEELSET", "匹配輻條牙規（14G / 15G）與輪圈鋼絲孔徑"], ["輪徑與輪胎標準", "Wheel & Tire Size", "鋼絲護盤", "Spoke Protector", "WHEELSET", "搭配飛輪最大齒數與後花鼓耳片直徑"], ["輪徑與輪胎標準", "Wheel & Tire Size", "外胎", "Tire", "WHEELSET", "ETRTO 內徑須與輪圈完全一致；胎寬須合輪圈與車架淨空"], ["輪徑與輪胎標準", "Wheel & Tire Size", "內胎", "Tubes", "WHEELSET", "ETRTO 輪徑＋胎寬區間＋氣嘴（Presta / Schrader）與長度"], ["輪徑與輪胎標準", "Wheel & Tire Size", "襯帶／無內胎膠帶", "Rim Strips", "WHEELSET", "槽底寬度 = 內寬 + 2–3mm；上捲貼合 = 內寬 + 5–6mm"], ["輪徑與輪胎標準", "Wheel & Tire Size", "無內胎氣嘴", "Tubeless Valve", "WHEELSET", "氣嘴孔形（多為 Presta）與輪框板高對應氣嘴長度"], ["輪徑與輪胎標準", "Wheel & Tire Size", "補胎液", "Sealant", "WHEELSET", "須搭 TL/TLR 無內胎輪圈與外胎，依胎寬輪徑定量添加"], ["無相容介面", "Non-Interface / Misc", "塗裝／烤漆", "Painting", "FRAME / FORK", "外觀製程（依圖稿色號）"], ["無相容介面", "Non-Interface / Misc", "貼紙／水標", "Decal", "FRAME / FORK", "外觀標示"], ["無相容介面", "Non-Interface / Misc", "頭管標", "Head Tube Badge", "FRAME / FORK", "外觀徽章"], ["無相容介面", "Non-Interface / Misc", "反光片組", "Reflector Set", "SMALL BOX / MISC.", "法規安全配件（ISO / CPSC）"], ["無相容介面", "Non-Interface / Misc", "反光片支架", "Reflector Bracket", "SMALL BOX / MISC.", "簡易抱環"], ["無相容介面", "Non-Interface / Misc", "車鈴", "Bell 铃", "SMALL BOX / MISC.", "法規配件（多搭 22.2mm 車把）"], ["無相容介面", "Non-Interface / Misc", "五金配件", "Hardware", "SMALL BOX / MISC.", "通用螺絲／墊片／束帶"], ["無相容介面", "Non-Interface / Misc", "編輪組裝費", "Wheel Assembly", "SMALL BOX / MISC.", "製程／工資項目"], ["無相容介面", "Non-Interface / Misc", "使用手冊", "Owner's Manual", "SMALL BOX / MISC.", "文件項目"], ["無相容介面", "Non-Interface / Misc", "包裝紙箱", "Carton/Box", "SMALL BOX / MISC.", "依整車尺寸設計"], ["無相容介面", "Non-Interface / Misc", "包裝規範", "Packing Standard", "SMALL BOX / MISC.", "作業文件"], ["無相容介面", "Non-Interface / Misc", "運費／FOB", "FOB Freight", "SMALL BOX / MISC.", "物流費用"], ["無相容介面", "Non-Interface / Misc", "其他", "Other", "全部箱別", "暫存佔位欄位，建檔應拆回具體品項"]];
+  window.__BDM_ROWS = BDM_ROWS;
+  if(typeof window.refreshAnatomyLang==='function') window.refreshAnatomyLang();
   const dSel = document.getElementById('bdm-domain-filter');
   const bSel = document.getElementById('bdm-box-filter');
   const tbody = document.getElementById('bdm-tbody');
