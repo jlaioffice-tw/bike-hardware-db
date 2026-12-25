@@ -692,28 +692,6 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
   align-items:center;
   gap:4px;
 }
-.bsc-sup-editor {
-  margin:8px 0 12px;
-  padding:12px 14px;
-  border-radius:10px;
-  background:rgba(15,23,42,.92);
-  border:1px solid rgba(56,189,248,.42);
-}
-.bsc-sup-editor-row {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  align-items:center;
-  margin-bottom:6px;
-}
-.bsc-sup-editor input, .bsc-sup-editor select {
-  background:#0b1220;
-  border:1px solid rgba(148,163,184,.34);
-  color:#f8fafc;
-  border-radius:6px;
-  padding:5px 8px;
-  font-size:12px;
-}
 
 /* === #anatomy 4-Domain Grouped BOM Overview List === */
 #an-parts-grid.an-grouped { display:block !important; }
@@ -1736,9 +1714,6 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap" onclick="event.stopPropagation()">
           <select id="bsc-supplier-select" class="bom-input" style="max-width:200px;font-size:12px;padding:4px 8px;border-color:rgba(252,211,77,.42);color:#fef08a"></select>
-          <button type="button" class="bsc-mini-btn" id="bsc-add-supplier-btn" style="border-color:rgba(252,211,77,.42);color:#fcd34d;background:rgba(252,211,77,.1)">＋ 新增供應商</button>
-          <button type="button" class="bsc-mini-btn" id="bsc-edit-supplier-btn" style="display:none">編輯欄位</button>
-          <button type="button" class="bsc-mini-btn" id="bsc-del-supplier-btn" style="display:none;border-color:rgba(248,113,113,.45);color:#fca5a5;background:rgba(239,68,68,.12)">刪除供應商</button>
           <select id="bsc-preset-select" class="bom-input" style="max-width:210px;font-size:12px;padding:4px 8px"></select>
           <button type="button" class="bsc-mini-btn" id="bsc-reset-btn">還原 Spec 預設</button>
           <button type="button" class="bsc-collapse-btn" id="bsc-collapse-btn" aria-expanded="true">收合 ▲</button>
@@ -1754,13 +1729,8 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
           </div>
         </div>
 
-        <div id="bsc-sup-editor-box" class="bsc-sup-editor" style="display:none"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
-          <div style="font-size:11.5px;color:#7dd3fc;font-weight:600" id="bsc-lbl-fees">① 費用・手續費與採購傭金明細（NTD）</div>
-          <span id="bsc-fees-count-badge" style="font-size:11px;color:#94a3b8"></span>
-        </div>
-        <div id="bsc-custom-fees-grid" class="bsc-grid" style="display:none;grid-template-columns:repeat(auto-fit,minmax(195px,1fr))"></div>
-        <div id="bsc-wj-fees-grid" class="bsc-grid" style="grid-template-columns:repeat(auto-fit,minmax(195px,1fr))">
+        <div style="font-size:11.5px;color:#7dd3fc;font-weight:600;margin-bottom:6px" id="bsc-lbl-fees">① 費用・手續費與採購傭金明細（NTD）</div>
+        <div class="bsc-grid" style="grid-template-columns:repeat(auto-fit,minmax(195px,1fr))">
           <div class="bsc-field">
             <label id="bsc-l-asm">組車廠組立費用 (NTD)</label>
             <select id="bsc-asm-opt" style="margin-bottom:5px;font-size:11.5px"></select>
@@ -4082,17 +4052,6 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     return 'USD $' + Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   function bscGetLiveOverheadNtd(){
-    if(typeof bscActiveSupplierId !== 'undefined' && bscActiveSupplierId !== 'wj_spec' && window.SUPPLIER_COST_STRUCTURES && window.SUPPLIER_COST_STRUCTURES[bscActiveSupplierId]){
-      const sup = window.SUPPLIER_COST_STRUCTURES[bscActiveSupplierId];
-      const fx = bscGetLiveFx();
-      let sumUsd = 0;
-      (sup.feeFields || []).forEach(f => {
-        const el = document.getElementById('bsc-cf-' + f.id);
-        const val = el ? (isFinite(parseFloat(el.value)) ? parseFloat(el.value) : 0) : (Number(f.val) || 0);
-        sumUsd += bscToUsd(val, f.cur || 'NTD', fx);
-      });
-      return sumUsd * (fx.NTD || 30);
-    }
     const n = (id)=>{ const e = document.getElementById(id); if(!e) return 0; const v = parseFloat(e.value); return isFinite(v) ? v : 0; };
     return n('bsc-asm') + n('bsc-frt') + n('bsc-jl') + n('bsc-mkt') + n('bsc-twc') + n('bsc-cnc');
   }
@@ -4209,26 +4168,6 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
   const LS_GLOBAL_FX_KEY = 'bike_db_global_fx_v1';
   const LS_BSC_COLLAPSED_KEY = 'bike_db_bsc_collapsed_v1';
   const LS_ACTIVE_SUPPLIER_KEY = 'bike_db_active_supplier_v1';
-  const LS_CUSTOM_SUPPLIERS_KEY = 'bike_db_custom_suppliers_v1';
-  function bscLoadCustomSuppliers(){
-    try {
-      const list = JSON.parse(localStorage.getItem(LS_CUSTOM_SUPPLIERS_KEY) || '[]');
-      if(Array.isArray(list)){
-        list.forEach(s => {
-          if(s && s.id && s.id !== 'wj_spec' && Array.isArray(s.feeFields)){
-            window.SUPPLIER_COST_STRUCTURES[s.id] = s;
-          }
-        });
-      }
-    } catch(e){}
-  }
-  function bscSaveCustomSuppliers(){
-    try {
-      const list = Object.values(window.SUPPLIER_COST_STRUCTURES).filter(s => s && s.id !== 'wj_spec' && s.isCustom);
-      localStorage.setItem(LS_CUSTOM_SUPPLIERS_KEY, JSON.stringify(list));
-    } catch(e){}
-  }
-  bscLoadCustomSuppliers();
   let bscActiveSupplierId = 'wj_spec';
   try {
     const sv = localStorage.getItem(LS_ACTIVE_SUPPLIER_KEY);
@@ -4298,34 +4237,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const sup = window.SUPPLIER_COST_STRUCTURES[supId] || window.SUPPLIER_COST_STRUCTURES['wj_spec'];
     const fx = bscGetLiveFx();
     const intPct = bscNum('bsc-int', 5);
-    const warPct = (sup.isCustom && supId !== bscActiveSupplierId)
-      ? (Number(sup.defaultWarPct) || 0)
-      : bscNum('bsc-war', sup.defaultWarPct != null ? sup.defaultWarPct : 1);
-    if(sup.isCustom && Array.isArray(sup.feeFields)){
-      let ohUsd = 0;
-      const items = sup.feeFields.map(f => {
-        const el = (supId === bscActiveSupplierId) ? document.getElementById('bsc-cf-' + f.id) : null;
-        const val = el ? (isFinite(parseFloat(el.value)) ? parseFloat(el.value) : 0) : (Number(f.val) || 0);
-        const cur = f.cur || 'NTD';
-        const usd = bscToUsd(val, cur, fx);
-        ohUsd += usd;
-        return { id: f.id, labelZh: f.labelZh, labelEn: f.labelEn || f.labelZh, cur, val, usd };
-      });
-      const ohNtd = ohUsd * (fx.NTD || 30);
-      return {
-        supplierId: sup.id,
-        supplierNameZh: sup.nameZh,
-        supplierNameEn: sup.nameEn || sup.nameZh,
-        presetKey: sup.id,
-        fieldCount: items.length,
-        feeItems: items,
-        fx,
-        intPct,
-        warPct,
-        ohNtd,
-        ohUsd
-      };
-    }
+    const warPct = bscNum('bsc-war', sup.defaultWarPct != null ? sup.defaultWarPct : 1);
     let asm = bscNum('bsc-asm', NaN), frt = bscNum('bsc-frt', NaN), jl = bscNum('bsc-jl', NaN),
         mkt = bscNum('bsc-mkt', NaN), twc = bscNum('bsc-twc', NaN), cnc = bscNum('bsc-cnc', NaN);
     const defRec = WJ_OVERHEAD_DB[bscActivePreset || sup.defaultPreset] || WJ_OVERHEAD_DB['SPEC-LATERITE-2'];
@@ -4342,7 +4254,6 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
       supplierNameZh: sup.nameZh,
       supplierNameEn: sup.nameEn,
       presetKey: bscActivePreset || sup.defaultPreset,
-      fieldCount: 6,
       fx,
       intPct,
       warPct,
@@ -4351,211 +4262,6 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
       ohUsd
     };
   };
-
-  function bscRenderActiveFeeGrid(rerenderFn){
-    const sup = window.SUPPLIER_COST_STRUCTURES[bscActiveSupplierId] || window.SUPPLIER_COST_STRUCTURES['wj_spec'];
-    const en = isEn();
-    const wjGrid = bscEl('bsc-wj-fees-grid');
-    const cGrid = bscEl('bsc-custom-fees-grid');
-    const pSel = bscEl('bsc-preset-select');
-    const rBtn = bscEl('bsc-reset-btn');
-    const eBtn = bscEl('bsc-edit-supplier-btn');
-    const dBtn = bscEl('bsc-del-supplier-btn');
-    const cBadge = bscEl('bsc-fees-count-badge');
-    const addBtn = bscEl('bsc-add-supplier-btn');
-    if(addBtn) addBtn.textContent = en ? '+ Add Supplier' : '＋ 新增供應商';
-    if(eBtn) eBtn.textContent = en ? 'Edit Fields' : '編輯欄位';
-    if(dBtn) dBtn.textContent = en ? 'Delete Supplier' : '刪除供應商';
-
-    if(!sup.isCustom){
-      if(wjGrid) wjGrid.style.display = 'grid';
-      if(cGrid) cGrid.style.display = 'none';
-      if(pSel) pSel.style.display = '';
-      if(rBtn) rBtn.style.display = '';
-      if(eBtn) eBtn.style.display = 'none';
-      if(dBtn) dBtn.style.display = 'none';
-      if(cBadge) cBadge.textContent = en ? '6 fields · WJ Spec Sheet' : '共 6 欄 · WJ Spec Sheet 預設';
-      return;
-    }
-
-    if(wjGrid) wjGrid.style.display = 'none';
-    if(cGrid) cGrid.style.display = 'grid';
-    if(pSel) pSel.style.display = 'none';
-    if(rBtn) rBtn.style.display = 'none';
-    if(eBtn) eBtn.style.display = '';
-    if(dBtn) dBtn.style.display = '';
-    const fields = sup.feeFields || [];
-    if(cBadge) cBadge.textContent = en ? (fields.length + ' dynamic fields · ' + (sup.nameEn||sup.nameZh)) : ('共 ' + fields.length + ' 欄（可自訂增減）· ' + sup.nameZh);
-    if(!cGrid) return;
-    const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    cGrid.innerHTML = fields.map(f =>
-      '<div class="bsc-field">'
-      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:3px">'
-      + '<label style="margin:0;font-weight:600;color:#cbd5e1">' + esc(en ? (f.labelEn||f.labelZh) : f.labelZh) + ' (' + esc(f.cur||'NTD') + ')</label>'
-      + '</div>'
-      + '<input type="number" id="bsc-cf-' + esc(f.id) + '" step="0.01" value="' + (Number(f.val)||0) + '">'
-      + (f.note ? ('<div style="font-size:10px;color:#94a3b8;margin-top:3px;line-height:1.3">' + esc(f.note) + '</div>') : '')
-      + '</div>'
-    ).join('');
-    fields.forEach(f => {
-      const inp = document.getElementById('bsc-cf-' + f.id);
-      if(inp){
-        inp.addEventListener('input', () => {
-          f.val = isFinite(parseFloat(inp.value)) ? parseFloat(inp.value) : 0;
-          bscSaveCustomSuppliers();
-          if(typeof rerenderFn === 'function') rerenderFn();
-        });
-      }
-    });
-  }
-
-  function bscOpenSupplierEditor(editId, rerenderFn){
-    const box = bscEl('bsc-sup-editor-box');
-    if(!box) return;
-    const en = isEn();
-    const editing = editId && window.SUPPLIER_COST_STRUCTURES[editId] && window.SUPPLIER_COST_STRUCTURES[editId].isCustom
-      ? window.SUPPLIER_COST_STRUCTURES[editId]
-      : null;
-    const TEMPLATES = {
-      t4: [
-        { id:'f1', labelZh:'組立費用', labelEn:'Assembly Fee', cur:'NTD', val:380, note:'' },
-        { id:'f2', labelZh:'內陸／出口運費', labelEn:'Freight Fee', cur:'NTD', val:160, note:'' },
-        { id:'f3', labelZh:'包材與外箱', labelEn:'Packaging', cur:'NTD', val:120, note:'' },
-        { id:'f4', labelZh:'管銷／手續費', labelEn:'Handling / Admin', cur:'USD', val:8, note:'' }
-      ],
-      t5: [
-        { id:'f1', labelZh:'組車廠組立費', labelEn:'Assembly Fee', cur:'NTD', val:400, note:'' },
-        { id:'f2', labelZh:'運輸費用', labelEn:'Freight Fee', cur:'NTD', val:155, note:'' },
-        { id:'f3', labelZh:'手續費', labelEn:'Handling Fee', cur:'USD', val:10, note:'' },
-        { id:'f4', labelZh:'內部行銷費', labelEn:'Marketing Fee', cur:'NTD', val:125, note:'' },
-        { id:'f5', labelZh:'採購傭金', labelEn:'Procurement Comm.', cur:'NTD', val:200, note:'' }
-      ],
-      t6: [
-        { id:'f1', labelZh:'組立費用', labelEn:'Assembly Fee', cur:'NTD', val:375, note:'' },
-        { id:'f2', labelZh:'運輸費用', labelEn:'Freight Fee', cur:'NTD', val:155, note:'' },
-        { id:'f3', labelZh:'手續費', labelEn:'Handling Fee', cur:'NTD', val:300, note:'' },
-        { id:'f4', labelZh:'內部行銷費', labelEn:'Marketing Fee', cur:'NTD', val:125, note:'' },
-        { id:'f5', labelZh:'台灣採購傭金', labelEn:'TW Comm.', cur:'NTD', val:0, note:'' },
-        { id:'f6', labelZh:'大陸採購傭金', labelEn:'CN Comm.', cur:'NTD', val:0, note:'' }
-      ]
-    };
-    let draftFields = editing
-      ? editing.feeFields.map(x => ({ ...x }))
-      : TEMPLATES.t4.map(x => ({ ...x }));
-
-    function draw(){
-      const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-      const rowsHtml = draftFields.map((f, i) =>
-        '<div class="bsc-sup-editor-row">'
-        + '<span style="font-size:11px;color:#64748b;min-width:18px">'+(i+1)+'.</span>'
-        + '<input data-se-zh="'+i+'" placeholder="'+(en?'Field Name (ZH)':'欄位名稱（中文）')+'" value="'+esc(f.labelZh)+'" style="flex:1 1 130px">'
-        + '<input data-se-en="'+i+'" placeholder="'+(en?'Field Name (EN)':'英文名稱（選填）')+'" value="'+esc(f.labelEn||'')+'" style="flex:1 1 120px">'
-        + '<select data-se-cur="'+i+'" style="width:76px">'
-          + ['NTD','USD','RMB','EUR','JPY'].map(c => '<option value="'+c+'"'+(f.cur===c?' selected':'')+'>'+c+'</option>').join('')
-        + '</select>'
-        + '<input type="number" step="0.01" data-se-val="'+i+'" value="'+(Number(f.val)||0)+'" style="width:92px">'
-        + '<input data-se-note="'+i+'" placeholder="'+(en?'Note':'備註（選填）')+'" value="'+esc(f.note||'')+'" style="flex:1 1 120px">'
-        + '<button type="button" data-se-rm="'+i+'" class="bsc-mini-btn" style="border-color:rgba(248,113,113,.4);color:#fca5a5;background:rgba(239,68,68,.12)">×</button>'
-        + '</div>'
-      ).join('');
-      box.innerHTML = ''
-        + '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">'
-          + '<b style="font-size:13px;color:#7dd3fc">'+(editing ? (en?'Edit Supplier Cost Structure':'編輯供應商成本結構') : (en?'New Supplier Cost Structure (Dynamic Fields)':'新增供應商成本結構（可自由設定 4／5／6 或任意欄位）'))+'</b>'
-          + (!editing ? '<div style="display:flex;gap:6px;flex-wrap:wrap">'
-              + '<button type="button" class="bsc-mini-btn" data-se-tpl="t4">'+(en?'4-Field Template':'套用 4 欄範本')+'</button>'
-              + '<button type="button" class="bsc-mini-btn" data-se-tpl="t5">'+(en?'5-Field Template':'套用 5 欄範本')+'</button>'
-              + '<button type="button" class="bsc-mini-btn" data-se-tpl="t6">'+(en?'6-Field Template':'套用 6 欄範本')+'</button>'
-            + '</div>' : '')
-        + '</div>'
-        + '<div class="bsc-sup-editor-row" style="margin-bottom:10px">'
-          + '<input id="se-name-zh" placeholder="'+(en?'Supplier Name (ZH)':'供應商名稱（例：A 工廠／越南廠）')+'" value="'+esc(editing?editing.nameZh:'')+'" style="flex:1 1 180px">'
-          + '<input id="se-name-en" placeholder="'+(en?'Supplier Name (EN)':'英文名稱（選填）')+'" value="'+esc(editing?(editing.nameEn||''):'')+'" style="flex:1 1 160px">'
-          + '<label style="font-size:11.5px;color:#cbd5e1">'+(en?'Default Warranty %':'預設保固 %')+' <input type="number" id="se-war" step="0.5" min="0" max="10" value="'+(editing?(editing.defaultWarPct||1):1)+'" style="width:66px;margin-left:4px"></label>'
-        + '</div>'
-        + '<div id="se-fields-list">'+rowsHtml+'</div>'
-        + '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px">'
-          + '<button type="button" class="bsc-mini-btn" id="se-add-field">'+(en?'+ Add Fee Field':'＋ 新增費用欄位')+'</button>'
-          + '<div style="display:flex;gap:8px">'
-            + '<button type="button" class="bsc-mini-btn" id="se-cancel">'+(en?'Cancel':'取消')+'</button>'
-            + '<button type="button" class="btn" id="se-save" style="padding:5px 14px;font-size:12px">'+(en?'Save Supplier':'儲存並套用')+'</button>'
-          + '</div>'
-        + '</div>';
-
-      const syncDraftFromDom = () => {
-        draftFields.forEach((f, i) => {
-          const z = box.querySelector('[data-se-zh="'+i+'"]'); if(z) f.labelZh = z.value;
-          const e = box.querySelector('[data-se-en="'+i+'"]'); if(e) f.labelEn = e.value;
-          const c = box.querySelector('[data-se-cur="'+i+'"]'); if(c) f.cur = c.value;
-          const v = box.querySelector('[data-se-val="'+i+'"]'); if(v) f.val = parseFloat(v.value)||0;
-          const n = box.querySelector('[data-se-note="'+i+'"]'); if(n) f.note = n.value;
-        });
-      };
-      box.querySelectorAll('[data-se-tpl]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const nameZ = document.getElementById('se-name-zh')?.value || '';
-          const nameE = document.getElementById('se-name-en')?.value || '';
-          draftFields = (TEMPLATES[btn.dataset.seTpl] || TEMPLATES.t4).map(x => ({ ...x }));
-          draw();
-          if(nameZ) document.getElementById('se-name-zh').value = nameZ;
-          if(nameE) document.getElementById('se-name-en').value = nameE;
-        });
-      });
-      box.querySelectorAll('[data-se-rm]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          syncDraftFromDom();
-          draftFields.splice(Number(btn.dataset.seRm), 1);
-          draw();
-        });
-      });
-      document.getElementById('se-add-field')?.addEventListener('click', () => {
-        syncDraftFromDom();
-        draftFields.push({ id: 'f_' + Date.now() + '_' + draftFields.length, labelZh: en?'New Fee':'新費用項目', labelEn: 'New Fee', cur: 'NTD', val: 0, note: '' });
-        draw();
-      });
-      document.getElementById('se-cancel')?.addEventListener('click', () => { box.style.display = 'none'; });
-      document.getElementById('se-save')?.addEventListener('click', () => {
-        syncDraftFromDom();
-        const nameZh = (document.getElementById('se-name-zh')?.value || '').trim();
-        if(!nameZh){ alert(en ? 'Please enter a supplier name.' : '請輸入供應商名稱。'); return; }
-        const nameEn = (document.getElementById('se-name-en')?.value || '').trim() || nameZh;
-        const war = parseFloat(document.getElementById('se-war')?.value);
-        const cleanFields = draftFields
-          .filter(f => (f.labelZh || '').trim() || (f.labelEn || '').trim())
-          .map((f, idx) => ({
-            id: (f.id || ('f' + idx)).replace(/[^a-zA-Z0-9_]/g, ''),
-            labelZh: (f.labelZh || f.labelEn).trim(),
-            labelEn: (f.labelEn || f.labelZh).trim(),
-            cur: f.cur || 'NTD',
-            val: Number(f.val) || 0,
-            note: (f.note || '').trim()
-          }));
-        if(!cleanFields.length){ alert(en ? 'Add at least 1 fee field.' : '請至少保留 1 個費用欄位。'); return; }
-        const id = editing ? editing.id : ('sup_' + Date.now());
-        window.SUPPLIER_COST_STRUCTURES[id] = {
-          id,
-          isCustom: true,
-          nameZh,
-          nameEn,
-          subZh: '自訂供應商成本結構（共 ' + cleanFields.length + ' 欄，支援多幣別即時換算｜點擊標題列可收合／展開）',
-          subEn: 'Custom supplier cost structure (' + cleanFields.length + ' dynamic fields, live FX conversion | click header to collapse/expand)',
-          defaultWarPct: isFinite(war) ? war : 1,
-          feeFields: cleanFields,
-          available: true
-        };
-        bscSaveCustomSuppliers();
-        bscActiveSupplierId = id;
-        try { localStorage.setItem(LS_ACTIVE_SUPPLIER_KEY, id); } catch(e){}
-        if(bscEl('bsc-war')) bscEl('bsc-war').value = isFinite(war) ? war : 1;
-        bscPopulateSupplierSelects();
-        bscSetActiveSupplier(id, true);
-        box.style.display = 'none';
-        bscRenderActiveFeeGrid(rerenderFn);
-        if(typeof rerenderFn === 'function') rerenderFn();
-      });
-    }
-    box.style.display = 'block';
-    draw();
-  }
   window.updateCostPreviewBanners = function(){
     const en = isEn();
     const cs = window.getActiveCostStructure();
@@ -4874,9 +4580,10 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const { totalUsd: bomCogUsd, fx, byCur } = bscCalcCogUsd(st);
     const cogUsd = bscUseSpecCog && rec.cogOverride ? rec.cogOverride : bomCogUsd;
 
-    const activeCs = (typeof window.getActiveCostStructure === 'function') ? window.getActiveCostStructure(bscActiveSupplierId) : null;
-    const ohNtd = activeCs ? activeCs.ohNtd : (bscNum('bsc-asm',0)+bscNum('bsc-frt',0)+bscNum('bsc-jl',0)+bscNum('bsc-mkt',0)+bscNum('bsc-twc',0)+bscNum('bsc-cnc',0));
-    const ohUsd = activeCs ? activeCs.ohUsd : (ohNtd / fx.NTD);
+    const asm = bscNum('bsc-asm', 0), frt = bscNum('bsc-frt', 0), jl = bscNum('bsc-jl', 0);
+    const mkt = bscNum('bsc-mkt', 0), twc = bscNum('bsc-twc', 0), cnc = bscNum('bsc-cnc', 0);
+    const ohNtd = asm + frt + jl + mkt + twc + cnc;
+    const ohUsd = ohNtd / fx.NTD;
     const intPct = bscNum('bsc-int', 5);
     const warPct = bscNum('bsc-war', 1);
     const quoteUsd = bscNum('bsc-quote', 198);
@@ -4903,10 +4610,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
       ? ('Supplier Cost Structure (' + activeSup.nameEn + ')')
       : ('供應商成本結構（' + activeSup.nameZh + ' 費用明細）');
     if(bscEl('bsc-sub')) bscEl('bsc-sub').textContent = en ? activeSup.subEn : activeSup.subZh;
-    if(bscEl('bsc-lbl-fees')) bscEl('bsc-lbl-fees').textContent = activeSup.isCustom
-      ? (en ? ('① ' + (activeSup.nameEn||activeSup.nameZh) + ' Cost Breakdown (Dynamic Fields)') : ('① ' + activeSup.nameZh + ' 費用明細（自訂欄位）'))
-      : (en ? '① Overhead, Handling & Commission Breakdown (NTD)' : '① 費用・手續費與採購傭金明細（NTD）');
-    bscRenderActiveFeeGrid(()=>{ if(_bscRenderingTable) return; _bscRenderingTable = true; try { renderBomTable(); } finally { _bscRenderingTable = false; } });
+    if(bscEl('bsc-lbl-fees')) bscEl('bsc-lbl-fees').textContent = en ? '① Overhead, Handling & Commission Breakdown (NTD)' : '① 費用・手續費與採購傭金明細（NTD）';
     if(bscEl('bsc-lbl-fx')) bscEl('bsc-lbl-fx').textContent   = en ? '② Warranty & Quote Parameters' : '② 保固與報價參數';
     if(bscEl('bsc-collapsed-summary')) bscEl('bsc-collapsed-summary').textContent = en
       ? (activeSup.nameEn + ' · OH $' + ohUsd.toFixed(2) + ' · War ' + warPct.toFixed(1) + '%')
@@ -5011,37 +4715,17 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const colBtn = bscEl('bsc-collapse-btn');
     if(colBtn) colBtn.addEventListener('click', (e)=>{ e.stopPropagation(); toggleCollapse(); });
 
-    // Supplier selector sync + Add/Edit/Delete buttons
-    bscEl('bsc-add-supplier-btn')?.addEventListener('click', (e)=>{ e.stopPropagation(); bscOpenSupplierEditor(null, rerender); });
-    bscEl('bsc-edit-supplier-btn')?.addEventListener('click', (e)=>{ e.stopPropagation(); bscOpenSupplierEditor(bscActiveSupplierId, rerender); });
-    bscEl('bsc-del-supplier-btn')?.addEventListener('click', (e)=>{
-      e.stopPropagation();
-      const sup = window.SUPPLIER_COST_STRUCTURES[bscActiveSupplierId];
-      if(!sup || !sup.isCustom) return;
-      if(!confirm(isEn() ? ('Delete supplier "' + (sup.nameEn||sup.nameZh) + '"?') : ('確定要刪除供應商「' + sup.nameZh + '」嗎？'))) return;
-      delete window.SUPPLIER_COST_STRUCTURES[bscActiveSupplierId];
-      bscSaveCustomSuppliers();
-      bscActiveSupplierId = 'wj_spec';
-      try { localStorage.setItem(LS_ACTIVE_SUPPLIER_KEY, 'wj_spec'); } catch(e){}
-      bscPopulateSupplierSelects();
-      bscSetActiveSupplier('wj_spec', true);
-      bscRenderActiveFeeGrid(rerender);
-      rerender();
-    });
+    // Supplier selector sync
     ['bsc-supplier-select', 'bb-supplier-select', 'an-gen-supplier'].forEach(id => {
       const s = document.getElementById(id);
       if(s && !s.dataset.supBound){
         s.dataset.supBound = '1';
         s.addEventListener('change', ()=>{
           bscSetActiveSupplier(s.value, true);
-          const sup = window.SUPPLIER_COST_STRUCTURES[bscActiveSupplierId];
-          if(sup && sup.isCustom && bscEl('bsc-war')) bscEl('bsc-war').value = sup.defaultWarPct != null ? sup.defaultWarPct : 1;
-          bscRenderActiveFeeGrid(rerender);
           rerender();
         });
       }
     });
-    bscRenderActiveFeeGrid(rerender);
 
     // Global FX Reset
     const gfxReset = bscEl('gfx-reset-btn');
@@ -5474,9 +5158,64 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     {key:'wellgo', re:/wellgo/i, label:'WELLGO'}
   ];
 
+  const KNOWN_SERIES_ALIASES = [
+    { key:'sora',    label:'Sora',    re:/sora|\b3500\b|\b3503\b|\b3550\b|\br3000\b|\br3030\b/i },
+    { key:'claris',  label:'Claris',  re:/claris|\b2400\b|\br2000\b/i },
+    { key:'tiagra',  label:'Tiagra',  re:/tiagra|\b4600\b|\b4700\b/i },
+    { key:'105',     label:'105',     re:/\b105\b|\b5700\b|\b5800\b|\br7000\b|\br7100\b/i },
+    { key:'ultegra', label:'Ultegra', re:/ultegra|\b6700\b|\b6800\b|\br8000\b|\br8100\b/i },
+    { key:'duraace', label:'Dura-Ace',re:/dura[\s-]*ace|\b9000\b|\br9100\b|\br9200\b/i },
+    { key:'grx',     label:'GRX',     re:/\bgrx\b|rx400|rx600|rx810|rx820/i },
+    { key:'cues',    label:'CUES',    re:/\bcues\b|u4000|u6000|u8000/i },
+    { key:'essa',    label:'ESSA',    re:/\bessa\b|u2000/i },
+    { key:'tourney', label:'Tourney', re:/tourney|tx35|tx800|ty300|tz21|tz500/i },
+    { key:'altus',   label:'Altus',   re:/altus|m310|m315|m370/i },
+    { key:'acera',   label:'Acera',   re:/acera|m360|m3020/i },
+    { key:'alivio',  label:'Alivio',  re:/alivio|m4000|m3100/i },
+    { key:'deore',   label:'Deore',   re:/deore|m610|m6000|m5100|m6100|m4100/i },
+    { key:'slx',     label:'SLX',     re:/\bslx\b|m670|m7000|m7100/i },
+    { key:'xt',      label:'XT',      re:/\bxt\b|m780|m785|m8000|m8100/i },
+    { key:'xtr',     label:'XTR',     re:/\bxtr\b|m980|m985|m9000|m9100/i },
+    { key:'alfine',  label:'Alfine',  re:/alfine|s501|s700/i },
+    { key:'capreo',  label:'Capreo',  re:/capreo|f800|f700/i }
+  ];
+
+  window.__getPartDomain = function(cat){
+    const c = String(cat || '').trim();
+    const rows = window.__BDM_ROWS || [];
+    const hit = rows.find(r => r[2] === c);
+    if(hit) return hit[0];
+    if(/車架|前叉|頭碗|龍頭|車把|握把|把帶|座管|座墊|停車架|貨架|土除|導塊|護鏈/.test(c)) return '車架設計與結構介面';
+    if(/曲柄|大齒盤|五通|鏈條|飛輪|變速|變把|踏板|鏈蓋/.test(c)) return '傳動速別與棘輪座';
+    if(/煞車|煞把|碟盤|卡鉗|轉接座/.test(c)) return '煞車與碟盤標準';
+    if(/輪組|輪圈|花鼓|鋼絲|輻條|銅頭|襯帶|外胎|內胎|氣嘴|貫通軸|補胎/.test(c)) return '輪徑與輪胎標準';
+    return '無相容介面';
+  };
+  const BDM_DOMAIN_ORDER = ['車架設計與結構介面','傳動速別與棘輪座','煞車與碟盤標準','輪徑與輪胎標準','無相容介面'];
+  window.__getPartDomainOrder = function(cat){
+    const rows = window.__BDM_ROWS || [];
+    const c = String(cat || '').trim();
+    const idx = rows.findIndex(r => r[2] === c);
+    if(idx >= 0) return idx;
+    const dom = window.__getPartDomain(c);
+    const di = BDM_DOMAIN_ORDER.indexOf(dom);
+    return 1000 + (di >= 0 ? di : 9) * 100;
+  };
+  window.__sortItemsByOverview = function(items, pMap){
+    return [...items].sort((a, b) => {
+      const pa = pMap.get(String(a.no || '').toUpperCase()) || {};
+      const pb = pMap.get(String(b.no || '').toUpperCase()) || {};
+      return window.__getPartDomainOrder(pa.cat) - window.__getPartDomainOrder(pb.cat);
+    });
+  };
+
   function parseGenNotes(raw){
     const txt = String(raw||'').trim();
-    const res = { raw: txt, globalBrands: [], slotBrands: {}, materials: [], labels: [] };
+    const res = {
+      raw: txt, globalBrands: [], slotBrands: {}, materials: [], series: [],
+      parsedSpeed: null, parsedFrontRings: null, parsedTireWidth: null,
+      parsedBudgetUsd: null, parsedBrakeMode: null, labels: []
+    };
     if(!txt) return res;
 
     // Detect global brands mentioned
@@ -5487,10 +5226,67 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
       }
     });
 
+    // Detect Shimano / drivetrain series (e.g. Sora, Tiagra, 105, Deore)
+    KNOWN_SERIES_ALIASES.forEach(s => {
+      if(s.re.test(txt)){
+        res.series.push(s);
+        res.labels.push(s.label);
+      }
+    });
+
+    // Detect drivetrain config like "2*9", "2x9", "1x12", "18speed"
+    const mPair = txt.match(/\b([123])\s*[*×xX]\s*(6|7|8|9|10|11|12|13)\b/);
+    if(mPair){
+      res.parsedFrontRings = parseInt(mPair[1], 10);
+      res.parsedSpeed = parseInt(mPair[2], 10);
+      res.labels.push(res.parsedFrontRings + '×' + res.parsedSpeed + 's');
+    } else {
+      const mSpd = txt.match(/\b(6|7|8|9|10|11|12|13)\s*(?:s|spd|speed|速)\b/i);
+      if(mSpd){
+        res.parsedSpeed = parseInt(mSpd[1], 10);
+        res.labels.push(res.parsedSpeed + 's');
+      } else {
+        const mTot = txt.match(/\b(18|20|21|22|24|27|30)\s*(?:s|spd|speed|速)\b/i);
+        if(mTot){
+          const tot = parseInt(mTot[1], 10);
+          if(tot === 18){ res.parsedFrontRings = 2; res.parsedSpeed = 9; }
+          else if(tot === 20){ res.parsedFrontRings = 2; res.parsedSpeed = 10; }
+          else if(tot === 22){ res.parsedFrontRings = 2; res.parsedSpeed = 11; }
+          else if(tot === 24){ res.parsedFrontRings = 3; res.parsedSpeed = 8; }
+          else if(tot === 27){ res.parsedFrontRings = 3; res.parsedSpeed = 9; }
+          else if(tot === 30){ res.parsedFrontRings = 3; res.parsedSpeed = 10; }
+          else if(tot === 21){ res.parsedFrontRings = 3; res.parsedSpeed = 7; }
+          if(res.parsedSpeed) res.labels.push(res.parsedFrontRings + '×' + res.parsedSpeed + 's');
+        }
+      }
+    }
+
+    // Detect tire width (e.g. 27c, 28c, 32c, 38c, 2.1", 2.25)
+    const mTire = txt.match(/\b(23|25|26|27|28|30|32|35|38|40|42|45|47|50)\s*c\b/i);
+    if(mTire){
+      res.parsedTireWidth = parseInt(mTire[1], 10);
+      res.labels.push(res.parsedTireWidth + 'c');
+    }
+
+    // Detect target price (e.g. "target price:500USD", "目標 500 USD", "$500")
+    const mBud = txt.match(/(?:target\s*price|budget|目標價?|預算)?\s*[:：]?\s*(?:USD\s*\$?|\$)\s*(\d{2,5})/i)
+              || txt.match(/(?:target\s*price|budget|目標價?|預算)\s*[:：]?\s*(\d{2,5})\s*(?:USD|美金)?/i);
+    if(mBud){
+      const bv = parseInt(mBud[1], 10);
+      if(bv >= 50 && bv <= 20000){
+        res.parsedBudgetUsd = bv;
+        res.labels.push('目標 $' + bv);
+      }
+    }
+
+    // Detect brake mode
+    if(/v煞|c夾|圈煞|rim\s*brake|v-?brake|caliper/i.test(txt)) res.parsedBrakeMode = 'rim';
+    else if(/碟煞|disc|油壓|hydraulic/i.test(txt)) res.parsedBrakeMode = 'disc';
+
     // Split clauses to bind brands to specific slots (e.g. "RockShox的前叉", "Tektro 煞車")
     const clauses = txt.split(/[,，、；;\n。]+/);
     const slotDefs = [
-      {slot:'frame', re:/車架|frame/i},
+      {slot:'frame', re:/車架|frame|framr/i},
       {slot:'fork', re:/前叉|fork/i},
       {slot:'brake', re:/煞車|碟煞|卡鉗|碟盤|brake|rotor/i},
       {slot:'drive', re:/傳動|變速|飛輪|大齒盤|鏈條|drivetrain|group/i},
@@ -5510,21 +5306,22 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
       });
     });
 
-    // Detect material preferences (especially frame & fork)
-    if(/碳纖維|碳纖|碳|carbon/i.test(txt)){
-      res.materials.push({key:'carbon', re:/carbon|碳纖維|碳纖|\bcf\b/i});
+    // Detect material preferences (negation-safe & fixed \bal\b instead of \ball\b!)
+    const noCarbon = /(?:不要|不含|排除|非|no\s+|non[-\s]?)\s*(?:碳纖維|碳纖|carbon)/i.test(txt);
+    if(!noCarbon && /碳纖維|碳纖|\bcarbon\b|\bcf\b/i.test(txt)){
+      res.materials.push({key:'carbon', re:/carbon|碳纖維|碳纖|\bcf\b/i, exclRe:/\balloy\b|aluminium|aluminum|\balu\b|6061|6069|7005|chromoly|cr-mo|steel|4130/i});
       res.labels.push('碳纖維');
     }
     if(/鋁合金|鋁材|鋁|\balloy\b|aluminium|aluminum|\balu\b|6061|6069|7005/i.test(txt)){
-      res.materials.push({key:'alloy', re:/alloy|aluminium|aluminum|\ball\b|\balu\b|鋁|6061|6069|7005/i});
+      res.materials.push({key:'alloy', re:/\balloy\b|aluminium|aluminum|\balu\b|\bal\b|鋁|6061|6069|7005/i, exclRe:/\bcarbon\b|碳纖維|碳纖|chromoly|cr-mo|\bsteel\b|4130/i});
       res.labels.push('鋁合金');
     }
-    if(/鋼|鉻鉬鋼|chromoly|cr-mo|steel|4130/i.test(txt)){
-      res.materials.push({key:'steel', re:/steel|chromoly|cr-mo|鋼|4130/i});
+    if(/鉻鉬鋼|chromoly|cr-mo|\bsteel\b|4130|鋼架|鋼車架/i.test(txt)){
+      res.materials.push({key:'steel', re:/\bsteel\b|chromoly|cr-mo|鋼|4130/i, exclRe:/\bcarbon\b|碳纖維|碳纖|\balloy\b|aluminium|aluminum|\balu\b/i});
       res.labels.push('鋼／鉻鉬鋼');
     }
-    if(/鈦合金|鈦|titanium/i.test(txt)){
-      res.materials.push({key:'ti', re:/titanium|鈦/i});
+    if(/鈦合金|鈦架|\btitanium\b/i.test(txt)){
+      res.materials.push({key:'ti', re:/\btitanium\b|鈦/i, exclRe:/\bcarbon\b|碳纖維|碳纖|\balloy\b|aluminium|aluminum|\bsteel\b/i});
       res.labels.push('鈦合金');
     }
     return res;
@@ -5599,13 +5396,29 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
         const frameMatches = pool.filter(p => {
           const tag = ((p.iface && p.iface['車種']) || '') + ' ' + (p.name || '');
           if(isCity) return /城市|通勤|CITY|TRAFFIC|HYBRID|STREET|URBAN|TREKKING|FLATMOUNT/i.test(tag) && !/ZASKAR|CHUCKER|RUCKUS|BOOST|148x12|SPEED SERIES|BMX|U-BRAKE/i.test(tag);
-          if(isRoad) return /公路|礫石|ROAD|GRAVEL|CARBON|TRACK|ARKOSE|FLATMOUNT/i.test(tag) && !/ZASKAR|CHUCKER|RUCKUS|BOOST|148x12|BMX/i.test(tag);
+          if(isRoad) return /公路|礫石|ROAD|GRAVEL|CARBON|TRACK|ARKOSE|NEON|LITHIUM|COBALT|700C40C|FLATMOUNT/i.test(tag) && !/ZASKAR|CHUCKER|RUCKUS|BOOST|148x12|BMX/i.test(tag);
           if(isMtb)  return /MTB|登山|越野|ZASKAR|CHUCKER|RUCKUS|BOOST|148x12|PM180/i.test(tag);
           if(isBmx)  return /BMX|特技|SPEED SERIES|U-BRAKE|DLSY|ROB WISE/i.test(tag);
           if(isKids) return /兒童|KIDS|20"|24"/i.test(tag);
           return true;
         });
         if(frameMatches.length) pool = frameMatches;
+      }
+      // Hard material filter for Frame / Fork when user explicitly requests Alloy, Carbon, Steel, or Ti
+      if(rules.prefs && rules.prefs.materials && rules.prefs.materials.length && (cList.includes('車架') || cList.includes('前叉') || cList.includes('避震前叉'))){
+        const mats = rules.prefs.materials;
+        const _matText = (p) => ((p.no||'')+' '+(p.name||'')+' '+(p.brand||'')+' '+JSON.stringify(p.iface||{})).toLowerCase();
+        const strictMatch = pool.filter(p => {
+          const mt = _matText(p);
+          return mats.some(m => m.re.test(mt) && !(m.exclRe && m.exclRe.test(mt)));
+        });
+        if(strictMatch.length){
+          pool = strictMatch;
+        } else {
+          // If no tagged bikeType frame matches material, search all frames/forks in PARTS with that material!
+          const globalMat = PARTS.filter(p => p.active && cList.includes(p.cat) && mats.some(m => m.re.test(_matText(p)) && !(m.exclRe && m.exclRe.test(_matText(p)))));
+          if(globalMat.length) pool = globalMat;
+        }
       }
       const compat = pool.filter(p => {
         if(rules.wheel && p.iface && p.iface['輪徑']){
@@ -5643,12 +5456,18 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const slotB = (prefs && slotKey && prefs.slotBrands[slotKey]) ? prefs.slotBrands[slotKey] : [];
     const globalB = (prefs && prefs.globalBrands) ? prefs.globalBrands : [];
     const mats = (prefs && prefs.materials && (slotKey==='frame' || slotKey==='fork' || slotKey==='cockpit')) ? prefs.materials : [];
+    const seriesList = (prefs && prefs.series && (slotKey==='drive' || slotKey==='brake')) ? prefs.series : [];
     const brandStr = String(p.brand||'').toLowerCase();
     const fullStr = (p.no+' '+p.name+' '+brandStr+' '+JSON.stringify(p.iface||{})).toLowerCase();
     let score = 0;
+    if(seriesList.some(s => s.re.test(fullStr))) score += 2000;
     if(slotB.some(bk => brandStr.includes(bk) || fullStr.includes(bk))) score += 1000;
     else if(globalB.some(bk => brandStr.includes(bk) || fullStr.includes(bk))) score += 400;
-    if(mats.some(m => m.re.test(fullStr))) score += 500;
+    if(mats.some(m => m.re.test(fullStr) && !(m.exclRe && m.exclRe.test(fullStr)))) score += 1500;
+    if(prefs && prefs.parsedTireWidth && slotKey==='tire'){
+      const tw = String(prefs.parsedTireWidth);
+      if(new RegExp('\\b' + tw + '(?:c|mm)?\\b', 'i').test(fullStr)) score += 600;
+    }
     return score;
   }
 
@@ -5697,17 +5516,20 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const isMulti = frontRings >= 2;
     const totalSpeedLabel = frontRings + '×' + rearSpeed + ' = ' + (frontRings * rearSpeed) + 'S';
     const _fxLive = (typeof bscGetLiveFx === 'function') ? bscGetLiveFx() : { NTD:30, JPY:140, RMB:8.1, EUR:0.7524, USD:1 };
-    const budgetUsd = Math.max(50, Number(budgetEl ? budgetEl.value : 500) || 500);
+    const prefs = parseGenNotes(notesEl ? notesEl.value : '');
+    const effFrontRings = prefs.parsedFrontRings || frontRings;
+    const effRearSpeed = prefs.parsedSpeed || rearSpeed;
+    const effIsMulti = effFrontRings >= 2;
+    const budgetUsd = prefs.parsedBudgetUsd || Math.max(50, Number(budgetEl ? budgetEl.value : 500) || 500);
     const budget = budgetUsd;
     const _toUsd = (p) => (p && Number(p.cost) > 0) ? bscToUsd(p.cost, p.cur || p.curr || 'NTD', _fxLive) : 0;
-    const prefs = parseGenNotes(notesEl ? notesEl.value : '');
 
     const bt = String(bType).toLowerCase();
     const isSusp = new Set(['mtb','xc','trail','enduro','dh','fullsus','fs','emtb','trekking','hybrid']).has(bt)
                    || /MTB|登山|避震|Trail|Enduro|DH|XC/i.test(typeLabel);
     const isCityKidsFold = new Set(['city','kids','folding','bmx']).has(bt);
-    const wantsDisc = /碟煞|disc|油壓/i.test(prefs.raw) || (!isCityKidsFold && budgetUsd >= 180) || (isCityKidsFold && budgetUsd >= 250);
-    const brakeMode = /v煞|c夾|圈煞|rim\s*brake|v-?brake/i.test(prefs.raw) ? 'rim' : (wantsDisc ? 'disc' : 'rim');
+    const wantsDisc = prefs.parsedBrakeMode === 'disc' || (prefs.parsedBrakeMode !== 'rim' && ((!isCityKidsFold && budgetUsd >= 180) || (isCityKidsFold && budgetUsd >= 250)));
+    const brakeMode = prefs.parsedBrakeMode === 'rim' ? 'rim' : (wantsDisc ? 'disc' : 'rim');
 
     // Reference PINNACLE BOM structure:
     // Wheels are split into 輪圈×2 + 前花鼓×1 + 後花鼓×1 + 鋼絲×1 + 銅頭×1 + 襯帶×2
@@ -5721,17 +5543,17 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
       {cats:['座管束'], w:0.008, qty:1, rules:{slotKey:'cockpit', prefs}},
       {cats:isSusp?['座管','升降座管']:['座管'], w:0.026, qty:1, rules:{slotKey:'cockpit', prefs}},
       {cats:['座墊'], w:0.032, qty:1, rules:{slotKey:'saddle', prefs}},
-      {cats:['曲柄組','大齒盤'], w:0.085, qty:1, rules:{speed: rearSpeed>1?rearSpeed:null, slotKey:'drive', prefs}},
+      {cats:['曲柄組','大齒盤'], w:0.085, qty:1, rules:{speed: effRearSpeed>1?effRearSpeed:null, slotKey:'drive', prefs}},
       {cats:['五通'], w:0.022, qty:1, rules:{slotKey:'bb', prefs}},
-      {cats:['飛輪'], w:0.055, qty:1, rules:{speed: rearSpeed>1?rearSpeed:null, slotKey:'drive', prefs}},
-      {cats:['鏈條'], w:0.022, qty:1, minPrice:0.5, rules:{speed: rearSpeed>1?rearSpeed:null, slotKey:'drive', prefs}},
-      ...(rearSpeed > 1 ? [
-        {cats:['後變速器'], w:0.06, qty:1, rules:{speed:rearSpeed, slotKey:'drive', prefs}},
-        {cats:['後變把','變把'], w:0.04, qty:1, rules:{speed:rearSpeed, slotKey:'drive', prefs}},
+      {cats:['飛輪'], w:0.055, qty:1, rules:{speed: effRearSpeed>1?effRearSpeed:null, slotKey:'drive', prefs}},
+      {cats:['鏈條'], w:0.022, qty:1, minPrice:0.5, rules:{speed: effRearSpeed>1?effRearSpeed:null, slotKey:'drive', prefs}},
+      ...(effRearSpeed > 1 ? [
+        {cats:['後變速器'], w:0.06, qty:1, rules:{speed:effRearSpeed, slotKey:'drive', prefs}},
+        {cats:['後變把','變把'], w:0.04, qty:1, rules:{speed:effRearSpeed, slotKey:'drive', prefs}},
         {cats:['變速線組'], w:0.005, qty:1, rules:{slotKey:'drive', prefs}},
       ] : []),
-      ...(isMulti ? [
-        {cats:['前變速器'], w:0.028, qty:1, rules:{speed:rearSpeed, slotKey:'drive', prefs}},
+      ...(effIsMulti ? [
+        {cats:['前變速器'], w:0.028, qty:1, rules:{speed:effRearSpeed, slotKey:'drive', prefs}},
         {cats:['前變把'], w:0.024, qty:1, rules:{slotKey:'drive', prefs}},
       ] : []),
       {cats:['前煞車','煞車'], w:0.038, qty:1, rules:{brakeMode, slotKey:'brake', prefs}},
@@ -5878,6 +5700,8 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
       }
     });
 
+    const _pmSort = new Map(PARTS.map(p => [String(p.no||'').toUpperCase(), p]));
+    picked.sort((a, b) => window.__getPartDomainOrder((_pmSort.get(String(a.no||'').toUpperCase())||{}).cat) - window.__getPartDomainOrder((_pmSort.get(String(b.no||'').toUpperCase())||{}).cat));
     const seq = BOMS.filter(b=>String(b.id).startsWith('AUTO-')).length + 1;
     const codeKey = String(bType).replace(/[^a-zA-Z0-9]/g,'').toUpperCase().slice(0,8) || 'BIKE';
     const newId = 'AUTO-' + codeKey + '-' + seq;
@@ -5919,6 +5743,92 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const prefMsg = prefs.labels.length ? ('｜優先：'+[...new Set(prefs.labels)].join('、')) : '';
     showToast('已自動產生 '+newId+'（'+picked.length+' 筆零件'+prefMsg+'｜零件 USD $'+estTotal.toFixed(2)+' + '+_cs.supplierNameZh+' 成本 USD $'+(_cs.ohUsd+_intUsd+_warUsd).toFixed(2)+' = 總價 USD $'+_allInUsd.toFixed(2)+'｜目標零件 $'+fmtN(budget)+'，差異 '+pctStr+'）');
   }
+  window.__buildSmartBomForBatch = function(bikeSpec, noteText, fxOverride){
+    const rawNote = String(noteText || '').trim();
+    const prefs = parseGenNotes(rawNote);
+    const bType = String((bikeSpec && bikeSpec.presetKey) || 'road').toLowerCase();
+    const typeLabel = (bikeSpec && bikeSpec.nameZh) || bType;
+    const isSusp = new Set(['mtb','xc','trail','enduro','dh','fullsus','fs','emtb','trekking','hybrid']).has(bType);
+    const isCityKidsFold = new Set(['city','kids','folding','bmx']).has(bType);
+    const wheel = (bType === 'kids' || bType === 'bmx' || bType === 'folding') ? 'ETRTO406' : ((bType === 'fat') ? 'ETRTO559' : 'ETRTO622');
+    const rearSpeed = prefs.parsedSpeed || (bType === 'bmx' ? 1 : (bType === 'kids' ? 7 : (bType === 'city' ? 8 : (bType === 'folding' ? 9 : 10))));
+    const frontRings = prefs.parsedFrontRings || ((bType === 'road' || bType === 'gravel' || bType === 'hybrid') && !prefs.series.some(s=>s.key==='essa'||s.key==='cues') ? 2 : 1);
+    const isMulti = frontRings >= 2;
+    const budgetUsd = prefs.parsedBudgetUsd || (bikeSpec && Number(bikeSpec.targetUsd)) || 500;
+    const _fxLive = fxOverride || (typeof bscGetLiveFx === 'function' ? bscGetLiveFx() : { NTD:30, JPY:140, RMB:8.1, EUR:0.7524, USD:1 });
+    const _toUsd = (p) => (p && Number(p.cost) > 0) ? bscToUsd(p.cost, p.cur || p.curr || 'NTD', _fxLive) : 0;
+    const wantsDisc = prefs.parsedBrakeMode === 'disc' || (prefs.parsedBrakeMode !== 'rim' && ((!isCityKidsFold && budgetUsd >= 180) || (isCityKidsFold && budgetUsd >= 250)));
+    const brakeMode = prefs.parsedBrakeMode === 'rim' ? 'rim' : (wantsDisc ? 'disc' : 'rim');
+
+    const rawSlots = [
+      {cats:['車架'], w:0.18, qty:1, minPrice:10, rules:{wheel, bikeType: bType, slotKey:'frame', prefs}},
+      {cats:isSusp?['避震前叉','前叉']:['前叉'], w:0.12, qty:1, minPrice:2, rules:{wheel, slotKey:'fork', prefs}},
+      {cats:['頭碗'], w:0.02, qty:1, rules:{slotKey:'bb', prefs}},
+      {cats:['龍頭'], w:0.022, qty:1, rules:{slotKey:'cockpit', prefs}},
+      {cats:['車把'], w:0.025, qty:1, minPrice:0.5, rules:{slotKey:'cockpit', prefs}},
+      {cats:['握把套'], w:0.014, qty:1, rules:{slotKey:'cockpit', prefs}},
+      {cats:['座管束'], w:0.008, qty:1, rules:{slotKey:'cockpit', prefs}},
+      {cats:isSusp?['座管','升降座管']:['座管'], w:0.026, qty:1, rules:{slotKey:'cockpit', prefs}},
+      {cats:['座墊'], w:0.032, qty:1, rules:{slotKey:'saddle', prefs}},
+      {cats:['曲柄組','大齒盤'], w:0.085, qty:1, rules:{speed: rearSpeed>1?rearSpeed:null, slotKey:'drive', prefs}},
+      {cats:['五通'], w:0.022, qty:1, rules:{slotKey:'bb', prefs}},
+      {cats:['飛輪'], w:0.055, qty:1, rules:{speed: rearSpeed>1?rearSpeed:null, slotKey:'drive', prefs}},
+      {cats:['鏈條'], w:0.022, qty:1, minPrice:0.5, rules:{speed: rearSpeed>1?rearSpeed:null, slotKey:'drive', prefs}},
+      ...(rearSpeed > 1 ? [
+        {cats:['後變速器'], w:0.06, qty:1, rules:{speed:rearSpeed, slotKey:'drive', prefs}},
+        {cats:['後變把','變把'], w:0.04, qty:1, rules:{speed:rearSpeed, slotKey:'drive', prefs}},
+        {cats:['變速線組'], w:0.005, qty:1, rules:{slotKey:'drive', prefs}},
+      ] : []),
+      ...(isMulti ? [
+        {cats:['前變速器'], w:0.028, qty:1, rules:{speed:rearSpeed, slotKey:'drive', prefs}},
+        {cats:['前變把'], w:0.024, qty:1, rules:{slotKey:'drive', prefs}},
+      ] : []),
+      {cats:['前煞車','煞車'], w:0.038, qty:1, rules:{brakeMode, slotKey:'brake', prefs}},
+      {cats:['後煞車','煞車'], w:0.038, qty:1, rules:{brakeMode, slotKey:'brake', prefs}},
+      {cats:['煞把'], w:0.012, qty:1, rules:{slotKey:'brake', prefs}},
+      {cats:['煞車線組'], w:0.004, qty:1, rules:{slotKey:'brake', prefs}},
+      ...(brakeMode === 'disc' ? [{cats:['碟盤'], w:0.022, qty:2, rules:{slotKey:'brake', prefs}}] : []),
+      {cats:['輪圈'], w:0.038, qty:2, rules:{wheel, slotKey:'wheel', prefs}},
+      {cats:['前花鼓'], w:0.032, qty:1, rules:{brakeMode, slotKey:'wheel', prefs}},
+      {cats:['後花鼓'], w:0.048, qty:1, rules:{brakeMode, slotKey:'wheel', prefs}},
+      {cats:['鋼絲'], w:0.012, qty:1, rules:{slotKey:'wheel', prefs}},
+      {cats:['銅頭'], w:0.001, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'wheel', allowZero:true, prefs}},
+      {cats:['襯帶'], w:0.003, qty:2, maxPrice:5, rules:{wheel, maxPrice:5, slotKey:'wheel', prefs}},
+      {cats:['外胎'], w:0.055, qty:2, rules:{wheel, slotKey:'tire', prefs}},
+      {cats:['內胎'], w:0.014, qty:2, rules:{wheel, slotKey:'tire', prefs}},
+      {cats:['踏板'], w:0.018, qty:1, rules:{slotKey:'drive', prefs}},
+      ...(bType === 'city' || bType === 'cargo' ? [{cats:['停車架'], w:0.008, qty:1, rules:{slotKey:'acc', prefs}}] : []),
+      ...(bType === 'kids' || bType === 'city' ? [{cats:['鏈蓋'], w:0.005, qty:1, rules:{slotKey:'acc', prefs}}] : [])
+    ];
+    const wSum = rawSlots.reduce((acc, s) => acc + s.w, 0) || 1;
+    const slots = rawSlots.map(s => ({ ...s, w: s.w / wSum, rules: { ...(s.rules||{}), minPrice:s.minPrice, maxPrice:s.maxPrice, allowZero:s.allowZero } }));
+    const chosen = slots.map(s => {
+      const targetUnit = (budgetUsd * s.w) / s.qty;
+      const pool = getPartPool(s.cats, s.rules);
+      const p = pickBestPart(s.cats, targetUnit, s.rules);
+      return { slot: s, pool, p };
+    });
+    const picked = [];
+    const seen = new Set();
+    chosen.forEach(c => {
+      if(c.p && !seen.has(c.p.no)){
+        seen.add(c.p.no);
+        picked.push({ no: c.p.no, ver: String(c.p.ver || '1.0'), qty: c.slot.qty, spare: 0.05 });
+      }
+    });
+    const _pm = new Map(PARTS.map(p => [String(p.no||'').toUpperCase(), p]));
+    picked.sort((a, b) => window.__getPartDomainOrder((_pm.get(String(a.no||'').toUpperCase())||{}).cat) - window.__getPartDomainOrder((_pm.get(String(b.no||'').toUpperCase())||{}).cat));
+    return {
+      items: picked,
+      parsedLabels: [...new Set(prefs.labels || [])],
+      parsed: {
+        materials: (prefs.materials || []).map(m => m.key),
+        series: (prefs.series || []).map(s => s.label),
+        frontRings, rearSpeed, budgetUsd, brakeMode
+      }
+    };
+  };
+
   const anGenBtn = document.getElementById('an-gen-btn');
   if(anGenBtn) anGenBtn.addEventListener('click', autoGenerateBomFromSpec);
 
@@ -8690,7 +8600,8 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
       if(!b) return;
       const batchNo = joinPrefix(page.prefix, b.geoDwgNo);
       let pricedSum = 0;
-      b.items.forEach(it => {
+      const _resolvedItems = (Array.isArray(ent.items) && ent.items.length) ? ent.items : b.items;
+      _resolvedItems.forEach(it => {
         const p = pMap.get(String(it.no).toUpperCase()) || { no: it.no, name: it.no, cat: '—', cost: null, curr: 'USD' };
         const usd = toUsd(p.cost, p.curr || p.cur, cs.fx);
         if(usd !== null) pricedSum += usd * it.qty;
@@ -8724,7 +8635,8 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
       if(!b) return '';
       const batchNo = joinPrefix(page.prefix, b.geoDwgNo);
       let pricedSum = 0;
-      const trs = b.items.map(it => {
+      const _resolvedItems = (Array.isArray(ent.items) && ent.items.length) ? ent.items : b.items;
+      const trs = _resolvedItems.map(it => {
         const p = pMap.get(String(it.no).toUpperCase()) || { no: it.no, name: it.no, cat: '—', cost: null, curr: 'USD' };
         const usd = toUsd(p.cost, p.curr || p.cur, cs.fx);
         if(usd !== null) pricedSum += usd * it.qty;
@@ -8803,7 +8715,18 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
       const preset = presetMap.get(b.presetKey) || null;
       const clr = (window.BIKE_TYPE_COLORS && window.BIKE_TYPE_COLORS[b.presetKey]) || { main:'#38bdf8', bg:'rgba(56,189,248,.12)', border:'rgba(56,189,248,.4)' };
       const btnStyle = 'font-size:12px;padding:5px 10px;background:' + clr.main + ';color:#0f172a;font-weight:700;border:none;border-radius:7px;cursor:pointer';
-      const rows = b.items.map(it => {
+      let _activeItems = (Array.isArray(ent.items) && ent.items.length) ? ent.items : null;
+      let _parsedLabels = Array.isArray(ent.parsedLabels) ? ent.parsedLabels : [];
+      if(!_activeItems && typeof window.__buildSmartBomForBatch === 'function'){
+        const _built = window.__buildSmartBomForBatch(b, ent.note || '', cs.fx);
+        _activeItems = _built.items;
+        _parsedLabels = _built.parsedLabels || [];
+      }
+      if(!_activeItems) _activeItems = b.items;
+      if(typeof window.__sortItemsByOverview === 'function'){
+        _activeItems = window.__sortItemsByOverview(_activeItems, pMap);
+      }
+      const rows = _activeItems.map(it => {
         const p = pMap.get(String(it.no).toUpperCase()) || { no: it.no, name: it.no, cat: '—', iface: {}, cost: null, curr: 'USD' };
         return { it, p, usd: toUsd(p.cost, p.curr || p.cur, cs.fx) };
       });
@@ -8825,21 +8748,29 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
           : ('尺寸 ' + preset.size + ' · ' + preset.mat + ' · Reach ' + preset.reach + 'mm · Stack ' + preset.stack + 'mm · HTA ' + preset.hta + '° · STA ' + preset.sta + '° · CS ' + preset.cs + 'mm · BB Drop ' + preset.bbDrop + 'mm' + (preset.trF ? (' · 前行程 ' + preset.trF + 'mm') : '') + (preset.trR ? (' · 後行程 ' + preset.trR + 'mm') : '')))
         : '—';
 
-      const rowsHtml = rows.map(({ it, p, usd }) => '<tr>'
-        + '<td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.06);color:#94a3b8;white-space:nowrap">' + esc(window.trCat(p.cat, en)) + '</td>'
+      const _domColors = {'車架設計與結構介面':'#38bdf8','傳動速別與棘輪座':'#f59e0b','煞車與碟盤標準':'#ec4899','輪徑與輪胎標準':'#10b981','無相容介面':'#a78bfa'};
+      const _domEn = {'車架設計與結構介面':'Frame & Struct','傳動速別與棘輪座':'Drivetrain','煞車與碟盤標準':'Braking','輪徑與輪胎標準':'Wheels & Tires','無相容介面':'Non-Interface'};
+      const rowsHtml = rows.map(({ it, p, usd }) => {
+        const _dm = (typeof window.__getPartDomain === 'function') ? window.__getPartDomain(p.cat) : '無相容介面';
+        const _dc = _domColors[_dm] || '#94a3b8';
+        return '<tr>'
+        + '<td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap"><span style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:10.5px;margin-right:4px;border:1px solid ' + _dc + '66;color:' + _dc + '">' + esc(en ? (_domEn[_dm]||_dm) : _dm.slice(0,4)) + '</span><span style="color:#cbd5e1">' + esc(window.trCat(p.cat, en)) + '</span></td>'
         + '<td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.06);font-family:ui-monospace,monospace;font-size:12px;color:#7dd3fc;white-space:nowrap">' + esc(p.no) + '</td>'
         + '<td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.06);color:#e2e8f0">' + esc(window.trName(p, en)) + '</td>'
         + '<td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.06);color:#cbd5e1;font-size:12px">' + esc(window.trSpec(p, en)) + '</td>'
         + '<td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.06);text-align:right;color:#e2e8f0">' + it.qty + '</td>'
         + '<td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.06);text-align:right;white-space:nowrap;color:' + (usd !== null ? '#fde68a' : '#64748b') + '">' + (usd !== null ? ('$' + usd.toFixed(2)) : (en ? 'TBD' : '待補價')) + '</td>'
-        + '</tr>').join('');
+        + '</tr>'; }).join('');
 
       const activeChecks = checks.filter(c => c.status !== 'na');
       const rulesMini = activeChecks.map(c => '<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11.5px;background:' + (c.status === 'err' ? 'rgba(239,68,68,.18)' : 'rgba(16,185,129,.14)') + ';color:' + (c.status === 'err' ? '#fca5a5' : '#6ee7b7') + '">' + (c.status === 'err' ? '❌' : '✅') + ' ' + c.id + ' ' + esc(c.msg) + '</span>').join(' ');
 
-      const noteBox = ent.note
-        ? '<div style="margin-bottom:10px;padding:8px 12px;border-radius:8px;background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.35);color:#fef08a;font-size:12.5px"><b>' + (en ? '★ Project Notes: ' : '★ 專案需求註解：') + '</b>' + esc(ent.note) + '</div>'
+      const _parsedTags = _parsedLabels.length
+        ? ('<div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:5px">' + _parsedLabels.map(lb => '<span style="padding:1px 7px;border-radius:999px;font-size:11px;background:rgba(16,185,129,.18);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)">✓ ' + esc(lb) + '</span>').join('') + '<span style="padding:1px 7px;border-radius:999px;font-size:11px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.3)">' + (en ? 'Ordered by Parts Overview (5 Domains)' : '已依零件總覽清單 5 大類排序（輪組拆分）') + '</span></div>')
         : '';
+      const noteBox = ent.note
+        ? '<div style="margin-bottom:10px;padding:8px 12px;border-radius:8px;background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.35);color:#fef08a;font-size:12.5px"><b>' + (en ? '★ Project Notes: ' : '★ 專案需求註解：') + '</b>' + esc(ent.note) + _parsedTags + '</div>'
+        : ('<div style="margin-bottom:8px;font-size:11.5px;color:#7dd3fc">' + (en ? '✓ Generated & ordered by Master Parts Overview (5 Domains)' : '✓ 已依零件總覽清單 5 大類順序生成（輪組已拆分為輪圈／花鼓／鋼絲／銅頭／襯帶）') + '</div>');
       const badgeText = errCnt
         ? (en ? ('❌ ' + errCnt + ' Conflicts') : ('❌ ' + errCnt + ' 衝突'))
         : (en ? ('✅ 0 Conflicts (' + okCnt + ' Pass)') : ('✅ 0 衝突（' + okCnt + ' 通過）'));
@@ -8940,7 +8871,7 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
             prodQty: 50,
             supplierId: cs.supplierId,
             notes: (en ? 'Brand: ' : '品牌：') + page.brand + (en ? ' | Drawing #: ' : '｜批次圖號：') + batchNo + (ent.note ? ((en ? ' | Notes: ' : '｜需求註解：') + ent.note) : (' | ' + b.group)),
-            items: b.items
+            items: (Array.isArray(ent.items) && ent.items.length) ? ent.items : ((typeof window.__buildSmartBomForBatch === 'function') ? window.__buildSmartBomForBatch(b, ent.note || '', cs.fx).items : b.items)
           });
         }
       });
@@ -9099,7 +9030,14 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
         supplierId: supId,
         costStruct,
         ts: new Date().toLocaleString(en ? 'en-US' : 'zh-TW', { hour12: false }),
-        entries: bbRows.map(r => ({ id: r.id, note: (r.note || '').trim() }))
+        entries: bbRows.map(r => {
+          const bSpec = (window.FLEET_12_DATA || []).find(x => x.id === r.id);
+          const noteTxt = (r.note || '').trim();
+          const built = (bSpec && typeof window.__buildSmartBomForBatch === 'function')
+            ? window.__buildSmartBomForBatch(bSpec, noteTxt, costStruct.fx)
+            : { items: bSpec ? bSpec.items : [], parsedLabels: [] };
+          return { id: r.id, note: noteTxt, items: built.items, parsedLabels: built.parsedLabels };
+        })
       };
       savedPages.push(page);
       persistSavedPages();
