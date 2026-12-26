@@ -692,6 +692,18 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
   align-items:center;
   gap:4px;
 }
+.bsc-sup-btn-add { cursor:pointer; background:rgba(245,158,11,.16); color:#fcd34d; border:1px solid rgba(245,158,11,.45); border-radius:6px; padding:4px 9px; font-size:11.5px; font-weight:600; white-space:nowrap; }
+.bsc-sup-btn-add:hover { background:rgba(245,158,11,.28); }
+.bsc-sup-btn-edit { cursor:pointer; background:rgba(56,189,248,.14); color:#7dd3fc; border:1px solid rgba(56,189,248,.4); border-radius:6px; padding:4px 9px; font-size:11.5px; font-weight:600; white-space:nowrap; }
+.bsc-sup-btn-edit:hover { background:rgba(56,189,248,.26); }
+.bsc-sup-btn-del { cursor:pointer; background:rgba(239,68,68,.16); color:#fca5a5; border:1px solid rgba(239,68,68,.42); border-radius:6px; padding:4px 9px; font-size:11.5px; font-weight:600; white-space:nowrap; }
+.bsc-sup-btn-del:hover { background:rgba(239,68,68,.28); }
+#bsc-custom-editor { margin:10px 0 12px; padding:12px 14px; border-radius:10px; border:1px solid rgba(56,189,248,.38); background:rgba(15,23,42,.88); }
+.bsc-ed-row { display:grid; grid-template-columns:22px 1.2fr 1.2fr 88px 96px 1.1fr 30px; gap:6px; align-items:center; margin-bottom:6px; }
+@media (max-width:780px){ .bsc-ed-row { grid-template-columns:1fr 1fr; } }
+.bsc-ed-row input, .bsc-ed-row select, #bsc-custom-editor .bsc-ed-top input {
+  width:100%; box-sizing:border-box; background:#0b1220; border:1px solid rgba(148,163,184,.3); color:#f8fafc; border-radius:6px; padding:5px 8px; font-size:12px;
+}
 
 /* === #anatomy 4-Domain Grouped BOM Overview List === */
 #an-parts-grid.an-grouped { display:block !important; }
@@ -728,7 +740,6 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
     <button class="tab-btn" data-tab="oshw">開源硬體方案庫</button>
     <button class="tab-btn" data-tab="schema">資料庫與 API 架構</button>
     <button class="tab-btn" data-tab="jev">Jev 決策模型</button>
-    <button class="tab-btn" data-tab="pinnacle">PINNACLE BOM</button>
   </div>
 </nav>
 
@@ -859,21 +870,6 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
         </div>
       </div>
 
-      <div class="ov-card-slot">
-        <div class="ov-stat c-rose" data-jump="pinnacle">
-          <div class="num-big">12 車款</div>
-          <div class="lbl">PINNACLE 實車 BOM 稽核</div>
-        </div>
-        <h4 class="ov-card-title-top t-rose" data-jump="pinnacle" style="cursor:pointer"><span class="ov-num-dot">8</span>PINNACLE BOM</h4>
-        <div class="ov-card t-rose">
-          <div class="ov-card-head">
-            <span class="ov-icon">✅</span>
-            <span class="ov-pill">頁面 08 · 實車稽核</span>
-          </div>
-          <p>完整收錄 12 款 PINNACLE 實車 BOM，標記紅／黃相容性警示與逐筆修改建議，並提供一鍵跳轉替換與 HTML 匯出。</p>
-          <button type="button" class="ov-jump" data-jump="pinnacle">前往 PINNACLE →</button>
-        </div>
-      </div>
     </div>
 
     <div class="ov-flow-box">
@@ -892,10 +888,8 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
         <div class="ov-step s4" data-jump="schema">6. 資料庫與 API<span>PostgreSQL + 後端</span></div>
         <span class="ov-arrow">→</span>
         <div class="ov-step s5" data-jump="jev">7. Jev 決策模型<span>快速判斷與分類</span></div>
-        <span class="ov-arrow">→</span>
-        <div class="ov-step s0" data-jump="pinnacle">8. PINNACLE BOM<span>12 車款相容稽核</span></div>
       </div>
-      <p class="ov-flow-note">上方 8 張數據卡、8 張主線卡片與此流程條皆與頂部導覽列順序完全一致，點擊即可直接切換到對應頁面操作。</p>
+      <p class="ov-flow-note">上方 7 張數據卡、7 張主線卡片與此流程條皆與頂部導覽列順序完全一致，點擊即可直接切換到對應頁面操作。</p>
     </div>
   </section>
 
@@ -1714,6 +1708,9 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap" onclick="event.stopPropagation()">
           <select id="bsc-supplier-select" class="bom-input" style="max-width:200px;font-size:12px;padding:4px 8px;border-color:rgba(252,211,77,.42);color:#fef08a"></select>
+          <button type="button" class="bsc-sup-btn-add" id="bsc-sup-add-btn">＋ 新增供應商</button>
+          <button type="button" class="bsc-sup-btn-edit" id="bsc-sup-edit-btn" style="display:none">編輯欄位</button>
+          <button type="button" class="bsc-sup-btn-del" id="bsc-sup-del-btn" style="display:none">刪除供應商</button>
           <select id="bsc-preset-select" class="bom-input" style="max-width:210px;font-size:12px;padding:4px 8px"></select>
           <button type="button" class="bsc-mini-btn" id="bsc-reset-btn">還原 Spec 預設</button>
           <button type="button" class="bsc-collapse-btn" id="bsc-collapse-btn" aria-expanded="true">收合 ▲</button>
@@ -1729,6 +1726,32 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
           </div>
         </div>
 
+        <div id="bsc-custom-editor" style="display:none">
+          <div style="font-size:12.5px;font-weight:700;color:#7dd3fc;margin-bottom:8px" id="bsc-ed-title">編輯供應商成本結構</div>
+          <div class="bsc-ed-top" style="display:grid;grid-template-columns:1.3fr 1.3fr 130px;gap:8px;margin-bottom:10px;align-items:center">
+            <input type="text" id="bsc-ed-name-zh" placeholder="供應商中文名稱（例：接點A）">
+            <input type="text" id="bsc-ed-name-en" placeholder="English Name (e.g. Factory A)">
+            <div style="display:flex;align-items:center;gap:6px">
+              <label for="bsc-ed-war" style="font-size:11.5px;color:#94a3b8;white-space:nowrap" id="bsc-ed-war-lbl">預設保固 %</label>
+              <input type="number" id="bsc-ed-war" step="0.5" min="0" max="10" value="1">
+            </div>
+          </div>
+          <div id="bsc-ed-rows"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button type="button" class="bsc-mini-btn" id="bsc-ed-add-row">＋ 新增費用欄位</button>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="btn sec" id="bsc-ed-cancel" style="font-size:12px;padding:5px 12px">取消</button>
+              <button type="button" class="btn" id="bsc-ed-save" style="font-size:12px;padding:5px 14px;background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;border:none;border-radius:7px;cursor:pointer;font-weight:600">儲存供應商</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="bsc-custom-fields" style="display:none;margin-bottom:12px">
+          <div style="font-size:11.5px;color:#7dd3fc;font-weight:600;margin-bottom:6px" id="bsc-lbl-custom-fees">① 自訂供應商費用明細（支援多幣別，即時換算 USD）</div>
+          <div class="bsc-grid" id="bsc-custom-grid" style="grid-template-columns:repeat(auto-fit,minmax(195px,1fr))"></div>
+        </div>
+
+        <div id="bsc-wj-fields">
         <div style="font-size:11.5px;color:#7dd3fc;font-weight:600;margin-bottom:6px" id="bsc-lbl-fees">① 費用・手續費與採購傭金明細（NTD）</div>
         <div class="bsc-grid" style="grid-template-columns:repeat(auto-fit,minmax(195px,1fr))">
           <div class="bsc-field">
@@ -1769,6 +1792,7 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
           </div>
         </div>
 
+        </div>
         <div style="font-size:11.5px;color:#7dd3fc;font-weight:600;margin-bottom:6px" id="bsc-lbl-fx">② 保固與報價參數</div>
         <div class="bsc-grid" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr))">
           <div class="bsc-field"><label id="bsc-l-war">保固預提 Warranty (%)</label><input type="number" id="bsc-war" step="0.5" min="0" max="10" value="1"></div>
@@ -2130,15 +2154,15 @@ const btns=[...document.querySelectorAll('.tab-btn')];
 const panels=[...document.querySelectorAll('.panel')];
 window.BOM_VIEW_MODE = 'main';
 function switchTab(target){
+  if(target==='pinnacle') target='bom';
   const targetBtn=btns.find(x=>x.dataset.tab===target);
-  const panelId = (target==='pinnacle') ? 'bom' : target;
-  const targetPanel=panels.find(p=>p.id===panelId);
+  const targetPanel=panels.find(p=>p.id===target);
   if(!targetBtn||!targetPanel) return;
   btns.forEach(x=>x.classList.toggle('active',x===targetBtn));
   panels.forEach(p=>p.classList.toggle('active',p===targetPanel));
-  if(target==='bom' || target==='pinnacle'){
-    window.BOM_VIEW_MODE = (target==='pinnacle') ? 'pinnacle' : 'main';
-    if(typeof window.onBomViewChange === 'function') window.onBomViewChange(window.BOM_VIEW_MODE);
+  if(target==='bom'){
+    window.BOM_VIEW_MODE = 'main';
+    if(typeof window.onBomViewChange === 'function') window.onBomViewChange('main');
   }
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -2301,7 +2325,7 @@ if(demoKwEl) demoKwEl.addEventListener('keydown', e=>{ if(e.key==='Enter') run()
 result.addEventListener('click',e=>{
   const cxl=e.target.closest('[data-cancel-bom-edit]');
   if(cxl){
-    const back = window.__bomEditTarget ? window.__bomEditTarget.returnTab : 'pinnacle';
+    const back = window.__bomEditTarget ? window.__bomEditTarget.returnTab : 'bom';
     const bId = window.__bomEditTarget ? window.__bomEditTarget.bomId : '';
     window.__bomEditTarget = null;
     run();
@@ -3616,8 +3640,8 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     } else {
       if(h2) h2.textContent = en ? ('BOM Manager & External Parts Input (' + vis.length + ' Models)') : ('BOM 整車管理與零件外部輸入（' + vis.length + ' 款）');
       if(desc) desc.innerHTML = en
-        ? 'Includes core demo bikes (<b>ROAD-01</b> / <b>MTB-01</b> / <b>CITY-01</b>) and <b>MUDDY FOX</b> MY24 models. PINNACLE models are separated into the <b>PINNACLE BOM</b> tab.'
-        : '整合三款示範車型（<b>ROAD-01</b>／<b>MTB-01</b>／<b>CITY-01</b>）與 <b>MUDDY FOX</b> MY24 車款。<b>PINNACLE</b> 全系列已獨立移至右側 <b>「PINNACLE BOM」</b> 頁面。';
+        ? 'Includes core demo bikes (<b>ROAD-01</b> / <b>MTB-01</b> / <b>CITY-01</b>) and <b>MUDDY FOX</b> MY24 models, plus auto-generated / loaded batch builds.'
+        : '整合三款示範車型（<b>ROAD-01</b>／<b>MTB-01</b>／<b>CITY-01</b>）、<b>MUDDY FOX</b> MY24 車款與自動產生／載入的批次專案車款。';
     }
   }
   window.onBomViewChange = function(mode){
@@ -3632,7 +3656,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const found = BOMS.find(b=>b.id===bid);
     if(!found) return;
     curModelId = bid;
-    switchTab(isPinnacleBom(found) ? 'pinnacle' : 'bom');
+    switchTab('bom');
   };
   const BOM_AUDIT_NOTES = {"PN-ARKOSE-1": {"status": "warn", "badge": "需確認", "short": "主要介面相容；貫通軸牙距與手冊待確認。", "rowNotes": {"QR-CX12-W0105": {"lvl": "warn", "issue": "貫通軸未標註牙距（前叉為 Shimano M12×1.5）。", "fix": "請確認本料號牙距同為 M12×1.5，避免鎖入滑牙。"}, "QR-BTX12-UN180": {"lvl": "warn", "issue": "後貫通軸未標註牙距（車架為 Shimano M12×1.5）。", "fix": "請確認後軸牙距同為 M12×1.5，並核對實際軸長。"}, "WJ-OWNE-12491AE": {"lvl": "warn", "issue": "使用手冊內容沿用模板文字 COLOSSUS TBD。", "fix": "請更新為 Arkose 1 正式手冊編號。"}}}, "PN-ARKOSE-2": {"status": "warn", "badge": "需確認", "short": "傳動與輪胎相容；轉接座、貫通軸牙距與手冊待確認。", "rowNotes": {"WJ-BRAK-8A3BD29": {"lvl": "warn", "issue": "僅註記 INCLUDE IN BRAKESET，未明示 Flat Mount / PM 與碟盤尺寸對應。", "fix": "補註搭配 160mm 碟盤所需的轉接座規格與實際安裝方向。"}, "QR-CX12-W0105": {"lvl": "warn", "issue": "前貫通軸未標註牙距（前叉為 M12×1.5）。", "fix": "請確認牙距同為 M12×1.5。"}, "QR-BTX12-UN180": {"lvl": "warn", "issue": "後貫通軸未標註牙距（車架為 M12×1.5）。", "fix": "請確認牙距同為 M12×1.5，並核對軸長。"}, "WJ-OWNE-12491AE": {"lvl": "warn", "issue": "使用手冊沿用 COLOSSUS TBD 模板。", "fix": "請更新為 Arkose 2 正式手冊。"}}}, "PN-ARKOSE-3": {"status": "err", "badge": "不相容", "short": "Microspline vs HG 棘輪座、11S 鏈條、雙盤缺前變衝突。", "rowNotes": {"CK-51": {"lvl": "err", "issue": "大齒盤（RPG-621-TT 46/30T）為雙盤，但 BOM 無前變速器，且後變搭配 12S 單盤 RD-RX822（11-51T）。", "fix": "若維持 GRX 1×12S 定位，請將大齒盤改為單盤（如 FC-RX610-1）。"}, "X11": {"lvl": "err", "issue": "鏈條為 11 速規格，無法相容 12 速飛輪 CS-M7100-12 與 RD-RX822。", "fix": "必須升級為 12 速鏈條（如 Shimano CN-M7100 或 KMC X12）。"}, "CSM710012": {"lvl": "err", "issue": "飛輪 CS-M7100-12（11-51T）為 Microspline 棘輪座，無法直裝於後花鼓 A382R（HG Freehub）。", "fix": "請將後花鼓改為 Microspline 棘輪座版本，或改選 HG 相容 12S 飛輪。"}, "A382R": {"lvl": "err", "issue": "後花鼓為 HG 棘輪座，與 12S Microspline 飛輪不相容。", "fix": "請更換為 Microspline 棘輪座後花鼓。"}, "WJ-OWNE-12491AE": {"lvl": "warn", "issue": "使用手冊沿用 COLOSSUS TBD 模板。", "fix": "請更新為 Arkose 3 正式手冊。"}}}, "PN-CALIFORNIUM": {"status": "warn", "badge": "需確認", "short": "有牙與 8S 傳動相容；座管束料號填 // 待補。", "rowNotes": {"//": {"lvl": "warn", "issue": "座管束料號誤填為 //，說明僅寫 probably 31.8。", "fix": "請補齊正式料號，並實測中管外徑（對應 27.2mm 座管通常為 31.8mm）。"}, "CBR-810A": {"lvl": "warn", "issue": "側拉式 C 夾需確認實際行程（reach）是否對應 700C 輪圈煞車邊。", "fix": "核對前叉與車架煞車安裝孔至煞車邊距離。"}, "WJ-OWNE-A86801B": {"lvl": "warn", "issue": "使用手冊沿用 COLOSSUS TBD 模板。", "fix": "請更新為 Californium 正式手冊。"}}}, "PN-COBALT1": {"status": "warn", "badge": "需確認", "short": "8S 與碟煞輪組相容；煞把拉線比與佔位料號待確認。", "rowNotes": {"WJ-HEAD-0CAC02B": {"lvl": "warn", "issue": "頭碗佔位列僅寫 Include，與主頭碗 H-115 重複。", "fix": "建議合併至 H-115 並移除冗餘佔位列。"}, "VBL-212A": {"lvl": "warn", "issue": "煞把列出兩筆重複料號，搭配 DSC-320A 機械碟煞需確認拉線比。", "fix": "請確認 VBL-212A 為 V 煞長行程拉線比且與 DSC-320A 相容，並確認用量是否重複。"}, "WJ-SHIF-23DB886": {"lvl": "warn", "issue": "前變把為 NA 佔位列（本車為 1×8S 單盤）。", "fix": "確認無誤後可移除 NA 佔位列。"}, "WJ-DERA-516E097": {"lvl": "warn", "issue": "前變速器為 NA 佔位列（本車為 1×8S 單盤）。", "fix": "確認無誤後可移除 NA 佔位列。"}, "WJ-OWNE-12491AE": {"lvl": "warn", "issue": "使用手冊沿用 COLOSSUS TBD 模板。", "fix": "請更新為 Cobalt 1 正式手冊。"}}}, "PN-COBALT2": {"status": "err", "badge": "不相容", "short": "直管頭管／頭碗 vs 錐管前叉衝突；另有佔位料號待補。", "rowNotes": {"COBALT": {"lvl": "err", "issue": "車架為 1.125\" 直管頭管（straight steerer），無法直裝 1.5\"→1-1/8\" 錐管前叉。", "fix": "請改配 1-1/8\" 直管前叉，或確認頭管內徑可否改用外掛式 EC44/40 下碗。"}, "H-115": {"lvl": "err", "issue": "頭碗為 1-1/8\" 半隱藏直管頭碗，與錐管前叉下管不符。", "fix": "若維持錐管前叉，需改用對應下碗（如 EC44/40）並先確認車架內徑。"}, "WJ-HEAD-0CAC02B": {"lvl": "warn", "issue": "佔位列僅寫 Include，與主頭碗 H-115 重複。", "fix": "建議合併至 H-115。"}, "NCX32-D-AIRLODS29": {"lvl": "err", "issue": "前叉為 1.5\"→1-1/8\" 錐管豎管（tapered），與 COBALT 直管頭管衝突。", "fix": "必須更換為 1-1/8\" 直管版本前叉。"}, "WJ-BBPA-5C065BD": {"lvl": "warn", "issue": "五通僅寫 Inlcude（拼字誤植），缺少正式五通型號。", "fix": "修正拼字並補上正式 BSA 五通料號。"}, "WJ-OWNE-12491AE": {"lvl": "warn", "issue": "使用手冊沿用 COLOSSUS TBD 模板。", "fix": "請更新為 Cobalt 2 正式手冊。"}}}, "PN-COBALT3": {"status": "err", "badge": "不相容", "short": "直管頭管 vs 錐管前叉衝突；34C 外胎配 35-43c 內胎偏寬。", "rowNotes": {"COBALT": {"lvl": "err", "issue": "車架為 1.125\" 直管頭管，與 NCX32 錐管前叉不相容。", "fix": "請改配 1-1/8\" 直管前叉，或確認頭管內徑可否加裝 EC44/40 外掛下碗。"}, "H-115": {"lvl": "err", "issue": "1-1/8\" 直管頭碗無法搭配錐管前叉下管。", "fix": "請同步更換對應錐管前叉之頭碗。"}, "NCX32-D-AIRLODS29": {"lvl": "err", "issue": "前叉為 1.5\"→1-1/8\" 錐管豎管，無法裝入直管頭管。", "fix": "必須更換為 1-1/8\" 直管版本前叉。"}, "WJ-BBPA-5C065BD": {"lvl": "warn", "issue": "五通僅寫 Inlcude（拼字誤植）。", "fix": "修正拼字並補上正式五通料號。"}, "W110-1308": {"lvl": "warn", "issue": "外胎 700×34C 窄於共用內胎 WJ-TUBE-77305F2（35-43c）。", "fix": "改配 700×30-35c 或 700×28-32c 內胎。"}, "WJ-TUBE-77305F2": {"lvl": "warn", "issue": "內胎寬度 700×35-43c 偏大，塞入 34C 外胎容易摺疊爆胎。", "fix": "更換為 700×30-35c 規格內胎。"}}}, "PN-LITHIUM1": {"status": "err", "badge": "不相容", "short": "前叉 PM160 碟煞座無法裝 C310 V 煞（輪組為圈煞）。", "rowNotes": {"700C-AL01": {"lvl": "err", "issue": "前叉為 PM160 碟煞座，沒有 V 煞凸座，無法安裝 C310 前煞車。", "fix": "若維持 V 煞設定請更換為 V 煞版前叉；若改碟煞需同步換輪組與卡鉗。"}, "C310": {"lvl": "err", "issue": "Rim V-brake 前煞車無法裝於 PM160 碟煞前叉。", "fix": "請配合前叉改為碟煞，或將前叉改為 V 煞凸座版本。"}, "WJ-C310": {"lvl": "warn", "issue": "請確認 Lithium 車架後叉具備 V 煞凸座。", "fix": "與車架圖面確認 V 煞凸座孔距與煞車邊位置。"}, "WJ-HEAD-0CAC02B": {"lvl": "warn", "issue": "佔位列僅寫 Include，與主頭碗 H-115 重複。", "fix": "建議合併至 H-115。"}, "A281F": {"lvl": "warn", "issue": "前花鼓為圈煞（無碟煞孔），與 PM160 碟煞前叉設定衝突。", "fix": "確認最終採 V 煞或碟煞，保持前叉／花鼓／煞車一致。"}}}, "PN-LITHIUM2": {"status": "ok", "badge": "通過（待補料號）", "short": "硬體介面相容；僅有佔位料號與拼字待清理。", "rowNotes": {"WJ-HEAD-0CAC02B": {"lvl": "warn", "issue": "佔位列僅寫 Include，與主頭碗 H-115 重複。", "fix": "建議合併至 H-115。"}, "WJ-BBPA-5C065BD": {"lvl": "warn", "issue": "五通僅寫 Inlcude（拼字誤植）。", "fix": "修正拼字並補上正式五通料號。"}, "WJ-OWNE-12491AE": {"lvl": "warn", "issue": "使用手冊沿用 COLOSSUS TBD 模板。", "fix": "請更新為 Lithium 2 正式手冊。"}}}, "PN-LITHIUM3": {"status": "err", "badge": "不相容", "short": "11S 後變把混搭 10S 飛輪／後變；34C 外胎配 35-43c 內胎偏寬。", "rowNotes": {"CSLG40010": {"lvl": "err", "issue": "飛輪 CS-LG400-10 為 10 速，與後變把 SL-U6000-11R（11 速）檔位不符。", "fix": "方案 A：變把改為 SL-U6000-10R；方案 B：飛輪改為 CS-LG400-11。"}, "SLU600011R": {"lvl": "err", "issue": "後變把 SL-U6000-11R 為 11 速，無法準確操作 10 速飛輪／後變。", "fix": "請統一全車速別為 10 速（SL-U6000-10R）或升級飛輪與後變為 11 速。"}, "RDU602010": {"lvl": "err", "issue": "後變速器 RD-U6020-10 為 10 速，與 11 速變把衝突。", "fix": "若維持 11 速變把，後變請改為 RD-U6000（GS）。"}, "WJ-BBPA-5C065BD": {"lvl": "warn", "issue": "五通僅寫 Inlcude（拼字誤植）。", "fix": "修正拼字並補上正式五通料號。"}, "W110-1308": {"lvl": "warn", "issue": "外胎 700×34C 窄於共用內胎 WJ-TUBE-77305F2（35-43c）。", "fix": "改配 700×30-35c 內胎。"}, "WJ-TUBE-77305F2": {"lvl": "warn", "issue": "內胎寬度 700×35-43c 塞入 34C 外胎易摺疊爆胎。", "fix": "更換為 700×30-35c 規格內胎。"}}}, "PN-NEON-1": {"status": "warn", "badge": "內胎不符", "short": "32C 外胎配 35-43c 內胎偏寬；大齒盤 CK-54 五通介面待確認。", "rowNotes": {"CK-54": {"lvl": "warn", "issue": "大齒盤未標明五通軸規格（方孔 JIS 或外掛式 24mm）。", "fix": "確認實車配給，並補註搭配的 68mm BSA 五通型號。"}, "WJ-BBPA-6810805": {"lvl": "warn", "issue": "五通僅寫 Include in Crankset，缺正式規格。", "fix": "請補註 JIS 軸長或 Hollowtech II 型號。"}, "K1229": {"lvl": "warn", "issue": "外胎 700×32C 窄於共用內胎 WJ-TUBE-77305F2（35-43c）。", "fix": "改配 700×28-32c 內胎。"}, "WJ-TUBE-77305F2": {"lvl": "warn", "issue": "內胎寬度 700×35-43c 偏寬，不適合裝入 32C 外胎。", "fix": "更換為 700×28-32c（48mm PV）。"}, "WJ-OWNE-12491AE": {"lvl": "warn", "issue": "使用手冊沿用 COLOSSUS TBD 模板。", "fix": "請更新為 Neon 1 正式手冊。"}}}, "PN-NEON-2": {"status": "warn", "badge": "內胎不符", "short": "30C 外胎配 35-43c 內胎過寬；傳動與碟煞輪組皆相容。", "rowNotes": {"W110-0947": {"lvl": "warn", "issue": "外胎 700×30C 明顯窄於共用內胎 WJ-TUBE-77305F2（35-43c）。", "fix": "立即改配 700×25-32c 或 700×28-32c 內胎。"}, "WJ-TUBE-77305F2": {"lvl": "warn", "issue": "內胎寬度 700×35-43c 塞入 30C 外胎有嚴重摺疊爆胎風險。", "fix": "更換為 700×25-32c 或 700×28-32c（48mm PV）。"}, "WJ-OWNE-12491AE": {"lvl": "warn", "issue": "使用手冊沿用 COLOSSUS TBD 模板。", "fix": "請更新為 Neon 2 正式手冊。"}}}};
 
@@ -4052,6 +4076,15 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     return 'USD $' + Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   function bscGetLiveOverheadNtd(){
+    if(typeof bscActiveSupplierId !== 'undefined' && bscActiveSupplierId && bscActiveSupplierId !== 'wj_spec' && window.SUPPLIER_COST_STRUCTURES && window.SUPPLIER_COST_STRUCTURES[bscActiveSupplierId]){
+      const sup = window.SUPPLIER_COST_STRUCTURES[bscActiveSupplierId];
+      const fx = bscGetLiveFx();
+      let sumUsd = 0;
+      (sup.fields || []).forEach(f => {
+        sumUsd += bscToUsd(Number(f.val) || 0, f.cur || 'USD', fx);
+      });
+      return sumUsd * (fx.NTD || 30);
+    }
     const n = (id)=>{ const e = document.getElementById(id); if(!e) return 0; const v = parseFloat(e.value); return isFinite(v) ? v : 0; };
     return n('bsc-asm') + n('bsc-frt') + n('bsc-jl') + n('bsc-mkt') + n('bsc-twc') + n('bsc-cnc');
   }
@@ -4168,6 +4201,40 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
   const LS_GLOBAL_FX_KEY = 'bike_db_global_fx_v1';
   const LS_BSC_COLLAPSED_KEY = 'bike_db_bsc_collapsed_v1';
   const LS_ACTIVE_SUPPLIER_KEY = 'bike_db_active_supplier_v1';
+  const LS_CUSTOM_SUPPLIERS_KEY = 'bike_db_custom_suppliers_v1';
+  function bscLoadCustomSuppliers(){
+    try {
+      const arr = JSON.parse(localStorage.getItem(LS_CUSTOM_SUPPLIERS_KEY) || '[]');
+      if(Array.isArray(arr)){
+        arr.forEach(s => {
+          if(s && s.id && s.id !== 'wj_spec'){
+            window.SUPPLIER_COST_STRUCTURES[s.id] = {
+              id: s.id,
+              isCustom: true,
+              nameZh: s.nameZh || s.nameEn || '自訂供應商',
+              nameEn: s.nameEn || s.nameZh || 'Custom Supplier',
+              subZh: '自訂供應商成本結構（共 ' + (s.fields||[]).length + ' 欄，支援多幣別即時換算｜點擊標題列可收合／展開）',
+              subEn: 'Custom supplier cost structure (' + (s.fields||[]).length + ' fields, multi-currency live conversion | click header to collapse/expand)',
+              defaultWarPct: isFinite(Number(s.defaultWarPct)) ? Number(s.defaultWarPct) : 1,
+              fields: Array.isArray(s.fields) ? s.fields : [],
+              available: true
+            };
+          }
+        });
+      }
+    } catch(e){}
+  }
+  function bscSaveCustomSuppliers(){
+    try {
+      const arr = Object.values(window.SUPPLIER_COST_STRUCTURES).filter(s => s && s.isCustom).map(s => ({
+        id: s.id, nameZh: s.nameZh, nameEn: s.nameEn, defaultWarPct: s.defaultWarPct, fields: s.fields || []
+      }));
+      localStorage.setItem(LS_CUSTOM_SUPPLIERS_KEY, JSON.stringify(arr));
+    } catch(e){}
+  }
+  bscLoadCustomSuppliers();
+  let bscEditingSupId = null;
+  let bscEditingRows = [];
   let bscActiveSupplierId = 'wj_spec';
   try {
     const sv = localStorage.getItem(LS_ACTIVE_SUPPLIER_KEY);
@@ -4238,17 +4305,23 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const fx = bscGetLiveFx();
     const intPct = bscNum('bsc-int', 5);
     const warPct = bscNum('bsc-war', sup.defaultWarPct != null ? sup.defaultWarPct : 1);
-    let asm = bscNum('bsc-asm', NaN), frt = bscNum('bsc-frt', NaN), jl = bscNum('bsc-jl', NaN),
-        mkt = bscNum('bsc-mkt', NaN), twc = bscNum('bsc-twc', NaN), cnc = bscNum('bsc-cnc', NaN);
-    const defRec = WJ_OVERHEAD_DB[bscActivePreset || sup.defaultPreset] || WJ_OVERHEAD_DB['SPEC-LATERITE-2'];
-    if(!isFinite(asm)) asm = defRec.asm;
-    if(!isFinite(frt)) frt = defRec.frt;
-    if(!isFinite(jl))  jl  = defRec.jl;
-    if(!isFinite(mkt)) mkt = defRec.mkt;
-    if(!isFinite(twc)) twc = defRec.twc;
-    if(!isFinite(cnc)) cnc = defRec.cnc;
-    const ohNtd = asm + frt + jl + mkt + twc + cnc;
-    const ohUsd = ohNtd / (fx.NTD || 30);
+    let ohNtd = 0, ohUsd = 0, asm = 0, frt = 0, jl = 0, mkt = 0, twc = 0, cnc = 0;
+    if(sup.isCustom){
+      (sup.fields || []).forEach(f => { ohUsd += bscToUsd(Number(f.val)||0, f.cur||'USD', fx); });
+      ohNtd = ohUsd * (fx.NTD || 30);
+    } else {
+      asm = bscNum('bsc-asm', NaN); frt = bscNum('bsc-frt', NaN); jl = bscNum('bsc-jl', NaN);
+      mkt = bscNum('bsc-mkt', NaN); twc = bscNum('bsc-twc', NaN); cnc = bscNum('bsc-cnc', NaN);
+      const defRec = WJ_OVERHEAD_DB[bscActivePreset || sup.defaultPreset] || WJ_OVERHEAD_DB['SPEC-LATERITE-2'];
+      if(!isFinite(asm)) asm = defRec.asm;
+      if(!isFinite(frt)) frt = defRec.frt;
+      if(!isFinite(jl))  jl  = defRec.jl;
+      if(!isFinite(mkt)) mkt = defRec.mkt;
+      if(!isFinite(twc)) twc = defRec.twc;
+      if(!isFinite(cnc)) cnc = defRec.cnc;
+      ohNtd = asm + frt + jl + mkt + twc + cnc;
+      ohUsd = ohNtd / (fx.NTD || 30);
+    }
     return {
       supplierId: sup.id,
       supplierNameZh: sup.nameZh,
@@ -4580,10 +4653,52 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const { totalUsd: bomCogUsd, fx, byCur } = bscCalcCogUsd(st);
     const cogUsd = bscUseSpecCog && rec.cogOverride ? rec.cogOverride : bomCogUsd;
 
-    const asm = bscNum('bsc-asm', 0), frt = bscNum('bsc-frt', 0), jl = bscNum('bsc-jl', 0);
-    const mkt = bscNum('bsc-mkt', 0), twc = bscNum('bsc-twc', 0), cnc = bscNum('bsc-cnc', 0);
-    const ohNtd = asm + frt + jl + mkt + twc + cnc;
-    const ohUsd = ohNtd / fx.NTD;
+    const _curSupObj = window.SUPPLIER_COST_STRUCTURES[bscActiveSupplierId] || window.SUPPLIER_COST_STRUCTURES['wj_spec'];
+    const _isCustomSup = !!(_curSupObj && _curSupObj.isCustom);
+    let ohNtd = 0, ohUsd = 0;
+    if(_isCustomSup){
+      (_curSupObj.fields || []).forEach(f => { ohUsd += bscToUsd(Number(f.val)||0, f.cur||'USD', fx); });
+      ohNtd = ohUsd * (fx.NTD || 30);
+    } else {
+      const asm = bscNum('bsc-asm', 0), frt = bscNum('bsc-frt', 0), jl = bscNum('bsc-jl', 0);
+      const mkt = bscNum('bsc-mkt', 0), twc = bscNum('bsc-twc', 0), cnc = bscNum('bsc-cnc', 0);
+      ohNtd = asm + frt + jl + mkt + twc + cnc;
+      ohUsd = ohNtd / fx.NTD;
+    }
+    if(bscEl('bsc-wj-fields')) bscEl('bsc-wj-fields').style.display = _isCustomSup ? 'none' : 'block';
+    if(bscEl('bsc-custom-fields')) bscEl('bsc-custom-fields').style.display = _isCustomSup ? 'block' : 'none';
+    if(bscEl('bsc-preset-select')) bscEl('bsc-preset-select').style.display = _isCustomSup ? 'none' : '';
+    if(bscEl('bsc-reset-btn')) bscEl('bsc-reset-btn').style.display = _isCustomSup ? 'none' : '';
+    if(bscEl('bsc-sup-edit-btn')) bscEl('bsc-sup-edit-btn').style.display = _isCustomSup ? '' : 'none';
+    if(bscEl('bsc-sup-del-btn')) bscEl('bsc-sup-del-btn').style.display = _isCustomSup ? '' : 'none';
+    if(bscEl('bsc-sup-add-btn')) bscEl('bsc-sup-add-btn').textContent = en ? '+ Add Supplier' : '＋ 新增供應商';
+    if(bscEl('bsc-sup-edit-btn')) bscEl('bsc-sup-edit-btn').textContent = en ? 'Edit Fields' : '編輯欄位';
+    if(bscEl('bsc-sup-del-btn')) bscEl('bsc-sup-del-btn').textContent = en ? 'Delete Supplier' : '刪除供應商';
+    if(bscEl('bsc-lbl-custom-fees')) bscEl('bsc-lbl-custom-fees').textContent = en ? '① Custom Supplier Fee Breakdown (Multi-Currency -> USD)' : '① 自訂供應商費用明細（支援多幣別，即時換算 USD）';
+    if(_isCustomSup && bscEl('bsc-custom-grid')){
+      const cg = bscEl('bsc-custom-grid');
+      cg.innerHTML = (_curSupObj.fields || []).map((f, idx) => {
+        const usdVal = bscToUsd(Number(f.val)||0, f.cur||'USD', fx);
+        const lbl = en ? (f.nameEn || f.nameZh) : (f.nameZh || f.nameEn);
+        const note = f.note ? ('<div style="font-size:10px;color:#94a3b8;margin-top:3px">' + String(f.note).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</div>') : '';
+        return '<div class="bsc-field">'
+          + '<label>' + String(lbl).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + ' (' + (f.cur||'USD') + ')</label>'
+          + '<input type="number" step="0.01" data-cs-val="' + idx + '" value="' + (Number(f.val)||0) + '">'
+          + '<div style="font-size:10.5px;color:#7dd3fc;margin-top:3px">≈ USD $' + usdVal.toFixed(2) + '</div>'
+          + note + '</div>';
+      }).join('');
+      cg.querySelectorAll('[data-cs-val]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const i = Number(inp.getAttribute('data-cs-val'));
+          if(_curSupObj.fields && _curSupObj.fields[i]){
+            _curSupObj.fields[i].val = parseFloat(inp.value) || 0;
+            bscSaveCustomSuppliers();
+            if(typeof window.updateCostPreviewBanners === 'function') window.updateCostPreviewBanners();
+            if(!_bscRenderingTable){ _bscRenderingTable = true; try{ renderBomTable(); } finally { _bscRenderingTable = false; } }
+          }
+        });
+      });
+    }
     const intPct = bscNum('bsc-int', 5);
     const warPct = bscNum('bsc-war', 1);
     const quoteUsd = bscNum('bsc-quote', 198);
@@ -4727,6 +4842,118 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
       }
     });
 
+    // Custom supplier editor helpers
+    function escAttr(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+    function renderEdRows(){
+      const en = isEn();
+      const box = bscEl('bsc-ed-rows');
+      if(!box) return;
+      box.innerHTML = bscEditingRows.map((r, i) => {
+        const curs = ['USD','NTD','RMB','JPY','EUR'].map(c => '<option value="'+c+'"'+(r.cur===c?' selected':'')+'>'+c+'</option>').join('');
+        return '<div class="bsc-ed-row">'
+          + '<span style="font-size:11.5px;color:#64748b;text-align:right">'+(i+1)+'.</span>'
+          + '<input type="text" data-ed-zh="'+i+'" value="'+escAttr(r.nameZh)+'" placeholder="'+(en?'Label (ZH)':'費用名稱（中文）')+'">'
+          + '<input type="text" data-ed-en="'+i+'" value="'+escAttr(r.nameEn)+'" placeholder="'+(en?'Label (EN)':'English Label')+'">'
+          + '<select data-ed-cur="'+i+'">'+curs+'</select>'
+          + '<input type="number" step="0.01" data-ed-val="'+i+'" value="'+(r.val!=null?r.val:0)+'">'
+          + '<input type="text" data-ed-note="'+i+'" value="'+escAttr(r.note||'')+'" placeholder="'+(en?'Note (optional)':'備註（選填）')+'">'
+          + '<button type="button" data-ed-rm="'+i+'" class="bsc-sup-btn-del" style="padding:4px 6px">×</button>'
+          + '</div>';
+      }).join('');
+      box.querySelectorAll('[data-ed-zh]').forEach(el => el.addEventListener('input', ()=>{ bscEditingRows[Number(el.dataset.edZh)].nameZh = el.value; }));
+      box.querySelectorAll('[data-ed-en]').forEach(el => el.addEventListener('input', ()=>{ bscEditingRows[Number(el.dataset.edEn)].nameEn = el.value; }));
+      box.querySelectorAll('[data-ed-cur]').forEach(el => el.addEventListener('change', ()=>{ bscEditingRows[Number(el.dataset.edCur)].cur = el.value; }));
+      box.querySelectorAll('[data-ed-val]').forEach(el => el.addEventListener('input', ()=>{ bscEditingRows[Number(el.dataset.edVal)].val = parseFloat(el.value)||0; }));
+      box.querySelectorAll('[data-ed-note]').forEach(el => el.addEventListener('input', ()=>{ bscEditingRows[Number(el.dataset.edNote)].note = el.value; }));
+      box.querySelectorAll('[data-ed-rm]').forEach(el => el.addEventListener('click', ()=>{ bscEditingRows.splice(Number(el.dataset.edRm),1); renderEdRows(); }));
+    }
+    function openSupEditor(sup){
+      const en = isEn();
+      bscApplyCollapseState(true);
+      try { localStorage.setItem(LS_BSC_COLLAPSED_KEY, '0'); } catch(e){}
+      const ed = bscEl('bsc-custom-editor');
+      if(!ed) return;
+      if(sup && sup.isCustom){
+        bscEditingSupId = sup.id;
+        if(bscEl('bsc-ed-title')) bscEl('bsc-ed-title').textContent = en ? 'Edit Supplier Cost Structure' : '編輯供應商成本結構';
+        if(bscEl('bsc-ed-name-zh')) bscEl('bsc-ed-name-zh').value = sup.nameZh || '';
+        if(bscEl('bsc-ed-name-en')) bscEl('bsc-ed-name-en').value = sup.nameEn || '';
+        if(bscEl('bsc-ed-war')) bscEl('bsc-ed-war').value = sup.defaultWarPct != null ? sup.defaultWarPct : 1;
+        bscEditingRows = (sup.fields || []).map(f => ({...f}));
+      } else {
+        bscEditingSupId = null;
+        if(bscEl('bsc-ed-title')) bscEl('bsc-ed-title').textContent = en ? 'New Supplier Cost Structure' : '新增供應商成本結構';
+        if(bscEl('bsc-ed-name-zh')) bscEl('bsc-ed-name-zh').value = '';
+        if(bscEl('bsc-ed-name-en')) bscEl('bsc-ed-name-en').value = '';
+        if(bscEl('bsc-ed-war')) bscEl('bsc-ed-war').value = 1;
+        bscEditingRows = [
+          { nameZh:'組立費用', nameEn:'Assembly Fee', cur:'USD', val:8, note:'' },
+          { nameZh:'內陸／出口運費', nameEn:'Freight Fee', cur:'USD', val:5, note:'' },
+          { nameZh:'包材與外箱', nameEn:'Packaging', cur:'USD', val:6, note:'' },
+          { nameZh:'管銷／手續費', nameEn:'Handling / Admin', cur:'USD', val:8, note:'' }
+        ];
+      }
+      renderEdRows();
+      ed.style.display = 'block';
+    }
+    if(bscEl('bsc-sup-add-btn')) bscEl('bsc-sup-add-btn').addEventListener('click', ()=> openSupEditor(null));
+    if(bscEl('bsc-sup-edit-btn')) bscEl('bsc-sup-edit-btn').addEventListener('click', ()=>{
+      const sup = window.SUPPLIER_COST_STRUCTURES[bscActiveSupplierId];
+      if(sup && sup.isCustom) openSupEditor(sup);
+    });
+    if(bscEl('bsc-sup-del-btn')) bscEl('bsc-sup-del-btn').addEventListener('click', ()=>{
+      const sup = window.SUPPLIER_COST_STRUCTURES[bscActiveSupplierId];
+      if(!sup || !sup.isCustom) return;
+      if(!confirm((isEn()?'Delete supplier "':'確定刪除供應商「') + (isEn()?sup.nameEn:sup.nameZh) + (isEn()?'"?':'」？'))) return;
+      delete window.SUPPLIER_COST_STRUCTURES[sup.id];
+      bscSaveCustomSuppliers();
+      if(bscEl('bsc-custom-editor')) bscEl('bsc-custom-editor').style.display = 'none';
+      bscSetActiveSupplier('wj_spec', true);
+      bscPopulateSupplierSelects();
+      rerender();
+    });
+    if(bscEl('bsc-ed-add-row')) bscEl('bsc-ed-add-row').addEventListener('click', ()=>{
+      bscEditingRows.push({ nameZh:'', nameEn:'', cur:'USD', val:0, note:'' });
+      renderEdRows();
+    });
+    if(bscEl('bsc-ed-cancel')) bscEl('bsc-ed-cancel').addEventListener('click', ()=>{
+      if(bscEl('bsc-custom-editor')) bscEl('bsc-custom-editor').style.display = 'none';
+    });
+    if(bscEl('bsc-ed-save')) bscEl('bsc-ed-save').addEventListener('click', ()=>{
+      const nameZh = (bscEl('bsc-ed-name-zh')?.value || '').trim();
+      const nameEn = (bscEl('bsc-ed-name-en')?.value || '').trim();
+      if(!nameZh && !nameEn){
+        alert(isEn() ? 'Please enter a supplier name.' : '請輸入供應商名稱。');
+        return;
+      }
+      const warPct = parseFloat(bscEl('bsc-ed-war')?.value);
+      const id = bscEditingSupId || ('sup_' + Date.now());
+      const fields = bscEditingRows.filter(r => (r.nameZh||'').trim() || (r.nameEn||'').trim() || Number(r.val)>0).map(r => ({
+        nameZh: (r.nameZh||'').trim() || (r.nameEn||'').trim(),
+        nameEn: (r.nameEn||'').trim() || (r.nameZh||'').trim(),
+        cur: r.cur || 'USD',
+        val: Number(r.val) || 0,
+        note: (r.note||'').trim()
+      }));
+      window.SUPPLIER_COST_STRUCTURES[id] = {
+        id,
+        isCustom: true,
+        nameZh: nameZh || nameEn,
+        nameEn: nameEn || nameZh,
+        subZh: '自訂供應商成本結構（共 ' + fields.length + ' 欄，支援多幣別即時換算｜點擊標題列可收合／展開）',
+        subEn: 'Custom supplier cost structure (' + fields.length + ' fields, multi-currency live conversion | click header to collapse/expand)',
+        defaultWarPct: isFinite(warPct) ? warPct : 1,
+        fields,
+        available: true
+      };
+      bscSaveCustomSuppliers();
+      if(bscEl('bsc-custom-editor')) bscEl('bsc-custom-editor').style.display = 'none';
+      if(bscEl('bsc-war')) bscEl('bsc-war').value = isFinite(warPct) ? warPct : 1;
+      bscSetActiveSupplier(id, true);
+      bscPopulateSupplierSelects();
+      rerender();
+    });
+
     // Global FX Reset
     const gfxReset = bscEl('gfx-reset-btn');
     if(gfxReset) gfxReset.addEventListener('click', ()=>{
@@ -4847,7 +5074,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
       const idx = Number(ed.dataset.bomEdit);
       const it = bom.items[idx];
       const p = findPart(it.no);
-      const curTab = isPinnacleBom(bom) ? 'pinnacle' : 'bom';
+      const curTab = 'bom';
       window.__bomEditTarget = {
         bomId: bom.id,
         idx,
@@ -4894,7 +5121,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     bom.items[idx].ver = String(p.ver);
     saveBoms();
     curModelId = bom.id;
-    window.BOM_VIEW_MODE = isPinnacleBom(bom) ? 'pinnacle' : 'main';
+    window.BOM_VIEW_MODE = 'main';
     renderBomAll();
     showToast('已將 '+bom.id+' 的 '+oldNo+' 替換為 '+p.no+' (v'+p.ver+')');
     return true;
@@ -5531,50 +5758,85 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const wantsDisc = prefs.parsedBrakeMode === 'disc' || (prefs.parsedBrakeMode !== 'rim' && ((!isCityKidsFold && budgetUsd >= 180) || (isCityKidsFold && budgetUsd >= 250)));
     const brakeMode = prefs.parsedBrakeMode === 'rim' ? 'rim' : (wantsDisc ? 'disc' : 'rim');
 
-    // Reference PINNACLE BOM structure:
-    // Wheels are split into 輪圈×2 + 前花鼓×1 + 後花鼓×1 + 鋼絲×1 + 銅頭×1 + 襯帶×2
+    // Full bicycle BOM structure (aligned with PINNACLE / MUDDY FOX 44–54 row BOM logic)
+    // Covers: Frame/Finish/Hardware + Cockpit + Drivetrain + Braking + Wheelset/Tubeless + Safety/Small Box + Packing/FOB
+    const isFullSus = (bt === 'fullsus' || bt === 'fs');
+    const isCommute = new Set(['city','cargo','hybrid','folding']).has(bt);
+    const isTubelessReady = (brakeMode === 'disc' && budgetUsd >= 350 && !new Set(['kids','bmx']).has(bt));
     const rawSlots = [
-      {cats:['車架'], w:0.18, qty:1, minPrice:10, rules:{wheel, bikeType: bType, slotKey:'frame', prefs}},
-      {cats:isSusp?['避震前叉','前叉']:['前叉'], w:0.12, qty:1, minPrice:2, rules:{wheel, slotKey:'fork', prefs}},
-      {cats:['頭碗'], w:0.02, qty:1, rules:{slotKey:'bb', prefs}},
-      {cats:['龍頭'], w:0.022, qty:1, rules:{slotKey:'cockpit', prefs}},
-      {cats:['車把'], w:0.025, qty:1, minPrice:0.5, rules:{slotKey:'cockpit', prefs}},
-      {cats:['握把套'], w:0.014, qty:1, rules:{slotKey:'cockpit', prefs}},
-      {cats:['座管束'], w:0.008, qty:1, rules:{slotKey:'cockpit', prefs}},
-      {cats:isSusp?['座管','升降座管']:['座管'], w:0.026, qty:1, rules:{slotKey:'cockpit', prefs}},
-      {cats:['座墊'], w:0.032, qty:1, rules:{slotKey:'saddle', prefs}},
-      {cats:['曲柄組','大齒盤'], w:0.085, qty:1, rules:{speed: effRearSpeed>1?effRearSpeed:null, slotKey:'drive', prefs}},
-      {cats:['五通'], w:0.022, qty:1, rules:{slotKey:'bb', prefs}},
-      {cats:['飛輪'], w:0.055, qty:1, rules:{speed: effRearSpeed>1?effRearSpeed:null, slotKey:'drive', prefs}},
-      {cats:['鏈條'], w:0.022, qty:1, minPrice:0.5, rules:{speed: effRearSpeed>1?effRearSpeed:null, slotKey:'drive', prefs}},
+      // ① 車架設計與結構介面 / Frame, Fork, Finish & Small Hardware
+      {cats:['車架'], w:0.165, qty:1, minPrice:10, rules:{wheel, bikeType: bType, slotKey:'frame', prefs}},
+      {cats:['塗裝'], w:0.015, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'frame', allowZero:true, prefs}},
+      {cats:['貼紙'], w:0.010, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'frame', allowZero:true, prefs}},
+      {cats:isSusp?['避震前叉','前叉']:['前叉'], w:0.11, qty:1, minPrice:2, rules:{wheel, slotKey:'fork', prefs}},
+      ...(isFullSus ? [{cats:['後避震'], w:0.06, qty:1, rules:{slotKey:'fork', prefs}}] : []),
+      {cats:['頭碗'], w:0.018, qty:1, rules:{slotKey:'bb', prefs}},
+      {cats:['頭碗墊圈'], w:0.004, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'cockpit', allowZero:true, prefs}},
+      {cats:['座管束'], w:0.007, qty:1, allowZero:true, rules:{slotKey:'cockpit', prefs}},
+      {cats:['走線導塊'], w:0.002, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'frame', allowZero:true, prefs}},
+      {cats:['護鏈貼'], w:0.002, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'frame', allowZero:true, prefs}},
+      {cats:['水壺架螺絲'], w:0.001, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'frame', allowZero:true, prefs}},
+      {cats:['龍頭'], w:0.020, qty:1, rules:{slotKey:'cockpit', prefs}},
+      {cats:['車把'], w:0.022, qty:1, minPrice:0.5, rules:{slotKey:'cockpit', prefs}},
+      {cats:['握把套'], w:0.012, qty:1, rules:{slotKey:'cockpit', prefs}},
+      {cats:isSusp?['座管','升降座管']:['座管'], w:0.024, qty:1, rules:{slotKey:'cockpit', prefs}},
+      {cats:['座墊'], w:0.028, qty:1, rules:{slotKey:'saddle', prefs}},
+      // ② 傳動速別與棘輪座 / Drivetrain
+      {cats:['曲柄組','大齒盤'], w:0.078, qty:1, rules:{speed: effRearSpeed>1?effRearSpeed:null, slotKey:'drive', prefs}},
+      {cats:['五通'], w:0.020, qty:1, rules:{slotKey:'bb', prefs}},
+      {cats:['飛輪'], w:0.048, qty:1, rules:{speed: effRearSpeed>1?effRearSpeed:null, slotKey:'drive', prefs}},
+      {cats:['鏈條'], w:0.020, qty:1, minPrice:0.5, rules:{speed: effRearSpeed>1?effRearSpeed:null, slotKey:'drive', prefs}},
       ...(effRearSpeed > 1 ? [
-        {cats:['後變速器'], w:0.06, qty:1, rules:{speed:effRearSpeed, slotKey:'drive', prefs}},
-        {cats:['後變把','變把'], w:0.04, qty:1, rules:{speed:effRearSpeed, slotKey:'drive', prefs}},
-        {cats:['變速線組'], w:0.005, qty:1, rules:{slotKey:'drive', prefs}},
+        {cats:['後變速器'], w:0.055, qty:1, rules:{speed:effRearSpeed, slotKey:'drive', prefs}},
+        {cats:['後變把','變把'], w:0.036, qty:1, rules:{speed:effRearSpeed, slotKey:'drive', prefs}},
+        {cats:['變速線組'], w:0.005, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'drive', allowZero:true, prefs}},
       ] : []),
       ...(effIsMulti ? [
-        {cats:['前變速器'], w:0.028, qty:1, rules:{speed:effRearSpeed, slotKey:'drive', prefs}},
-        {cats:['前變把'], w:0.024, qty:1, rules:{slotKey:'drive', prefs}},
+        {cats:['前變速器'], w:0.025, qty:1, rules:{speed:effRearSpeed, slotKey:'drive', prefs}},
+        {cats:['前變把'], w:0.022, qty:1, rules:{slotKey:'drive', prefs}},
       ] : []),
-      {cats:['前煞車','煞車'], w:0.038, qty:1, rules:{brakeMode, slotKey:'brake', prefs}},
-      {cats:['後煞車','煞車'], w:0.038, qty:1, rules:{brakeMode, slotKey:'brake', prefs}},
-      {cats:['煞把'], w:0.012, qty:1, rules:{slotKey:'brake', prefs}},
-      {cats:['煞車線組'], w:0.004, qty:1, rules:{slotKey:'brake', prefs}},
+      {cats:['踏板'], w:0.016, qty:1, rules:{slotKey:'drive', prefs}},
+      // ③ 煞車與碟盤標準 / Braking
+      {cats:['前煞車','煞車'], w:0.034, qty:1, rules:{brakeMode, slotKey:'brake', prefs}},
+      {cats:['後煞車','煞車'], w:0.034, qty:1, rules:{brakeMode, slotKey:'brake', prefs}},
+      {cats:['煞把'], w:0.011, qty:1, rules:{slotKey:'brake', prefs}},
+      {cats:['煞車線組'], w:0.004, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'brake', allowZero:true, prefs}},
       ...(brakeMode === 'disc' ? [
-        {cats:['碟盤'], w:0.022, qty:2, rules:{slotKey:'brake', prefs}},
+        {cats:['碟盤'], w:0.020, qty:2, rules:{slotKey:'brake', prefs}},
+        {cats:['煞車轉接座'], w:0.006, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'brake', allowZero:true, prefs}},
+        {cats:['煞車轉接座'], w:0.006, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'brake', allowZero:true, prefs}},
       ] : []),
-      // Built wheelset (same structure as PINNACLE BOMs)
-      {cats:['輪圈'], w:0.038, qty:2, rules:{wheel, slotKey:'wheel', prefs}},
-      {cats:['前花鼓'], w:0.032, qty:1, rules:{brakeMode, slotKey:'wheel', prefs}},
-      {cats:['後花鼓'], w:0.048, qty:1, rules:{brakeMode, slotKey:'wheel', prefs}},
-      {cats:['鋼絲'], w:0.012, qty:1, rules:{slotKey:'wheel', prefs}},
+      // ④ 輪徑與輪胎標準 / Built Wheelset & Tubeless
+      {cats:['輪圈'], w:0.034, qty:2, rules:{wheel, slotKey:'wheel', prefs}},
+      {cats:['前花鼓'], w:0.028, qty:1, rules:{brakeMode, slotKey:'wheel', prefs}},
+      {cats:['後花鼓'], w:0.044, qty:1, rules:{brakeMode, slotKey:'wheel', prefs}},
+      ...(brakeMode === 'disc' ? [
+        {cats:['貫通軸'], w:0.008, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'wheel', allowZero:true, prefs}},
+        {cats:['貫通軸'], w:0.008, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'wheel', allowZero:true, prefs}},
+      ] : []),
+      {cats:['鋼絲'], w:0.011, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'wheel', allowZero:true, prefs}},
       {cats:['銅頭'], w:0.001, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'wheel', allowZero:true, prefs}},
-      {cats:['襯帶'], w:0.003, qty:2, maxPrice:5, rules:{wheel, maxPrice:5, slotKey:'wheel', prefs}},
-      {cats:['外胎'], w:0.055, qty:2, rules:{wheel, slotKey:'tire', prefs}},
-      {cats:['內胎'], w:0.014, qty:2, rules:{wheel, slotKey:'tire', prefs}},
-      {cats:['踏板'], w:0.018, qty:1, rules:{slotKey:'drive', prefs}},
-      ...(bt === 'city' || bt === 'cargo' ? [{cats:['停車架'], w:0.008, qty:1, rules:{slotKey:'acc', prefs}}] : []),
-      ...(bt === 'kids' || bt === 'city' ? [{cats:['鏈蓋'], w:0.005, qty:1, rules:{slotKey:'acc', prefs}}] : []),
+      {cats:['鋼絲護盤'], w:0.002, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'wheel', allowZero:true, prefs}},
+      {cats:['襯帶'], w:0.003, qty:2, maxPrice:5, lockCost:true, rules:{wheel, maxPrice:5, slotKey:'wheel', prefs}},
+      {cats:['外胎'], w:0.050, qty:2, rules:{wheel, slotKey:'tire', prefs}},
+      {cats:['內胎'], w:0.012, qty:2, rules:{wheel, slotKey:'tire', prefs}},
+      ...(isTubelessReady ? [
+        {cats:['無內胎氣嘴'], w:0.004, qty:2, allowZero:true, lockCost:true, rules:{slotKey:'tire', allowZero:true, prefs}},
+        {cats:['補胎液'], w:0.004, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'tire', allowZero:true, prefs}},
+      ] : []),
+      // ⑤ 安全配件・小箱・文件與包裝 / Safety, Small Box, Accessories, Manual & Packing
+      {cats:['反光片組'], w:0.004, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}},
+      {cats:['反光片支架'], w:0.001, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}},
+      {cats:['車鈴'], w:0.002, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}},
+      {cats:['五金配件'], w:0.004, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}},
+      ...(isCommute || bt === 'gravel' ? [{cats:['貨架'], w:0.008, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}}] : []),
+      ...(isCommute ? [{cats:['土除'], w:0.007, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}}] : []),
+      ...(bt === 'city' || bt === 'cargo' || bt === 'hybrid' || bt === 'kids' ? [{cats:['停車架'], w:0.006, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}}] : []),
+      ...(bt === 'kids' || bt === 'city' ? [{cats:['鏈蓋'], w:0.004, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}}] : []),
+      {cats:['使用手冊'], w:0.002, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'pack', allowZero:true, prefs}},
+      {cats:['包裝紙箱'], w:0.008, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'pack', allowZero:true, prefs}},
+      {cats:['包裝規範'], w:0.003, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'pack', allowZero:true, prefs}},
+      {cats:['運費/FOB'], w:0.012, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'pack', allowZero:true, prefs}},
     ];
 
     // Normalize weights so they sum to exactly 1.00
@@ -5760,45 +6022,84 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const wantsDisc = prefs.parsedBrakeMode === 'disc' || (prefs.parsedBrakeMode !== 'rim' && ((!isCityKidsFold && budgetUsd >= 180) || (isCityKidsFold && budgetUsd >= 250)));
     const brakeMode = prefs.parsedBrakeMode === 'rim' ? 'rim' : (wantsDisc ? 'disc' : 'rim');
 
+    // Full bicycle BOM structure (aligned with PINNACLE / MUDDY FOX 44–54 row BOM logic)
+    const isFullSus = (bType === 'fullsus' || bType === 'fs');
+    const isCommute = new Set(['city','cargo','hybrid','folding']).has(bType);
+    const isTubelessReady = (brakeMode === 'disc' && budgetUsd >= 350 && !new Set(['kids','bmx']).has(bType));
     const rawSlots = [
-      {cats:['車架'], w:0.18, qty:1, minPrice:10, rules:{wheel, bikeType: bType, slotKey:'frame', prefs}},
-      {cats:isSusp?['避震前叉','前叉']:['前叉'], w:0.12, qty:1, minPrice:2, rules:{wheel, slotKey:'fork', prefs}},
-      {cats:['頭碗'], w:0.02, qty:1, rules:{slotKey:'bb', prefs}},
-      {cats:['龍頭'], w:0.022, qty:1, rules:{slotKey:'cockpit', prefs}},
-      {cats:['車把'], w:0.025, qty:1, minPrice:0.5, rules:{slotKey:'cockpit', prefs}},
-      {cats:['握把套'], w:0.014, qty:1, rules:{slotKey:'cockpit', prefs}},
-      {cats:['座管束'], w:0.008, qty:1, rules:{slotKey:'cockpit', prefs}},
-      {cats:isSusp?['座管','升降座管']:['座管'], w:0.026, qty:1, rules:{slotKey:'cockpit', prefs}},
-      {cats:['座墊'], w:0.032, qty:1, rules:{slotKey:'saddle', prefs}},
-      {cats:['曲柄組','大齒盤'], w:0.085, qty:1, rules:{speed: rearSpeed>1?rearSpeed:null, slotKey:'drive', prefs}},
-      {cats:['五通'], w:0.022, qty:1, rules:{slotKey:'bb', prefs}},
-      {cats:['飛輪'], w:0.055, qty:1, rules:{speed: rearSpeed>1?rearSpeed:null, slotKey:'drive', prefs}},
-      {cats:['鏈條'], w:0.022, qty:1, minPrice:0.5, rules:{speed: rearSpeed>1?rearSpeed:null, slotKey:'drive', prefs}},
+      // ① 車架設計與結構介面 / Frame, Fork, Finish & Small Hardware
+      {cats:['車架'], w:0.165, qty:1, minPrice:10, rules:{wheel, bikeType: bType, slotKey:'frame', prefs}},
+      {cats:['塗裝'], w:0.015, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'frame', allowZero:true, prefs}},
+      {cats:['貼紙'], w:0.010, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'frame', allowZero:true, prefs}},
+      {cats:isSusp?['避震前叉','前叉']:['前叉'], w:0.11, qty:1, minPrice:2, rules:{wheel, slotKey:'fork', prefs}},
+      ...(isFullSus ? [{cats:['後避震'], w:0.06, qty:1, rules:{slotKey:'fork', prefs}}] : []),
+      {cats:['頭碗'], w:0.018, qty:1, rules:{slotKey:'bb', prefs}},
+      {cats:['頭碗墊圈'], w:0.004, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'cockpit', allowZero:true, prefs}},
+      {cats:['座管束'], w:0.007, qty:1, allowZero:true, rules:{slotKey:'cockpit', prefs}},
+      {cats:['走線導塊'], w:0.002, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'frame', allowZero:true, prefs}},
+      {cats:['護鏈貼'], w:0.002, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'frame', allowZero:true, prefs}},
+      {cats:['水壺架螺絲'], w:0.001, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'frame', allowZero:true, prefs}},
+      {cats:['龍頭'], w:0.020, qty:1, rules:{slotKey:'cockpit', prefs}},
+      {cats:['車把'], w:0.022, qty:1, minPrice:0.5, rules:{slotKey:'cockpit', prefs}},
+      {cats:['握把套'], w:0.012, qty:1, rules:{slotKey:'cockpit', prefs}},
+      {cats:isSusp?['座管','升降座管']:['座管'], w:0.024, qty:1, rules:{slotKey:'cockpit', prefs}},
+      {cats:['座墊'], w:0.028, qty:1, rules:{slotKey:'saddle', prefs}},
+      // ② 傳動速別與棘輪座 / Drivetrain
+      {cats:['曲柄組','大齒盤'], w:0.078, qty:1, rules:{speed: rearSpeed>1?rearSpeed:null, slotKey:'drive', prefs}},
+      {cats:['五通'], w:0.020, qty:1, rules:{slotKey:'bb', prefs}},
+      {cats:['飛輪'], w:0.048, qty:1, rules:{speed: rearSpeed>1?rearSpeed:null, slotKey:'drive', prefs}},
+      {cats:['鏈條'], w:0.020, qty:1, minPrice:0.5, rules:{speed: rearSpeed>1?rearSpeed:null, slotKey:'drive', prefs}},
       ...(rearSpeed > 1 ? [
-        {cats:['後變速器'], w:0.06, qty:1, rules:{speed:rearSpeed, slotKey:'drive', prefs}},
-        {cats:['後變把','變把'], w:0.04, qty:1, rules:{speed:rearSpeed, slotKey:'drive', prefs}},
-        {cats:['變速線組'], w:0.005, qty:1, rules:{slotKey:'drive', prefs}},
+        {cats:['後變速器'], w:0.055, qty:1, rules:{speed:rearSpeed, slotKey:'drive', prefs}},
+        {cats:['後變把','變把'], w:0.036, qty:1, rules:{speed:rearSpeed, slotKey:'drive', prefs}},
+        {cats:['變速線組'], w:0.005, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'drive', allowZero:true, prefs}},
       ] : []),
       ...(isMulti ? [
-        {cats:['前變速器'], w:0.028, qty:1, rules:{speed:rearSpeed, slotKey:'drive', prefs}},
-        {cats:['前變把'], w:0.024, qty:1, rules:{slotKey:'drive', prefs}},
+        {cats:['前變速器'], w:0.025, qty:1, rules:{speed:rearSpeed, slotKey:'drive', prefs}},
+        {cats:['前變把'], w:0.022, qty:1, rules:{slotKey:'drive', prefs}},
       ] : []),
-      {cats:['前煞車','煞車'], w:0.038, qty:1, rules:{brakeMode, slotKey:'brake', prefs}},
-      {cats:['後煞車','煞車'], w:0.038, qty:1, rules:{brakeMode, slotKey:'brake', prefs}},
-      {cats:['煞把'], w:0.012, qty:1, rules:{slotKey:'brake', prefs}},
-      {cats:['煞車線組'], w:0.004, qty:1, rules:{slotKey:'brake', prefs}},
-      ...(brakeMode === 'disc' ? [{cats:['碟盤'], w:0.022, qty:2, rules:{slotKey:'brake', prefs}}] : []),
-      {cats:['輪圈'], w:0.038, qty:2, rules:{wheel, slotKey:'wheel', prefs}},
-      {cats:['前花鼓'], w:0.032, qty:1, rules:{brakeMode, slotKey:'wheel', prefs}},
-      {cats:['後花鼓'], w:0.048, qty:1, rules:{brakeMode, slotKey:'wheel', prefs}},
-      {cats:['鋼絲'], w:0.012, qty:1, rules:{slotKey:'wheel', prefs}},
+      {cats:['踏板'], w:0.016, qty:1, rules:{slotKey:'drive', prefs}},
+      // ③ 煞車與碟盤標準 / Braking
+      {cats:['前煞車','煞車'], w:0.034, qty:1, rules:{brakeMode, slotKey:'brake', prefs}},
+      {cats:['後煞車','煞車'], w:0.034, qty:1, rules:{brakeMode, slotKey:'brake', prefs}},
+      {cats:['煞把'], w:0.011, qty:1, rules:{slotKey:'brake', prefs}},
+      {cats:['煞車線組'], w:0.004, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'brake', allowZero:true, prefs}},
+      ...(brakeMode === 'disc' ? [
+        {cats:['碟盤'], w:0.020, qty:2, rules:{slotKey:'brake', prefs}},
+        {cats:['煞車轉接座'], w:0.006, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'brake', allowZero:true, prefs}},
+        {cats:['煞車轉接座'], w:0.006, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'brake', allowZero:true, prefs}},
+      ] : []),
+      // ④ 輪徑與輪胎標準 / Built Wheelset & Tubeless
+      {cats:['輪圈'], w:0.034, qty:2, rules:{wheel, slotKey:'wheel', prefs}},
+      {cats:['前花鼓'], w:0.028, qty:1, rules:{brakeMode, slotKey:'wheel', prefs}},
+      {cats:['後花鼓'], w:0.044, qty:1, rules:{brakeMode, slotKey:'wheel', prefs}},
+      ...(brakeMode === 'disc' ? [
+        {cats:['貫通軸'], w:0.008, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'wheel', allowZero:true, prefs}},
+        {cats:['貫通軸'], w:0.008, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'wheel', allowZero:true, prefs}},
+      ] : []),
+      {cats:['鋼絲'], w:0.011, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'wheel', allowZero:true, prefs}},
       {cats:['銅頭'], w:0.001, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'wheel', allowZero:true, prefs}},
-      {cats:['襯帶'], w:0.003, qty:2, maxPrice:5, rules:{wheel, maxPrice:5, slotKey:'wheel', prefs}},
-      {cats:['外胎'], w:0.055, qty:2, rules:{wheel, slotKey:'tire', prefs}},
-      {cats:['內胎'], w:0.014, qty:2, rules:{wheel, slotKey:'tire', prefs}},
-      {cats:['踏板'], w:0.018, qty:1, rules:{slotKey:'drive', prefs}},
-      ...(bType === 'city' || bType === 'cargo' ? [{cats:['停車架'], w:0.008, qty:1, rules:{slotKey:'acc', prefs}}] : []),
-      ...(bType === 'kids' || bType === 'city' ? [{cats:['鏈蓋'], w:0.005, qty:1, rules:{slotKey:'acc', prefs}}] : [])
+      {cats:['鋼絲護盤'], w:0.002, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'wheel', allowZero:true, prefs}},
+      {cats:['襯帶'], w:0.003, qty:2, maxPrice:5, lockCost:true, rules:{wheel, maxPrice:5, slotKey:'wheel', prefs}},
+      {cats:['外胎'], w:0.050, qty:2, rules:{wheel, slotKey:'tire', prefs}},
+      {cats:['內胎'], w:0.012, qty:2, rules:{wheel, slotKey:'tire', prefs}},
+      ...(isTubelessReady ? [
+        {cats:['無內胎氣嘴'], w:0.004, qty:2, allowZero:true, lockCost:true, rules:{slotKey:'tire', allowZero:true, prefs}},
+        {cats:['補胎液'], w:0.004, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'tire', allowZero:true, prefs}},
+      ] : []),
+      // ⑤ 安全配件・小箱・文件與包裝 / Safety, Small Box, Accessories, Manual & Packing
+      {cats:['反光片組'], w:0.004, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}},
+      {cats:['反光片支架'], w:0.001, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}},
+      {cats:['車鈴'], w:0.002, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}},
+      {cats:['五金配件'], w:0.004, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}},
+      ...(isCommute || bType === 'gravel' ? [{cats:['貨架'], w:0.008, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}}] : []),
+      ...(isCommute ? [{cats:['土除'], w:0.007, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}}] : []),
+      ...(bType === 'city' || bType === 'cargo' || bType === 'hybrid' || bType === 'kids' ? [{cats:['停車架'], w:0.006, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}}] : []),
+      ...(bType === 'kids' || bType === 'city' ? [{cats:['鏈蓋'], w:0.004, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'acc', allowZero:true, prefs}}] : []),
+      {cats:['使用手冊'], w:0.002, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'pack', allowZero:true, prefs}},
+      {cats:['包裝紙箱'], w:0.008, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'pack', allowZero:true, prefs}},
+      {cats:['包裝規範'], w:0.003, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'pack', allowZero:true, prefs}},
+      {cats:['運費/FOB'], w:0.012, qty:1, allowZero:true, lockCost:true, rules:{slotKey:'pack', allowZero:true, prefs}},
     ];
     const wSum = rawSlots.reduce((acc, s) => acc + s.w, 0) || 1;
     const slots = rawSlots.map(s => ({ ...s, w: s.w / wSum, rules: { ...(s.rules||{}), minPrice:s.minPrice, maxPrice:s.maxPrice, allowZero:s.allowZero } }));
@@ -5811,9 +6112,14 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const picked = [];
     const seen = new Set();
     chosen.forEach(c => {
-      if(c.p && !seen.has(c.p.no)){
-        seen.add(c.p.no);
-        picked.push({ no: c.p.no, ver: String(c.p.ver || '1.0'), qty: c.slot.qty, spare: 0.05 });
+      let part = c.p;
+      if(part && seen.has(part.no) && Array.isArray(c.pool) && c.pool.length > 1){
+        const alt = c.pool.find(x => x && !seen.has(x.no));
+        if(alt) part = alt;
+      }
+      if(part && !seen.has(part.no)){
+        seen.add(part.no);
+        picked.push({ no: part.no, ver: String(part.ver || '1.0'), qty: c.slot.qty, spare: 0.05 });
       }
     });
     const _pm = new Map(PARTS.map(p => [String(p.no||'').toUpperCase(), p]));
@@ -5916,7 +6222,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
       tabs: {
         overview:'總覽', anatomy:'整車零件圖解', oshw:'開源硬體方案庫',
         bike:'自行車零件資料庫', frame:'車架幾何管理', schema:'資料庫與 API 架構', jev:'Jev 決策模型',
-        demo:'相容性查詢演示', bom:'BOM 整車管理', pinnacle:'PINNACLE BOM'
+        demo:'相容性查詢演示', bom:'BOM 整車管理'
       },
       ovTitle: '專案地圖',
       ovDesc: '依頂部導覽順序整合八大頁面：從「整車零件圖解」、「BOM 整車管理」、「相容性查詢演示」到「自行車零件資料庫」與底層架構，點擊任一卡片即可直接跳轉。',
@@ -5930,7 +6236,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
         ['70–500ms', 'Jev 系統一決策延遲'],
         ['12 車款', 'PINNACLE 實車 BOM 稽核']
       ],
-      ovCardTitles: ['整車零件圖解','BOM 整車管理','相容性查詢演示','自行車零件資料庫','開源硬體方案庫','資料庫與 API 架構','Jev 決策模型','PINNACLE BOM'],
+      ovCardTitles: ['整車零件圖解','BOM 整車管理','相容性查詢演示','自行車零件資料庫','開源硬體方案庫','資料庫與 API 架構','Jev 決策模型'],
       ovPills: ['頁面 01 · 整車結構','頁面 02 · 整車 BOM','頁面 03 · 實作演示','頁面 04 · 零件標準','頁面 05 · 硬體方案','頁面 06 · 系統架構','頁面 07 · AI 決策','頁面 08 · 實車稽核'],
       ovJumps: ['前往整車圖解 →','前往 BOM 管理 →','前往查詢演示 →','前往自行車零件 →','前往開源硬體 →','前往資料庫架構 →','前往 Jev 模型 →','前往 PINNACLE →'],
       ovCardDescs: [
@@ -5951,10 +6257,9 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
         ['4. 自行車零件資料庫','規格與版本標準'],
         ['5. 開源硬體方案庫','提供參考模板'],
         ['6. 資料庫與 API','PostgreSQL + 後端'],
-        ['7. Jev 決策模型','快速判斷與分類'],
-        ['8. PINNACLE BOM','12 車款相容稽核']
+        ['7. Jev 決策模型','快速判斷與分類']
       ],
-      flowNote: '上方 8 張數據卡、8 張主線卡片與此流程條皆與頂部導覽列順序完全一致，點擊即可直接切換到對應頁面操作。',
+      flowNote: '上方 7 張數據卡、7 張主線卡片與此流程條皆與頂部導覽列順序完全一致，點擊即可直接切換到對應頁面操作。',
       secHeadings: {
         anatomy: ['整車零件圖解','先選擇車種，就會切換成該車種的專屬整車圖片與對應零件標示（每個編號旁均直接顯示中文名稱，點擊可查看相容規格）。'],
         oshw: ['開源硬體方案庫','能直接抄的方案 + 能直接買的核心板。'],
@@ -6010,7 +6315,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
       tabs: {
         overview:'Overview', anatomy:'Bike Anatomy', oshw:'Open Hardware',
         bike:'Bike Parts DB', frame:'Frame GEO Manager', schema:'DB & API Schema', jev:'Jev Model',
-        demo:'Compatibility Demo', bom:'BOM Manager', pinnacle:'PINNACLE BOM'
+        demo:'Compatibility Demo', bom:'BOM Manager'
       },
       ovTitle: 'Project Map',
       ovDesc: 'Eight pages ordered to match the top navigation bar: Bike Anatomy, BOM Manager, Compatibility Demo, Bike Parts DB, and underlying architecture.',
@@ -6021,10 +6326,9 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
         ['6,529 筆', 'bikegeo Frame Geometry'],
         ['50K+', 'OSHWHub Open Hardware Projects'],
         ['3-Layer DB', 'PostgreSQL + API Schema'],
-        ['70–500ms', 'Jev System-1 Decision Latency'],
-        ['12 Models', 'PINNACLE BOM Audit']
+        ['70–500ms', 'Jev System-1 Decision Latency']
       ],
-      ovCardTitles: ['Bike Anatomy','BOM Manager','Compatibility Demo','Bike Parts DB','Open Hardware','DB & API Schema','Jev Model','PINNACLE BOM'],
+      ovCardTitles: ['Bike Anatomy','BOM Manager','Compatibility Demo','Bike Parts DB','Open Hardware','DB & API Schema','Jev Model'],
       ovPills: ['Page 01 · Structure','Page 02 · BOM','Page 03 · Live Demo','Page 04 · Standards','Page 05 · Hardware','Page 06 · Architecture','Page 07 · AI Decision','Page 08 · Audit'],
       ovJumps: ['Open Anatomy →','Open BOM Manager →','Open Live Demo →','Open Bike Parts →','Open Hardware →','Open Schema →','Open Jev Model →','Open PINNACLE →'],
       ovCardDescs: [
@@ -6045,8 +6349,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
         ['4. Bike Parts DB','Specs & versioning'],
         ['5. Open Hardware','Reference templates'],
         ['6. DB & API Schema','PostgreSQL + Backend'],
-        ['7. Jev Model','Fast classification'],
-        ['8. PINNACLE BOM','12-model audit']
+        ['7. Jev Model','Fast classification']
       ],
       flowNote: 'All 8 headers, 8 pillar cards, and flow steps match the top navigation bar—click any item to jump directly.',
       secHeadings: {
