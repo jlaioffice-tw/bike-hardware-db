@@ -642,6 +642,26 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
 .bsc-audit-table th { color:#94a3b8; font-weight:600; }
 .bsc-audit-table tr.active-row { background:rgba(56,189,248,.12); }
 .bsc-audit-wrap { max-height:260px; overflow:auto; margin-top:10px; border:1px solid rgba(148,163,184,.16); border-radius:8px; }
+.oem-gov-bar { margin:8px 0 12px; padding:10px 13px; border-radius:10px; background:rgba(15,23,42,.72); border:1px solid rgba(56,189,248,.28); }
+.oem-gov-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; cursor:pointer; user-select:none; }
+.oem-gov-body { margin-top:10px; padding-top:10px; border-top:1px solid rgba(148,163,184,.18); display:grid; gap:8px; }
+.oem-gov-bar:not(.open) .oem-gov-body { display:none; }
+.oem-pill { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; font-size:11.5px; cursor:pointer; border:1px solid rgba(148,163,184,.28); background:rgba(30,41,59,.6); color:#cbd5e1; }
+.oem-pill.active { border-color:#38bdf8; background:rgba(56,189,248,.18); color:#7dd3fc; font-weight:600; }
+.oem-badge { display:inline-block; padding:1px 6px; border-radius:5px; font-size:10px; font-weight:600; margin-right:4px; margin-bottom:4px; }
+.oem-badge.ind { background:rgba(148,163,184,.18); color:#e2e8f0; border:1px solid rgba(148,163,184,.35); }
+.oem-badge.plt { background:rgba(56,189,248,.16); color:#7dd3fc; border:1px solid rgba(56,189,248,.38); }
+.oem-badge.prv { background:rgba(167,139,250,.18); color:#ddd6fe; border:1px solid rgba(167,139,250,.4); }
+.oem-badge.st-approved { background:rgba(16,185,129,.16); color:#6ee7b7; border:1px solid rgba(16,185,129,.38); }
+.oem-badge.st-review { background:rgba(245,158,11,.16); color:#fcd34d; border:1px solid rgba(245,158,11,.38); }
+.oem-badge.st-draft { background:rgba(100,116,139,.18); color:#cbd5e1; border:1px solid rgba(100,116,139,.35); }
+.oem-badge.st-archived { background:rgba(244,63,94,.14); color:#fda4af; border:1px solid rgba(244,63,94,.32); }
+.oem-roadmap-card { margin-top:18px; padding:14px 16px; border-radius:12px; border:1px solid rgba(56,189,248,.28); background:linear-gradient(135deg,rgba(15,23,42,.82),rgba(30,41,59,.68)); }
+.oem-roadmap-card:not(.open) .oem-rm-body { display:none; }
+.oem-rm-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:10px; }
+.oem-rm-box { padding:10px 12px; border-radius:9px; background:rgba(15,23,42,.62); border:1px solid rgba(148,163,184,.18); font-size:12.5px; color:#cbd5e1; line-height:1.55; }
+.oem-rm-box h4 { margin:0 0 6px; font-size:13px; color:#7dd3fc; }
+.oem-rm-box ul, .oem-rm-box ol { margin:0; padding-left:18px; }
 #bom-global-fx-wrap {
   margin:12px 0 10px;
   padding:12px 15px;
@@ -1310,6 +1330,24 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
     </div>
   </div>
 
+  <div class="oem-roadmap-card" id="oem-roadmap-card">
+    <div class="oem-gov-head" id="oem-rm-toggle" role="button" tabindex="0" aria-expanded="false">
+      <div>
+        <div style="font-size:14.5px;font-weight:700;color:#7dd3fc" id="oem-rm-title">OEM/ODM 平台定位與導入路線（HTML 原型規劃摘要）</div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:2px" id="oem-rm-sub">目前為本機 localStorage 流程驗證原型（不跨裝置同步）；年度規模目標 100+ 車款、支援三種 BOM 模式。</div>
+      </div>
+      <button type="button" class="bsc-collapse-btn" id="oem-rm-btn" aria-expanded="false">展開 ▼</button>
+    </div>
+    <div class="oem-rm-body" id="oem-rm-body">
+      <div class="oem-rm-grid">
+        <div class="oem-rm-box" id="oem-rm-box-modes"></div>
+        <div class="oem-rm-box" id="oem-rm-box-limits"></div>
+        <div class="oem-rm-box" id="oem-rm-box-phases"></div>
+        <div class="oem-rm-box" id="oem-rm-box-priorities"></div>
+      </div>
+    </div>
+  </div>
+
 </section>
 
 
@@ -1358,7 +1396,7 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
 
         <div style="margin-bottom:10px">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px">
-            <span style="font-size:12px;color:#cbd5e1;font-weight:600">批次車種清單（下拉選擇車種，右側可直接填入該車種需求註解）：</span>
+            <span style="font-size:12px;color:#cbd5e1;font-weight:600">批次車種清單（下拉選擇車種、填入目標單價 USD，右側可填入該車種需求註解）：</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <button type="button" id="bb-add-row" class="btn sec" style="font-size:11.5px;padding:3px 9px">＋ 新增一列</button>
               <button type="button" id="bb-load-all12" class="btn sec" style="font-size:11.5px;padding:3px 9px">帶入全部 12 車種</button>
@@ -1376,10 +1414,17 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
     </div>
 
     <div class="an-gen-bar" id="an-gen-bar">
-      <div class="an-gen-title">
-        <h4>⚡ 自動產生整車 BOM（連動 12 種車型圖解／輪徑／前齒盤／後飛輪速別／目標價）</h4>
-        <span class="muted" style="font-size:12px">切換上方條件會即時同步整車圖解與相容性註解；按下「自動產生 BOM」直接跳轉至「BOM 整車管理」</span>
+      <div id="an-gen-header-toggle" role="button" tabindex="0" aria-expanded="true" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;cursor:pointer;user-select:none">
+        <div class="an-gen-title" style="margin-bottom:0;flex:1;min-width:220px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <h4>⚡ 自動產生整車 BOM（連動 12 種車型圖解／輪徑／前齒盤／後飛輪速別／目標價）</h4>
+            <span id="an-gen-collapsed-summary" style="display:none;font-size:11.5px;color:#fcd34d;background:rgba(252,211,77,.1);border:1px solid rgba(252,211,77,.32);border-radius:999px;padding:2px 10px;font-weight:600"></span>
+          </div>
+          <span class="muted" style="font-size:12px">切換上方條件會即時同步整車圖解與相容性註解；按下「自動產生 BOM」直接跳轉至「BOM 整車管理」</span>
+        </div>
+        <button type="button" id="an-gen-collapse-btn" class="bsc-collapse-btn" style="font-size:12px;padding:5px 12px" aria-expanded="true">收合 ▲</button>
       </div>
+      <div id="an-gen-body" style="margin-top:12px">
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-bottom:12px">
         <div class="field" style="flex:1 1 300px;max-width:430px;display:flex;flex-direction:column;gap:6px">
           <label for="an-bike-select" id="an-lbl-bike">車種選擇（12 種）</label>
@@ -1421,6 +1466,7 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
         </div>
       </div>
       <div id="an-gen-cost-preview" style="margin-top:8px;padding:6px 10px;border-radius:7px;background:rgba(15,23,42,.58);border:1px solid rgba(252,211,77,.24);font-size:11.5px;color:#cbd5e1"></div>
+      </div>
     </div>
     <div class="an-stage">
       <div class="an-bike-banner" id="an-bike-banner"></div>
@@ -1668,8 +1714,68 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
       <button type="button" class="btn sec" id="bom-export-csv-btn">匯出目前 BOM 採購清單 (CSV)</button>
       <button type="button" class="btn" id="bom-export-html-btn" style="background:linear-gradient(90deg,#6366f1,#0ea5e9);border:none">輸出成專案頁 (HTML)</button>
       <button type="button" class="btn sec" id="parts-export-json-btn">匯出零件主表 (JSON)</button>
+      <button type="button" class="btn sec" id="oem-backup-export-btn" style="border-color:rgba(56,189,248,.42);color:#7dd3fc">全站備份 (JSON)</button>
+      <button type="button" class="btn sec" id="oem-backup-import-btn" style="border-color:rgba(16,185,129,.42);color:#6ee7b7">匯入備份 (JSON)</button>
+      <input type="file" id="oem-backup-import-file" accept=".json,application/json" style="display:none">
       <button type="button" class="btn" id="bom-clear-all-btn" style="background:rgba(220,38,38,.82);color:#fff;border:1px solid rgba(248,113,113,.6);font-weight:600">清空全部 BOM 卡片</button>
       <button type="button" class="btn sec" id="data-reset-btn" style="color:#fda4af;border-color:rgba(244,63,94,.4)">重設回預設資料</button>
+    </div>
+
+    <div class="oem-gov-bar" id="oem-gov-bar">
+      <div class="oem-gov-head" id="oem-gov-toggle" role="button" tabindex="0" aria-expanded="false">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:13px;font-weight:700;color:#7dd3fc" id="oem-gov-title">OEM/ODM 多模式 BOM・客戶／版本／ECN</span>
+          <span id="oem-gov-summary" style="font-size:11.5px;color:#94a3b8"></span>
+        </div>
+        <button type="button" class="bsc-collapse-btn" id="oem-gov-btn" aria-expanded="false">展開 ▼</button>
+      </div>
+      <div class="oem-gov-body" id="oem-gov-body">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+          <span style="font-size:11.5px;color:#94a3b8" id="oem-flt-lbl">模式篩選：</span>
+          <button type="button" class="oem-pill active" data-oem-mode="ALL" id="oem-pill-all">全部</button>
+          <button type="button" class="oem-pill" data-oem-mode="MODEL_INDEPENDENT" id="oem-pill-ind">獨立 (MODEL_INDEPENDENT)</button>
+          <button type="button" class="oem-pill" data-oem-mode="PLATFORM_BASE" id="oem-pill-plt">平台基礎 (PLATFORM_BASE)</button>
+          <button type="button" class="oem-pill" data-oem-mode="CUSTOMER_PRIVATE" id="oem-pill-prv">客戶專屬 (CUSTOMER_PRIVATE)</button>
+          <select id="oem-cust-filter" class="bom-input" style="max-width:170px;font-size:11.5px;padding:3px 7px;margin-left:auto"></select>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
+          <div style="flex:0 1 195px">
+            <label for="oem-cur-mode" style="display:block;font-size:11px;color:#94a3b8;margin-bottom:2px" id="oem-l-mode">目前車型 BOM 模式</label>
+            <select id="oem-cur-mode" class="bom-input" style="width:100%;font-size:12px;padding:4px 7px">
+              <option value="MODEL_INDEPENDENT">MODEL_INDEPENDENT</option>
+              <option value="PLATFORM_BASE">PLATFORM_BASE</option>
+              <option value="CUSTOMER_PRIVATE">CUSTOMER_PRIVATE</option>
+            </select>
+          </div>
+          <div style="flex:1 1 130px">
+            <label for="oem-cur-cust" style="display:block;font-size:11px;color:#94a3b8;margin-bottom:2px" id="oem-l-cust">客戶／品牌</label>
+            <input id="oem-cur-cust" type="text" class="bom-input" style="width:100%;font-size:12px;padding:4px 7px" placeholder="例：PINNACLE">
+          </div>
+          <div style="flex:1 1 130px">
+            <label for="oem-cur-plat" style="display:block;font-size:11px;color:#94a3b8;margin-bottom:2px" id="oem-l-plat">平台／專案</label>
+            <input id="oem-cur-plat" type="text" class="bom-input" style="width:100%;font-size:12px;padding:4px 7px" placeholder="例：Arkose / MY27">
+          </div>
+          <div style="flex:0 0 84px">
+            <label for="oem-cur-ver" style="display:block;font-size:11px;color:#94a3b8;margin-bottom:2px" id="oem-l-ver">版本</label>
+            <input id="oem-cur-ver" type="text" class="bom-input" style="width:100%;font-size:12px;padding:4px 7px" placeholder="v1.0">
+          </div>
+          <div style="flex:0 1 118px">
+            <label for="oem-cur-status" style="display:block;font-size:11px;color:#94a3b8;margin-bottom:2px" id="oem-l-status">核准狀態</label>
+            <select id="oem-cur-status" class="bom-input" style="width:100%;font-size:12px;padding:4px 7px">
+              <option value="draft">草稿 Draft</option>
+              <option value="review">待核准 Review</option>
+              <option value="approved">已核准 Approved</option>
+              <option value="archived">已封存 Archived</option>
+            </select>
+          </div>
+          <div style="flex:1 1 180px">
+            <label for="oem-cur-ecn" style="display:block;font-size:11px;color:#94a3b8;margin-bottom:2px" id="oem-l-ecn">ECN 變更說明</label>
+            <input id="oem-cur-ecn" type="text" class="bom-input" style="width:100%;font-size:12px;padding:4px 7px" placeholder="輸入本次工程變更原因…">
+          </div>
+          <button type="button" class="btn" id="oem-save-meta-btn" style="font-size:12px;padding:5px 11px">儲存標籤／ECN</button>
+        </div>
+        <div id="oem-ecn-history" style="font-size:11px;color:#94a3b8;line-height:1.45"></div>
+      </div>
     </div>
 
     <div class="bom-models" id="bom-model-cards"></div>
@@ -6005,7 +6111,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const prefMsg = prefs.labels.length ? ('｜優先：'+[...new Set(prefs.labels)].join('、')) : '';
     showToast('已自動產生 '+newId+'（'+picked.length+' 筆零件'+prefMsg+'｜零件 USD $'+estTotal.toFixed(2)+' + '+_cs.supplierNameZh+' 成本 USD $'+(_cs.ohUsd+_intUsd+_warUsd).toFixed(2)+' = 總價 USD $'+_allInUsd.toFixed(2)+'｜目標零件 $'+fmtN(budget)+'，差異 '+pctStr+'）');
   }
-  window.__buildSmartBomForBatch = function(bikeSpec, noteText, fxOverride){
+  window.__buildSmartBomForBatch = function(bikeSpec, noteText, fxOverride, budgetOverride){
     const rawNote = String(noteText || '').trim();
     const prefs = parseGenNotes(rawNote);
     const bType = String((bikeSpec && bikeSpec.presetKey) || 'road').toLowerCase();
@@ -6016,7 +6122,8 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const rearSpeed = prefs.parsedSpeed || (bType === 'bmx' ? 1 : (bType === 'kids' ? 7 : (bType === 'city' ? 8 : (bType === 'folding' ? 9 : 10))));
     const frontRings = prefs.parsedFrontRings || ((bType === 'road' || bType === 'gravel' || bType === 'hybrid') && !prefs.series.some(s=>s.key==='essa'||s.key==='cues') ? 2 : 1);
     const isMulti = frontRings >= 2;
-    const budgetUsd = prefs.parsedBudgetUsd || (bikeSpec && Number(bikeSpec.targetUsd)) || 500;
+    const _explicitBdg = (budgetOverride !== undefined && budgetOverride !== null && Number(budgetOverride) > 0) ? Number(budgetOverride) : 0;
+    const budgetUsd = _explicitBdg || prefs.parsedBudgetUsd || (bikeSpec && Number(bikeSpec.targetUsd)) || 500;
     const _fxLive = fxOverride || (typeof bscGetLiveFx === 'function' ? bscGetLiveFx() : { NTD:30, JPY:140, RMB:8.1, EUR:0.7524, USD:1 });
     const _toUsd = (p) => (p && Number(p.cost) > 0) ? bscToUsd(p.cost, p.cur || p.curr || 'NTD', _fxLive) : 0;
     const wantsDisc = prefs.parsedBrakeMode === 'disc' || (prefs.parsedBrakeMode !== 'rim' && ((!isCityKidsFold && budgetUsd >= 180) || (isCityKidsFold && budgetUsd >= 250)));
@@ -8132,11 +8239,12 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
     if(anH4) anH4.textContent = en
       ? '⚡ Auto-Generate Bike BOM (12 Bike Types / Wheel / Chainring / Speed / Target Price)'
       : '⚡ 自動產生整車 BOM（連動 12 種車型圖解／輪徑／前齒盤／後飛輪速別／目標價）';
-    const anHintTop = document.querySelector('#an-gen-bar .an-gen-title span');
+    const anHintTop = document.querySelector('#an-gen-bar .an-gen-title > span.muted');
     if(anHintTop) anHintTop.textContent = en
       ? 'Selecting options updates the diagram & compatibility hint; click Auto-Generate to jump to BOM Manager.'
       : '切換上方條件會即時同步整車圖解與相容性註解；按下「自動產生 BOM」直接跳轉至「BOM 整車管理」。';
     setText('label[for="an-gen-budget"]', en ? 'Target Price (USD)' : '目標單價 (USD)');
+    if(typeof window.__updateAnGenCollapseLang === 'function') window.__updateAnGenCollapseLang();
     setText('label[for="an-gen-name"]', en ? 'Project Name (Optional)' : '專案名稱（選填）');
     setAttr('#an-gen-name', 'placeholder', en ? 'Auto-named if blank' : '留空自動命名');
     setText('label[for="an-gen-notes"]', en ? 'Build Notes / Priorities (Brand or Material)' : '專案重點／優先條件註解（選填）');
@@ -8873,7 +8981,7 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
     const lc = document.getElementById('bb-logo-clear');
     if(lc) lc.textContent = en ? 'Remove' : '移除';
     const rowLbl = box.querySelector('#bb-body span[style*="font-weight:600"]');
-    if(rowLbl) rowLbl.textContent = en ? 'Bike Selection (dropdown + custom notes per bike):' : '批次車種清單（下拉選擇車種，右側可直接填入該車種需求註解）：';
+    if(rowLbl) rowLbl.textContent = en ? 'Bike Selection (dropdown + target price USD + custom notes per bike):' : '批次車種清單（下拉選擇車種、填入目標單價 USD，右側可填入該車種需求註解）：';
     const bAdd = document.getElementById('bb-add-row');
     const bAll = document.getElementById('bb-load-all12');
     const bClr = document.getElementById('bb-clear-rows');
@@ -9021,7 +9129,7 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
       let _activeItems = (Array.isArray(ent.items) && ent.items.length) ? ent.items : null;
       let _parsedLabels = Array.isArray(ent.parsedLabels) ? ent.parsedLabels : [];
       if(!_activeItems && typeof window.__buildSmartBomForBatch === 'function'){
-        const _built = window.__buildSmartBomForBatch(b, ent.note || '', cs.fx);
+        const _built = window.__buildSmartBomForBatch(b, ent.note || '', cs.fx, ent.targetUsd);
         _activeItems = _built.items;
         _parsedLabels = _built.parsedLabels || [];
       }
@@ -9080,8 +9188,9 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
       const sumText = en
         ? ('All-in USD $' + allInUsd.toFixed(2) + ' (Parts $' + pricedSum.toFixed(2) + (unpricedCnt ? (' +' + unpricedCnt + ' TBD') : '') + ')')
         : ('含成本總價 USD $' + allInUsd.toFixed(2) + '（零件 $' + pricedSum.toFixed(2) + (unpricedCnt ? ('，另 ' + unpricedCnt + ' 項待補價') : '') + '）');
+      const _tgtBadge = (ent.targetUsd && Number(ent.targetUsd) > 0) ? ('<span style="padding:1px 7px;border-radius:999px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.38);color:#7dd3fc;font-weight:600">' + (en ? 'Target $' : '目標 USD $') + Number(ent.targetUsd).toLocaleString() + '</span>') : '';
       const costStrip = '<div style="margin-bottom:10px;padding:8px 12px;border-radius:8px;background:rgba(252,211,77,.09);border:1px solid rgba(252,211,77,.32);color:#fef08a;font-size:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">'
-        + '<b>' + esc(supName) + '</b>'
+        + '<b>' + esc(supName) + '</b>' + _tgtBadge
         + '<span>' + (en ? 'Parts: ' : '零件小計：') + '$' + pricedSum.toFixed(2) + '</span>'
         + '<span>' + (en ? 'Overhead: ' : '費用 Overhead：') + '$' + cs.ohUsd.toFixed(2) + ' <span style="color:#94a3b8">(NT$' + Math.round(cs.ohNtd).toLocaleString() + ')</span></span>'
         + '<span>' + (en ? ('Int ' + cs.intPct.toFixed(1) + '%: ') : ('利率 ' + cs.intPct.toFixed(1) + '%：')) + '$' + intUsd.toFixed(2) + '</span>'
@@ -9203,16 +9312,34 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
         const label = (en ? b.nameEn.split(' (')[0] : b.nameZh.replace(/標準配置$/, '')) + ' (' + b.geoDwgNo + ')';
         return '<option value="' + esc(b.id) + '"' + (b.id === row.id ? ' selected' : '') + '>' + ic + ' ' + esc(label) + '</option>';
       }).join('');
+      const rowBdg = (row.targetUsd !== undefined && row.targetUsd !== null && row.targetUsd !== '' && Number(row.targetUsd) > 0) ? Number(row.targetUsd) : (Number(bSel.targetUsd) || 500);
       return '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.1)">'
         + '<span style="font-size:11.5px;color:#64748b;min-width:22px;text-align:right">' + (idx + 1) + '.</span>'
-        + '<select data-bb-sel="' + idx + '" style="flex:0 1 250px;padding:6px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:rgba(30,41,59,.9);color:#f8fafc;font-size:12.5px">' + opts + '</select>'
-        + '<input data-bb-note="' + idx + '" type="text" value="' + esc(row.note || '') + '" placeholder="' + (en ? ('Notes (default: ' + esc(bSel.group) + ')') : ('需求註解（預設：' + esc(bSel.group) + '）')) + '" style="flex:1 1 220px;padding:6px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:rgba(15,23,42,.82);color:#fef08a;font-size:12.5px">'
+        + '<select data-bb-sel="' + idx + '" style="flex:0 1 240px;padding:6px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:rgba(30,41,59,.9);color:#f8fafc;font-size:12.5px">' + opts + '</select>'
+        + '<label style="display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;background:rgba(15,23,42,.82);border:1px solid rgba(252,211,77,.38);border-radius:6px;padding:3px 7px;font-size:11.5px;color:#fde68a;font-weight:600" title="' + (en ? 'Target Price (USD)' : '目標單價（美金 USD）') + '">'
+          + '<span>' + (en ? 'Target $' : '目標 USD $') + '</span>'
+          + '<input data-bb-budget="' + idx + '" type="number" min="50" step="25" value="' + esc(rowBdg) + '" aria-label="' + (en ? 'Target Price (USD)' : '目標單價（美金）') + '" style="width:74px;padding:3px 5px;border-radius:4px;border:1px solid rgba(255,255,255,.15);background:rgba(30,41,59,.9);color:#fef08a;font-size:12.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums">'
+        + '</label>'
+        + '<input data-bb-note="' + idx + '" type="text" value="' + esc(row.note || '') + '" placeholder="' + (en ? ('Notes (default: ' + esc(bSel.group) + ')') : ('需求註解（預設：' + esc(bSel.group) + '）')) + '" style="flex:1 1 200px;padding:6px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:rgba(15,23,42,.82);color:#fef08a;font-size:12.5px">'
         + '<button type="button" data-bb-rm="' + idx + '" style="padding:4px 8px;border-radius:6px;border:1px solid rgba(248,113,113,.35);background:rgba(239,68,68,.12);color:#fca5a5;font-size:11.5px;cursor:pointer">' + (en ? 'Remove' : '移除') + '</button>'
         + '</div>';
     }).join('');
 
     box.querySelectorAll('[data-bb-sel]').forEach(el => {
-      el.addEventListener('change', () => { bbRows[Number(el.getAttribute('data-bb-sel'))].id = el.value; renderRows(); });
+      el.addEventListener('change', () => {
+        const i = Number(el.getAttribute('data-bb-sel'));
+        bbRows[i].id = el.value;
+        const nb = window.FLEET_12_DATA.find(x => x.id === el.value);
+        if(nb && nb.targetUsd) bbRows[i].targetUsd = Number(nb.targetUsd);
+        renderRows();
+      });
+    });
+    box.querySelectorAll('[data-bb-budget]').forEach(el => {
+      el.addEventListener('input', () => {
+        const i = Number(el.getAttribute('data-bb-budget'));
+        const v = parseFloat(el.value);
+        bbRows[i].targetUsd = (isFinite(v) && v > 0) ? v : '';
+      });
     });
     box.querySelectorAll('[data-bb-note]').forEach(el => {
       el.addEventListener('input', () => { bbRows[Number(el.getAttribute('data-bb-note'))].note = el.value; });
@@ -9296,17 +9423,17 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
       });
     }
 
-    bbRows = window.FLEET_12_DATA.slice(0, 3).map(b => ({ id: b.id, note: '' }));
+    bbRows = window.FLEET_12_DATA.slice(0, 3).map(b => ({ id: b.id, targetUsd: Number(b.targetUsd) || 500, note: '' }));
     applyBatchBoxLang();
 
     document.getElementById('bb-add-row')?.addEventListener('click', () => {
       const used = new Set(bbRows.map(r => r.id));
       const next = window.FLEET_12_DATA.find(b => !used.has(b.id)) || window.FLEET_12_DATA[0];
-      bbRows.push({ id: next.id, note: '' });
+      bbRows.push({ id: next.id, targetUsd: Number(next.targetUsd) || 500, note: '' });
       renderRows();
     });
     document.getElementById('bb-load-all12')?.addEventListener('click', () => {
-      bbRows = window.FLEET_12_DATA.map(b => ({ id: b.id, note: '' }));
+      bbRows = window.FLEET_12_DATA.map(b => ({ id: b.id, targetUsd: Number(b.targetUsd) || 500, note: '' }));
       renderRows();
     });
     document.getElementById('bb-clear-rows')?.addEventListener('click', () => {
@@ -9336,10 +9463,11 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
         entries: bbRows.map(r => {
           const bSpec = (window.FLEET_12_DATA || []).find(x => x.id === r.id);
           const noteTxt = (r.note || '').trim();
+          const tgtUsd = (r.targetUsd !== undefined && r.targetUsd !== null && Number(r.targetUsd) > 0) ? Number(r.targetUsd) : ((bSpec && Number(bSpec.targetUsd)) || 500);
           const built = (bSpec && typeof window.__buildSmartBomForBatch === 'function')
-            ? window.__buildSmartBomForBatch(bSpec, noteTxt, costStruct.fx)
+            ? window.__buildSmartBomForBatch(bSpec, noteTxt, costStruct.fx, tgtUsd)
             : { items: bSpec ? bSpec.items : [], parsedLabels: [] };
-          return { id: r.id, note: noteTxt, items: built.items, parsedLabels: built.parsedLabels };
+          return { id: r.id, targetUsd: tgtUsd, note: noteTxt, items: built.items, parsedLabels: built.parsedLabels };
         })
       };
       savedPages.push(page);
@@ -9360,6 +9488,426 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBatchBox);
   else initBatchBox();
+})();
+</script>
+<script>
+(function(){
+  const BACKUP_KEYS = [
+    'bike_db_parts_v13',
+    'bike_db_boms_v5',
+    'bike_db_global_fx_v1',
+    'bike_db_bsc_collapsed_v1',
+    'bike_db_active_supplier_v1',
+    'bike_db_custom_suppliers_v1',
+    'bike_db_frames_v1',
+    'bike_db_tubes_v1',
+    'bike_db_batch_pages_v1',
+    'bike_db_bb_collapsed_v1',
+    'bike_db_lang_v1'
+  ];
+  let fltMode = 'ALL';
+  let fltCust = 'ALL';
+  const isEn = () => (window.__isEn ? window.__isEn() : (localStorage.getItem('bike_db_lang_v1') === 'en'));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function inferMeta(b){
+    const id = String(b.id || '');
+    const name = String(b.name || '');
+    if(!b.bomMode){
+      if(id.startsWith('PN-') || id.startsWith('MF-') || /^MY\d/i.test(id)){
+        b.bomMode = 'CUSTOMER_PRIVATE';
+      } else if(id === 'ESSA-CITY-1X8'){
+        b.bomMode = 'PLATFORM_BASE';
+      } else {
+        b.bomMode = 'MODEL_INDEPENDENT';
+      }
+    }
+    if(b.customer === undefined){
+      if(id.startsWith('PN-')) b.customer = 'PINNACLE';
+      else if(id.startsWith('MF-')) b.customer = 'MUDDY FOX';
+      else {
+        const m = name.match(/^([^·\s（(]+)\s*·/);
+        b.customer = m ? m[1] : '';
+      }
+    }
+    if(b.platform === undefined){
+      b.platform = (b.bomMode === 'PLATFORM_BASE') ? 'ESSA 1×8s Platform' : '';
+    }
+    if(!b.bomVersion) b.bomVersion = 'v1.0';
+    if(!b.approvalStatus) b.approvalStatus = (id.startsWith('PN-') || id.startsWith('MF-')) ? 'approved' : 'draft';
+    if(!Array.isArray(b.ecnLog)) b.ecnLog = [];
+    return b;
+  }
+
+  function loadBomsList(){
+    try {
+      const arr = JSON.parse(localStorage.getItem('bike_db_boms_v5') || 'null');
+      if(Array.isArray(arr) && arr.length) return arr;
+    } catch(e){}
+    return [];
+  }
+  function saveBomsList(arr){
+    try { localStorage.setItem('bike_db_boms_v5', JSON.stringify(arr)); } catch(e){}
+  }
+
+  function modeBadgeInfo(m, en){
+    if(m === 'PLATFORM_BASE') return { cls:'plt', txt: en ? 'PLATFORM' : '平台基礎' };
+    if(m === 'CUSTOMER_PRIVATE') return { cls:'prv', txt: en ? 'PRIVATE' : '客戶專屬' };
+    return { cls:'ind', txt: en ? 'INDEP.' : '獨立車款' };
+  }
+  function statusBadgeInfo(st, en){
+    if(st === 'approved') return { cls:'st-approved', txt: en ? 'Approved' : '已核准' };
+    if(st === 'review') return { cls:'st-review', txt: en ? 'Review' : '待核准' };
+    if(st === 'archived') return { cls:'st-archived', txt: en ? 'Archived' : '已封存' };
+    return { cls:'st-draft', txt: en ? 'Draft' : '草稿' };
+  }
+
+  function renderRoadmapI18n(){
+    const en = isEn();
+    const t = document.getElementById('oem-rm-title');
+    const sub = document.getElementById('oem-rm-sub');
+    const btn = document.getElementById('oem-rm-btn');
+    const card = document.getElementById('oem-roadmap-card');
+    if(t) t.textContent = en ? 'OEM/ODM Platform Positioning & Rollout Roadmap (Prototype Summary)' : 'OEM/ODM 平台定位與導入路線（HTML 原型規劃摘要）';
+    if(sub) sub.textContent = en ? 'Local browser localStorage prototype (no cross-device sync); target scale 100+ models/yr with 3 BOM modes.' : '目前為本機 localStorage 流程驗證原型（不跨裝置同步）；年度規模目標 100+ 車款、支援三種 BOM 模式。';
+    if(btn && card) btn.textContent = card.classList.contains('open') ? (en ? 'Collapse ▲' : '收合 ▲') : (en ? 'Expand ▼' : '展開 ▼');
+
+    const b1 = document.getElementById('oem-rm-box-modes');
+    const b2 = document.getElementById('oem-rm-box-limits');
+    const b3 = document.getElementById('oem-rm-box-phases');
+    const b4 = document.getElementById('oem-rm-box-priorities');
+    if(b1) b1.innerHTML = en
+      ? '<h4>3 Required BOM Modes</h4><ul><li><b>MODEL_INDEPENDENT</b>: Standalone single-model maintenance.</li><li><b>PLATFORM_BASE</b>: Shared base inherited/adjusted by derivatives.</li><li><b>CUSTOMER_PRIVATE</b>: Client, brand or project-specific private versions.</li></ul>'
+      : '<h4>三種必備 BOM 模式</h4><ul><li><b>MODEL_INDEPENDENT</b>：單一車款獨立維護。</li><li><b>PLATFORM_BASE</b>：平台共用，衍生車款沿用或調整。</li><li><b>CUSTOMER_PRIVATE</b>：依客戶、品牌或專案維護專屬版本。</li></ul>';
+    if(b2) b2.innerHTML = en
+      ? '<h4>Current Prototype Scope & Limits</h4><ul><li>Stored in browser <code>localStorage</code> (no multi-device sync).</li><li>Use <b>Full Backup / Import (JSON)</b> in BOM Manager to move data.</li><li>Production target: Frontend + API + PostgreSQL + RLS &amp; ECN audit trail.</li></ul>'
+      : '<h4>目前 HTML 原型定位與限制</h4><ul><li>資料存於本機 <code>localStorage</code>，不同電腦／瀏覽器不會同步。</li><li>已於 BOM 管理頁補上<b>全站備份／匯入 (JSON)</b>。</li><li>正式版建議：前端＋後端 API＋PostgreSQL＋權限隔離 (RLS) 與 ECN。</li></ul>';
+    if(b3) b3.innerHTML = en
+      ? '<h4>Rollout Roadmap (est. 18–28 wks)</h4><ol><li>Data inventory &amp; audit</li><li>Core master data &amp; 3 BOM modes</li><li>Costing, FX &amp; quotation versions</li><li>Purchasing &amp; inventory ERP flow</li><li>RBAC, RLS, approvals &amp; ECN</li><li>Pilot (~30 models) → 100+ models</li></ol>'
+      : '<h4>建議導入路線（初估 18–28 週）</h4><ol><li>需求與資料盤點</li><li>核心主檔與三種 BOM</li><li>成本、匯率與客戶報價版本</li><li>正式採購、收貨與庫存追蹤</li><li>多人權限、核准與 ECN</li><li>約 30 款 Pilot → 擴大至 100+ 款</li></ol>';
+    if(b4) b4.innerHTML = en
+      ? '<h4>Near-Term Priorities</h4><ul><li>Audit fields, part-number rules &amp; duplicates.</li><li>Define inheritance, override &amp; approval rules.</li><li>Confirm cost items, FX, margin &amp; quote validity.</li><li>Confirm PO, receiving, returns &amp; stock count flow.</li><li>Define roles, customer isolation &amp; 30 pilot models.</li></ul>'
+      : '<h4>近期優先事項</h4><ul><li>盤點現有資料欄位、料號規則及重複資料。</li><li>定義三種 BOM 沿用、覆寫、版本及核准規則。</li><li>確認成本項目、幣別匯率、毛利及報價有效期。</li><li>確認採購、收貨、入庫、退貨及盤點流程。</li><li>定義角色權限與客戶隔離，選定約 30 款 Pilot。</li></ul>';
+  }
+
+  function renderGovI18n(){
+    const en = isEn();
+    const set = (id, zh, enT) => { const e = document.getElementById(id); if(e) e.textContent = en ? enT : zh; };
+    set('oem-gov-title', 'OEM/ODM 多模式 BOM・客戶／版本／ECN', 'OEM/ODM Multi-Mode BOM · Customer / Version / ECN');
+    set('oem-flt-lbl', '模式篩選：', 'Filter Mode:');
+    set('oem-pill-all', '全部', 'All');
+    set('oem-pill-ind', '獨立 (MODEL_INDEPENDENT)', 'Independent (MODEL_INDEPENDENT)');
+    set('oem-pill-plt', '平台基礎 (PLATFORM_BASE)', 'Platform Base (PLATFORM_BASE)');
+    set('oem-pill-prv', '客戶專屬 (CUSTOMER_PRIVATE)', 'Customer Private (CUSTOMER_PRIVATE)');
+    set('oem-l-mode', '目前車型 BOM 模式', 'Active Model BOM Mode');
+    set('oem-l-cust', '客戶／品牌', 'Customer / Brand');
+    set('oem-l-plat', '平台／專案', 'Platform / Project');
+    set('oem-l-ver', '版本', 'Version');
+    set('oem-l-status', '核准狀態', 'Approval Status');
+    set('oem-l-ecn', 'ECN 變更說明', 'ECN Change Note');
+    set('oem-save-meta-btn', '儲存標籤／ECN', 'Save Tags / ECN');
+    set('oem-backup-export-btn', '全站備份 (JSON)', 'Full Backup (JSON)');
+    set('oem-backup-import-btn', '匯入備份 (JSON)', 'Import Backup (JSON)');
+    const bar = document.getElementById('oem-gov-bar');
+    const btn = document.getElementById('oem-gov-btn');
+    if(bar && btn) btn.textContent = bar.classList.contains('open') ? (en ? 'Collapse ▲' : '收合 ▲') : (en ? 'Expand ▼' : '展開 ▼');
+    const stSel = document.getElementById('oem-cur-status');
+    if(stSel){
+      const opts = en
+        ? [['draft','Draft'],['review','In Review'],['approved','Approved'],['archived','Archived']]
+        : [['draft','草稿 Draft'],['review','待核准 Review'],['approved','已核准 Approved'],['archived','已封存 Archived']];
+      const curV = stSel.value;
+      stSel.innerHTML = opts.map(([v,t]) => '<option value="'+v+'">'+t+'</option>').join('');
+      stSel.value = curV || 'draft';
+    }
+  }
+
+  function decorateAndFilterCards(){
+    const cardsEl = document.getElementById('bom-model-cards');
+    if(!cardsEl) return;
+    const en = isEn();
+    const list = loadBomsList();
+    const byId = new Map(list.map(b => [b.id, inferMeta(b)]));
+    const customers = new Set();
+    let activeId = '';
+
+    const cards = [...cardsEl.querySelectorAll('.bom-model-card[data-bom-id]')];
+    let counts = { ALL:0, MODEL_INDEPENDENT:0, PLATFORM_BASE:0, CUSTOMER_PRIVATE:0 };
+    cards.forEach(card => {
+      const id = card.getAttribute('data-bom-id');
+      const b = byId.get(id) || inferMeta({ id, name: card.querySelector('.bom-model-name')?.textContent || '' });
+      counts.ALL++;
+      counts[b.bomMode] = (counts[b.bomMode] || 0) + 1;
+      if(b.customer) customers.add(b.customer);
+      if(card.classList.contains('active')) activeId = id;
+
+      let wrap = card.querySelector('.oem-badge-row');
+      if(!wrap){
+        wrap = document.createElement('div');
+        wrap.className = 'oem-badge-row';
+        wrap.style.marginTop = '4px';
+        const nm = card.querySelector('.bom-model-name');
+        if(nm && nm.parentNode) nm.parentNode.insertBefore(wrap, nm);
+        else card.prepend(wrap);
+      }
+      const mInfo = modeBadgeInfo(b.bomMode, en);
+      const sInfo = statusBadgeInfo(b.approvalStatus, en);
+      wrap.innerHTML =
+        '<span class="oem-badge '+mInfo.cls+'">'+mInfo.txt+'</span>'+
+        '<span class="oem-badge '+sInfo.cls+'">'+sInfo.txt+'</span>'+
+        (b.bomVersion ? '<span class="oem-badge ind">'+esc(b.bomVersion)+'</span>' : '')+
+        (b.customer ? '<span class="oem-badge prv">'+esc(b.customer)+'</span>' : '');
+
+      const matchMode = (fltMode === 'ALL' || b.bomMode === fltMode);
+      const matchCust = (fltCust === 'ALL' || (b.customer || '') === fltCust);
+      card.style.display = (matchMode && matchCust) ? '' : 'none';
+    });
+
+    const sumEl = document.getElementById('oem-gov-summary');
+    if(sumEl){
+      sumEl.textContent = en
+        ? ('(' + counts.ALL + ' visible: ' + counts.MODEL_INDEPENDENT + ' Indep. · ' + counts.PLATFORM_BASE + ' Platform · ' + counts.CUSTOMER_PRIVATE + ' Private)')
+        : ('（目前 ' + counts.ALL + ' 款：獨立 ' + counts.MODEL_INDEPENDENT + ' · 平台 ' + counts.PLATFORM_BASE + ' · 客戶專屬 ' + counts.CUSTOMER_PRIVATE + '）');
+    }
+
+    const custSel = document.getElementById('oem-cust-filter');
+    if(custSel){
+      const prev = custSel.value || fltCust || 'ALL';
+      custSel.innerHTML = '<option value="ALL">'+(en?'All Customers / Brands':'全部客戶／品牌')+'</option>' +
+        [...customers].sort().map(c => '<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+      custSel.value = ([...customers].includes(prev) || prev === 'ALL') ? prev : 'ALL';
+    }
+
+    if(activeId && byId.has(activeId)){
+      const ab = byId.get(activeId);
+      const g = id => document.getElementById(id);
+      if(g('oem-cur-mode')) g('oem-cur-mode').value = ab.bomMode;
+      if(g('oem-cur-cust')) g('oem-cur-cust').value = ab.customer || '';
+      if(g('oem-cur-plat')) g('oem-cur-plat').value = ab.platform || '';
+      if(g('oem-cur-ver')) g('oem-cur-ver').value = ab.bomVersion || 'v1.0';
+      if(g('oem-cur-status')) g('oem-cur-status').value = ab.approvalStatus || 'draft';
+      const hist = g('oem-ecn-history');
+      if(hist){
+        if(ab.ecnLog && ab.ecnLog.length){
+          const latest = ab.ecnLog.slice(-3).reverse().map(e => '['+esc(e.ts)+' · '+esc(e.ver)+'] '+esc(e.note)).join(' ｜ ');
+          hist.innerHTML = (en ? '<b>Recent ECN:</b> ' : '<b>最近 ECN 紀錄：</b>') + latest;
+        } else {
+          hist.textContent = en ? 'No ECN entries yet for this model.' : '此車型尚無 ECN 工程變更紀錄。';
+        }
+      }
+      const btn = g('oem-save-meta-btn');
+      if(btn) btn.dataset.targetBom = activeId;
+    }
+  }
+
+  function exportFullBackup(){
+    const payload = {
+      schema: 'bike_oem_odm_backup_v1',
+      exportedAt: new Date().toISOString(),
+      data: {}
+    };
+    BACKUP_KEYS.forEach(k => {
+      const v = localStorage.getItem(k);
+      if(v !== null) payload.data[k] = v;
+    });
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    const d = new Date().toISOString().slice(0,10);
+    a.download = 'bike_oem_odm_backup_' + d + '.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function importFullBackup(file){
+    if(!file) return;
+    const en = isEn();
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const obj = JSON.parse(String(r.result || '{}'));
+        const data = obj && typeof obj.data === 'object' ? obj.data : null;
+        if(!data || !Object.keys(data).length){
+          alert(en ? 'Invalid backup JSON file.' : '備份 JSON 格式無效或無資料。');
+          return;
+        }
+        const ok = confirm(en
+          ? ('Restore ' + Object.keys(data).length + ' local data sets and reload page?')
+          : ('確定還原 ' + Object.keys(data).length + ' 組本機資料並重新整理頁面？'));
+        if(!ok) return;
+        Object.entries(data).forEach(([k, v]) => {
+          if(BACKUP_KEYS.includes(k) && typeof v === 'string') localStorage.setItem(k, v);
+        });
+        location.reload();
+      } catch(err){
+        alert(en ? 'Failed to parse backup file.' : '讀取備份檔失敗：' + err.message);
+      }
+    };
+    r.readAsText(file, 'utf-8');
+  }
+
+  function init(){
+    renderRoadmapI18n();
+    renderGovI18n();
+    decorateAndFilterCards();
+
+    const rmCard = document.getElementById('oem-roadmap-card');
+    const rmToggle = document.getElementById('oem-rm-toggle');
+    const rmBtn = document.getElementById('oem-rm-btn');
+    const toggleRm = () => {
+      if(!rmCard) return;
+      const open = rmCard.classList.toggle('open');
+      if(rmToggle) rmToggle.setAttribute('aria-expanded', String(open));
+      if(rmBtn){
+        rmBtn.setAttribute('aria-expanded', String(open));
+        rmBtn.textContent = open ? (isEn() ? 'Collapse ▲' : '收合 ▲') : (isEn() ? 'Expand ▼' : '展開 ▼');
+      }
+    };
+    if(rmToggle) rmToggle.addEventListener('click', toggleRm);
+    if(rmBtn) rmBtn.addEventListener('click', e => { e.stopPropagation(); toggleRm(); });
+
+    const govBar = document.getElementById('oem-gov-bar');
+    const govToggle = document.getElementById('oem-gov-toggle');
+    const govBtn = document.getElementById('oem-gov-btn');
+    const toggleGov = () => {
+      if(!govBar) return;
+      const open = govBar.classList.toggle('open');
+      if(govToggle) govToggle.setAttribute('aria-expanded', String(open));
+      if(govBtn){
+        govBtn.setAttribute('aria-expanded', String(open));
+        govBtn.textContent = open ? (isEn() ? 'Collapse ▲' : '收合 ▲') : (isEn() ? 'Expand ▼' : '展開 ▼');
+      }
+    };
+    if(govToggle) govToggle.addEventListener('click', toggleGov);
+    if(govBtn) govBtn.addEventListener('click', e => { e.stopPropagation(); toggleGov(); });
+
+    document.querySelectorAll('[data-oem-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fltMode = btn.getAttribute('data-oem-mode') || 'ALL';
+        document.querySelectorAll('[data-oem-mode]').forEach(x => x.classList.toggle('active', x === btn));
+        decorateAndFilterCards();
+      });
+    });
+    document.getElementById('oem-cust-filter')?.addEventListener('change', e => {
+      fltCust = e.target.value || 'ALL';
+      decorateAndFilterCards();
+    });
+
+    document.getElementById('oem-save-meta-btn')?.addEventListener('click', e => {
+      const targetId = e.currentTarget.dataset.targetBom;
+      if(!targetId) return;
+      const arr = loadBomsList();
+      const idx = arr.findIndex(b => b.id === targetId);
+      if(idx < 0) return;
+      const b = inferMeta(arr[idx]);
+      b.bomMode = document.getElementById('oem-cur-mode')?.value || 'MODEL_INDEPENDENT';
+      b.customer = (document.getElementById('oem-cur-cust')?.value || '').trim();
+      b.platform = (document.getElementById('oem-cur-plat')?.value || '').trim();
+      b.bomVersion = (document.getElementById('oem-cur-ver')?.value || 'v1.0').trim() || 'v1.0';
+      b.approvalStatus = document.getElementById('oem-cur-status')?.value || 'draft';
+      const ecnEl = document.getElementById('oem-cur-ecn');
+      const ecnNote = (ecnEl?.value || '').trim();
+      if(ecnNote){
+        b.ecnLog.push({ ts: new Date().toISOString().slice(0,16).replace('T',' '), ver: b.bomVersion, note: ecnNote });
+        if(ecnEl) ecnEl.value = '';
+      }
+      arr[idx] = b;
+      saveBomsList(arr);
+      decorateAndFilterCards();
+      if(typeof showToast === 'function'){
+        showToast(isEn() ? ('Saved OEM/ODM tags for ' + targetId) : ('已儲存 ' + targetId + ' 的 BOM 模式／版本／ECN 標籤'));
+      }
+    });
+
+    document.getElementById('oem-backup-export-btn')?.addEventListener('click', exportFullBackup);
+    const impBtn = document.getElementById('oem-backup-import-btn');
+    const impFile = document.getElementById('oem-backup-import-file');
+    if(impBtn && impFile){
+      impBtn.addEventListener('click', () => impFile.click());
+      impFile.addEventListener('change', () => {
+        if(impFile.files && impFile.files[0]) importFullBackup(impFile.files[0]);
+        impFile.value = '';
+      });
+    }
+
+    const cardsEl = document.getElementById('bom-model-cards');
+    if(cardsEl && window.MutationObserver){
+      let timer = null;
+      const obs = new MutationObserver(() => {
+        clearTimeout(timer);
+        timer = setTimeout(decorateAndFilterCards, 30);
+      });
+      obs.observe(cardsEl, { childList:true });
+    }
+
+    const onLang = () => { renderRoadmapI18n(); renderGovI18n(); decorateAndFilterCards(); };
+    document.addEventListener('langchange', onLang);
+    window.addEventListener('bike-lang-change', onLang);
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script>
+(function(){
+  const LS_KEY = 'bike_db_an_gen_collapsed_v1';
+  function isEn(){ return window.__isEn ? window.__isEn() : false; }
+  function initAnGenCollapse(){
+    const hdr = document.getElementById('an-gen-header-toggle');
+    const btn = document.getElementById('an-gen-collapse-btn');
+    const body = document.getElementById('an-gen-body');
+    const sum = document.getElementById('an-gen-collapsed-summary');
+    if(!hdr || !btn || !body) return;
+
+    function updateSummary(){
+      if(!sum) return;
+      const en = isEn();
+      const bSel = document.getElementById('an-bike-select');
+      const bLbl = (bSel && bSel.selectedIndex >= 0) ? bSel.options[bSel.selectedIndex].text.trim() : '';
+      const bdgEl = document.getElementById('an-gen-budget');
+      const bdg = bdgEl && Number(bdgEl.value) > 0 ? Number(bdgEl.value) : 500;
+      sum.textContent = (bLbl ? (bLbl + ' · ') : '') + (en ? ('Target $' + bdg) : ('目標 USD $' + bdg));
+    }
+
+    function applyState(isOpen){
+      body.style.display = isOpen ? 'block' : 'none';
+      const en = isEn();
+      btn.textContent = isOpen ? (en ? 'Collapse ▲' : '收合 ▲') : (en ? 'Expand ▼' : '展開 ▼');
+      btn.setAttribute('aria-expanded', String(isOpen));
+      hdr.setAttribute('aria-expanded', String(isOpen));
+      if(sum){
+        updateSummary();
+        sum.style.display = isOpen ? 'none' : 'inline-flex';
+      }
+    }
+
+    function toggle(){
+      const nextOpen = body.style.display === 'none';
+      applyState(nextOpen);
+      try { localStorage.setItem(LS_KEY, nextOpen ? '0' : '1'); } catch(e){}
+    }
+
+    let initOpen = true;
+    try { if(localStorage.getItem(LS_KEY) === '1') initOpen = false; } catch(e){}
+    applyState(initOpen);
+
+    btn.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
+    hdr.addEventListener('click', toggle);
+    hdr.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+    document.getElementById('an-bike-select')?.addEventListener('change', updateSummary);
+    document.getElementById('an-gen-budget')?.addEventListener('input', updateSummary);
+
+    window.__updateAnGenCollapseLang = function(){
+      applyState(body.style.display !== 'none');
+    };
+    window.addEventListener('bike-lang-change', window.__updateAnGenCollapseLang);
+    document.addEventListener('langchange', window.__updateAnGenCollapseLang);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAnGenCollapse);
+  else initAnGenCollapse();
 })();
 </script>
 </body>
