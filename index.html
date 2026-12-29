@@ -733,6 +733,180 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
 .an-dom-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; }
 .an-item-pin-badge { display:inline-block; margin-left:6px; padding:1px 6px; border-radius:999px; font-size:10.5px; font-weight:700; color:#0b1220; vertical-align:middle; }
 .an-item-box { font-size:10.5px; color:#64748b; margin-top:3px; }
+
+/* === Enterprise Multi-Client / Brand / Supplier Workspace === */
+#ent-topbar {
+  background: linear-gradient(90deg, rgba(15,23,42,.96), rgba(30,41,59,.92));
+  border-bottom: 1px solid rgba(56,189,248,.28);
+  padding: 7px 0;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  position: relative;
+  z-index: 30;
+}
+#ent-topbar .ent-tb-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ent-tb-group { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.ent-role-badge {
+  display:inline-flex; align-items:center; gap:4px;
+  padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700;
+  background:rgba(56,189,248,.16); color:#7dd3fc; border:1px solid rgba(56,189,248,.38);
+}
+.ent-role-badge.admin { background:rgba(244,63,94,.16); color:#fda4af; border-color:rgba(244,63,94,.42); }
+.ent-role-badge.manager { background:rgba(245,158,11,.16); color:#fcd34d; border-color:rgba(245,158,11,.42); }
+.ent-role-badge.engineer { background:rgba(16,185,129,.16); color:#6ee7b7; border-color:rgba(16,185,129,.42); }
+.ent-role-badge.client { background:rgba(168,85,247,.16); color:#d8b4fe; border-color:rgba(168,85,247,.42); }
+.ent-role-badge.supplier { background:rgba(249,115,22,.16); color:#fdba74; border-color:rgba(249,115,22,.42); }
+.ent-tb-select {
+  background:#0b1220; color:#f8fafc; border:1px solid rgba(148,163,184,.35);
+  border-radius:6px; padding:3px 8px; font-size:12px; max-width:190px;
+}
+.ent-tb-btn {
+  cursor:pointer; background:rgba(56,189,248,.14); color:#7dd3fc;
+  border:1px solid rgba(56,189,248,.38); border-radius:6px;
+  padding:3px 10px; font-size:12px; font-weight:600; white-space:nowrap;
+}
+.ent-tb-btn:hover { background:rgba(56,189,248,.26); }
+.ent-tb-btn.warn { background:rgba(245,158,11,.14); color:#fcd34d; border-color:rgba(245,158,11,.42); }
+.ent-tb-btn.danger { background:rgba(239,68,68,.14); color:#fca5a5; border-color:rgba(239,68,68,.42); }
+.ent-tb-btn.ok { background:rgba(16,185,129,.16); color:#6ee7b7; border-color:rgba(16,185,129,.42); }
+.ent-subtabs {
+  display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 18px;
+  border-bottom:1px solid rgba(148,163,184,.2); padding-bottom:10px;
+}
+.ent-subtab {
+  cursor:pointer; background:rgba(15,23,42,.72); color:#cbd5e1;
+  border:1px solid rgba(148,163,184,.28); border-radius:8px;
+  padding:7px 13px; font-size:12.5px; font-weight:600; transition:.15s;
+}
+.ent-subtab:hover { border-color:#38bdf8; color:#f8fafc; }
+.ent-subtab.active {
+  background:linear-gradient(135deg, rgba(14,165,233,.28), rgba(56,189,248,.16));
+  border-color:#38bdf8; color:#f8fafc;
+}
+.ent-kpi-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:10px; margin-bottom:14px;
+}
+.ent-kpi {
+  background:rgba(15,23,42,.82); border:1px solid rgba(148,163,184,.22);
+  border-radius:10px; padding:11px 13px;
+}
+.ent-kpi .ek-lbl { font-size:11.5px; color:#94a3b8; }
+.ent-kpi .ek-val { font-size:20px; font-weight:700; color:#f8fafc; margin-top:3px; font-variant-numeric:tabular-nums; }
+.ent-kpi .ek-sub { font-size:11px; color:#7dd3fc; margin-top:2px; }
+.ent-card {
+  background:rgba(15,23,42,.74); border:1px solid rgba(148,163,184,.22);
+  border-radius:12px; padding:14px 16px; margin-bottom:14px;
+}
+.ent-card-head {
+  display:flex; justify-content:space-between; align-items:center;
+  gap:10px; flex-wrap:wrap; margin-bottom:10px;
+}
+.ent-card-title { font-size:14.5px; font-weight:700; color:#f8fafc; }
+.ent-grid-form {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:8px; margin-bottom:10px; align-items:end;
+}
+.ent-field label { display:block; font-size:11px; color:#94a3b8; margin-bottom:3px; font-weight:600; }
+.ent-field input, .ent-field select, .ent-field textarea {
+  width:100%; box-sizing:border-box; background:#0b1220; color:#f8fafc;
+  border:1px solid rgba(148,163,184,.32); border-radius:7px; padding:6px 9px; font-size:12.5px;
+}
+.ent-tbl-wrap { overflow-x:auto; border:1px solid rgba(148,163,184,.18); border-radius:9px; }
+.ent-tbl { width:100%; border-collapse:collapse; font-size:12px; }
+.ent-tbl th {
+  background:rgba(30,41,59,.85); color:#94a3b8; font-weight:600;
+  text-align:left; padding:8px 9px; border-bottom:1px solid rgba(148,163,184,.22); white-space:nowrap;
+}
+.ent-tbl td {
+  padding:7px 9px; border-bottom:1px solid rgba(148,163,184,.12);
+  color:#e2e8f0; vertical-align:middle;
+}
+.ent-tbl tr:hover td { background:rgba(56,189,248,.05); }
+.ent-pill {
+  display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600;
+  background:rgba(148,163,184,.18); color:#cbd5e1; white-space:nowrap;
+}
+.ent-pill.draft { background:rgba(148,163,184,.2); color:#cbd5e1; }
+.ent-pill.review, .ent-pill.pending { background:rgba(245,158,11,.18); color:#fcd34d; }
+.ent-pill.approved, .ent-pill.active, .ent-pill.accepted { background:rgba(16,185,129,.18); color:#6ee7b7; }
+.ent-pill.released, .ent-pill.sent { background:rgba(56,189,248,.18); color:#7dd3fc; }
+.ent-pill.rejected, .ent-pill.expired { background:rgba(239,68,68,.18); color:#fca5a5; }
+.ent-pill.ebom { background:rgba(56,189,248,.16); color:#7dd3fc; }
+.ent-pill.mbom { background:rgba(245,158,11,.16); color:#fcd34d; }
+.ent-pill.sbom { background:rgba(16,185,129,.16); color:#6ee7b7; }
+.ent-banner {
+  padding:9px 12px; border-radius:8px; font-size:12px; line-height:1.5; margin-bottom:12px;
+  background:rgba(30,41,59,.62); border-left:3px solid #38bdf8; color:#cbd5e1;
+}
+.ent-banner.warn { border-left-color:#f59e0b; background:rgba(120,53,15,.22); color:#fde68a; }
+.ent-banner.sup { border-left-color:#f97316; background:rgba(124,45,18,.22); color:#fed7aa; }
+.ent-banner.cli { border-left-color:#a855f7; background:rgba(88,28,135,.22); color:#e9d5ff; }
+/* Login Modal */
+#ent-login-modal {
+  position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center;
+  background:rgba(2,6,23,.78); backdrop-filter:blur(4px); padding:16px;
+}
+#ent-login-modal.open { display:flex; }
+.ent-modal-box {
+  width:100%; max-width:520px; max-height:92vh; overflow-y:auto;
+  background:#0f172a; border:1px solid rgba(56,189,248,.42); border-radius:14px;
+  padding:20px 22px; box-shadow:0 24px 60px rgba(0,0,0,.6); color:#f8fafc;
+}
+</style>
+<style id="rbac-tab-styles">
+/* === RBAC Role-Based Tab Access & Client No-Price Mode === */
+.client-no-price-banner {
+  display:none;
+  margin:10px 0 12px;
+  padding:9px 14px;
+  border-radius:9px;
+  background:rgba(56,189,248,.12);
+  border:1px solid rgba(56,189,248,.38);
+  color:#bae6fd;
+  font-size:12.5px;
+  font-weight:600;
+}
+body.role-hide-prices .client-no-price-banner {
+  display:block;
+}
+body.role-hide-prices #bom-global-fx-wrap,
+body.role-hide-prices #bom-spec-cost-wrap,
+body.role-hide-prices #bb-cost-preview,
+body.role-hide-prices #an-gen-cost-preview,
+body.role-hide-prices .bom-model-cost,
+body.role-hide-prices .bom-model-card > div[style*="margin-top:2px"],
+body.role-hide-prices #bom-summary-strip > div:nth-child(2),
+body.role-hide-prices #bom-summary-strip > div:nth-child(3),
+body.role-hide-prices #bom .bom-tbl-scroll table th:nth-child(5),
+body.role-hide-prices #bom .bom-tbl-scroll table td:nth-child(5),
+body.role-hide-prices #bom .bom-tbl-scroll table th:nth-child(7),
+body.role-hide-prices #bom .bom-tbl-scroll table td:nth-child(7),
+body.role-hide-prices #bom .bom-tbl-scroll table th:nth-child(9),
+body.role-hide-prices #bom .bom-tbl-scroll table td:nth-child(9),
+body.role-hide-prices #bom .bom-tbl-scroll table th:last-child,
+body.role-hide-prices #bom .bom-tbl-scroll table td:last-child,
+body.role-hide-prices [id^="batch-page-"] table th:nth-child(6),
+body.role-hide-prices [id^="batch-page-"] table td:nth-child(6),
+body.role-hide-prices [id^="batch-page-"] summary span[style*="color:#fde68a"],
+body.role-hide-prices [id^="batch-page-"] div[style*="rgba(252,211,77,.09)"] {
+  display:none !important;
+}
+body.role-hide-prices #an-gen-budget,
+body.role-hide-prices label[for="an-gen-budget"],
+body.role-hide-prices #bom-panel-add-part,
+body.role-hide-prices #bom-add-form {
+  display:none !important;
+}
 </style>
 </head>
 <body>
@@ -749,12 +923,33 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
   </div>
 </header>
 
+<div id="ent-topbar">
+  <div class="ent-tb-inner">
+    <div class="ent-tb-group">
+      <span id="ent-tb-user-lbl" style="font-weight:700;color:#f8fafc"></span>
+      <span id="ent-tb-role-badge" class="ent-role-badge"></span>
+      <span style="color:#475569">|</span>
+      <label for="ent-tb-client" id="ent-tb-client-lbl" style="color:#94a3b8;font-size:11.5px"></label>
+      <select id="ent-tb-client" class="ent-tb-select"></select>
+      <label for="ent-tb-brand" id="ent-tb-brand-lbl" style="color:#94a3b8;font-size:11.5px"></label>
+      <select id="ent-tb-brand" class="ent-tb-select"></select>
+    </div>
+    <div class="ent-tb-group">
+      <button type="button" class="ent-tb-btn" id="ent-tb-open-hub"></button>
+      <button type="button" class="ent-tb-btn warn" id="ent-tb-login-btn"></button>
+      <button type="button" class="ent-tb-btn danger" id="ent-tb-logout-btn"></button>
+    </div>
+  </div>
+</div>
+
+
 <nav class="tabs">
   <div class="wrap">
     <button class="tab-btn active" data-tab="overview">總覽</button>
     <button class="tab-btn" data-tab="anatomy">整車零件圖解</button>
     <button class="tab-btn" data-tab="frame">車架幾何管理</button>
     <button class="tab-btn" data-tab="bom">BOM 整車管理</button>
+    <button class="tab-btn" data-tab="enterprise" id="tab-btn-enterprise">多客戶／平台／權限</button>
     <button class="tab-btn" data-tab="demo">相容性查詢演示</button>
     <button class="tab-btn" data-tab="bike">自行車零件資料庫</button>
     <button class="tab-btn" data-tab="oshw">開源硬體方案庫</button>
@@ -1920,6 +2115,7 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
       </div>
     </div>
 
+    <div class="client-no-price-banner" id="client-no-price-banner">客戶檢視模式：價格、成本結構與匯率資訊已隱藏。</div>
     <div class="bom-summary-strip" id="bom-summary-strip"></div>
     <div id="bom-audit-box"></div>
 
@@ -2249,6 +2445,25 @@ print(resp.answers[<span class="str">"department"</span>].choice)  <span class="
 })();
 </script>
 
+
+  <!-- Enterprise Multi-Client / Brand / Platform / Supplier Portal -->
+  <section class="panel" id="enterprise">
+    <div class="sec-head">
+      <h2 id="ent-title">多客戶・多品牌・供應商管理中心</h2>
+      <p class="muted" id="ent-subtitle"></p>
+    </div>
+    <div id="ent-scope-banner" class="ent-banner"></div>
+    <div id="ent-kpis" class="ent-kpi-grid"></div>
+    <div class="ent-subtabs" id="ent-subtabs">
+      <button type="button" class="ent-subtab active" data-esub="clients" id="esub-clients"></button>
+      <button type="button" class="ent-subtab" data-esub="platforms" id="esub-platforms"></button>
+      <button type="button" class="ent-subtab" data-esub="suppliers" id="esub-suppliers"></button>
+      <button type="button" class="ent-subtab" data-esub="boms" id="esub-boms"></button>
+      <button type="button" class="ent-subtab" data-esub="costing" id="esub-costing"></button>
+      <button type="button" class="ent-subtab" data-esub="admin" id="esub-admin"></button>
+    </div>
+    <div id="ent-sub-body"></div>
+  </section>
 </main>
 <footer>
   <div class="wrap">此網站彙整對話中的開源硬體、自行車零件資料庫、API 架構與 Jev 決策內容；資料僅供架構參考。</div>
@@ -9908,6 +10123,1344 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAnGenCollapse);
   else initAnGenCollapse();
+})();
+</script>
+
+<div id="ent-login-modal" role="dialog" aria-modal="true" aria-labelledby="ent-modal-title">
+  <div class="ent-modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 id="ent-modal-title" style="margin:0;font-size:17px;color:#f8fafc"></h3>
+      <button type="button" class="ent-tb-btn" id="ent-modal-close">✕</button>
+    </div>
+    <p id="ent-modal-note" style="font-size:12px;color:#94a3b8;margin:0 0 12px;line-height:1.5"></p>
+    <div class="ent-field" style="margin-bottom:8px">
+      <label for="ent-login-user" id="ent-login-user-lbl"></label>
+      <input type="text" id="ent-login-user" autocomplete="username">
+    </div>
+    <div class="ent-field" style="margin-bottom:10px">
+      <label for="ent-login-pass" id="ent-login-pass-lbl"></label>
+      <input type="password" id="ent-login-pass" autocomplete="current-password">
+    </div>
+    <div id="ent-login-err" style="font-size:12px;color:#fca5a5;min-height:18px;margin-bottom:8px"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <button type="button" class="btn" id="ent-login-submit" style="flex:1;justify-content:center"></button>
+    </div>
+    <div style="border-top:1px solid rgba(148,163,184,.2);padding-top:10px">
+      <div id="ent-demo-lbl" style="font-size:11.5px;color:#fcd34d;font-weight:700;margin-bottom:6px"></div>
+      <div id="ent-demo-list" style="display:grid;gap:5px"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const LS_ENT_KEY = 'bike_db_enterprise_v1';
+  const LS_ENT_SESSION = 'bike_db_ent_session_v1';
+
+  // Simple non-cryptographic fallback hash for offline file:// demos (never store raw passwords)
+  function quickHash(str){
+    let h = 2166136261 >>> 0;
+    const s = 'bikedb_v1|' + String(str || '');
+    for(let i = 0; i < s.length; i++){
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return 'h_' + h.toString(16);
+  }
+
+  function isEn(){
+    if(typeof window.__isEn === 'function') return window.__isEn();
+    if(window.__bikeLang === 'en') return true;
+    if(window.__bikeLang === 'zh') return false;
+    return false;
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  }
+  function nowStr(){
+    return new Date().toLocaleString(isEn() ? 'en-US' : 'zh-TW', { hour12: false });
+  }
+  function uid(prefix){
+    return prefix + '-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2,5).toUpperCase();
+  }
+  function getFx(){
+    if(typeof window.bscGetLiveFx === 'function') return window.bscGetLiveFx();
+    return { NTD:30, JPY:140, RMB:8.1, EUR:0.7524, USD:1 };
+  }
+  function getActiveCs(){
+    if(typeof window.getActiveCostStructure === 'function') return window.getActiveCostStructure();
+    return { supplierId:'wj_spec', supplierNameZh:'WJ Spec Sheet (MY24)', supplierNameEn:'WJ Spec Sheet (MY24)', fx:getFx(), intPct:5, warPct:1, ohNtd:1727.24, ohUsd:1727.24/30 };
+  }
+  function toUsd(amt, cur, fx){
+    const v = Number(amt);
+    if(!isFinite(v)) return 0;
+    const c = String(cur || 'USD').toUpperCase();
+    if(c === 'USD') return v;
+    const f = fx || getFx();
+    return v / (f[c] || f.NTD || 30);
+  }
+  function getPartsArray(){
+    if(typeof window.PARTS !== 'undefined' && Array.isArray(window.PARTS) && window.PARTS.length) return window.PARTS;
+    if(typeof DEFAULT_PARTS !== 'undefined' && Array.isArray(DEFAULT_PARTS)) return DEFAULT_PARTS;
+    return [];
+  }
+
+  function defaultState(){
+    return {
+      version: '1.0',
+      activeClientId: 'ALL',
+      activeBrandId: 'ALL',
+      clients: [
+        { id:'CL-EVANS', name:'Evans Cycles UK', code:'EVANS', region:'UK / EU', contact:'Sourcing Team', notes:'PINNACLE OEM client', active:true },
+        { id:'CL-MUDDY', name:'Muddy Fox Global', code:'MDFX', region:'UK / EU', contact:'Product Dept.', notes:'MUDDY FOX MY24 line', active:true }
+      ],
+      brands: [
+        { id:'BR-PINNACLE', clientId:'CL-EVANS', name:'PINNACLE', code:'PN', notes:'Gravel / Hybrid / Urban' },
+        { id:'BR-MF', clientId:'CL-MUDDY', name:'MUDDY FOX', code:'MF', notes:'MTB / Gravel / City' }
+      ],
+      projects: [
+        { id:'PRJ-PN-MY25', clientId:'CL-EVANS', brandId:'BR-PINNACLE', name:'PINNACLE MY25 Refresh', season:'MY25', status:'active', owner:'PM', notes:'Arkose / Neon / Cobalt / Lithium' },
+        { id:'PRJ-MF-MY24', clientId:'CL-MUDDY', brandId:'BR-MF', name:'MUDDY FOX MY24 Line', season:'MY24', status:'released', owner:'PM', notes:'Courier / Explorer / Pathfinder / Streetfinder' }
+      ],
+      platforms: [
+        { id:'PLT-GRAVEL-700', code:'FG-GRAVEL-M-02', name:'700C Alloy Gravel Platform', wheel:'700C / ETRTO 622', axle:'12×100 / 12×142 TA', bb:'BSA 68mm', brake:'Flat Mount Disc', geoKey:'gravel', sharedNotes:'Supports 1x12 / 2x8 / 2x10 / 2x11' },
+        { id:'PLT-HYBRID-700', code:'FG-HYBRID-M-03', name:'700C Urban/Hybrid Platform', wheel:'700C / ETRTO 622', axle:'QR 100 / 135mm', bb:'BSA 68mm', brake:'Post Mount Disc', geoKey:'hybrid', sharedNotes:'Supports ESSA 1x8 / Cues 2x9' },
+        { id:'PLT-MTB-29', code:'FG-MTB-M-04', name:'29" Hardtail MTB Platform', wheel:'29" / ETRTO 622', axle:'Boost 15×110 / 12×148', bb:'BSA 73mm', brake:'Post Mount Disc', geoKey:'mtb', sharedNotes:'100-120mm suspension fork' }
+      ],
+      models: [
+        { id:'MOD-ARKOSE', platformId:'PLT-GRAVEL-700', clientId:'CL-EVANS', brandId:'BR-PINNACLE', projectId:'PRJ-PN-MY25', name:'Arkose', trim:'1 (Claris 2×8s)', bomRef:'PN-ARKOSE-1', targetFob:404, status:'approved' },
+        { id:'MOD-NEON', platformId:'PLT-GRAVEL-700', clientId:'CL-EVANS', brandId:'BR-PINNACLE', projectId:'PRJ-PN-MY25', name:'Neon', trim:'2 (105 2×11s)', bomRef:'PN-NEON-2', targetFob:438, status:'review' },
+        { id:'MOD-COBALT', platformId:'PLT-HYBRID-700', clientId:'CL-EVANS', brandId:'BR-PINNACLE', projectId:'PRJ-PN-MY25', name:'Cobalt', trim:'1 (ESSA 1×8s)', bomRef:'PN-COBALT1', targetFob:228, status:'approved' },
+        { id:'MOD-PATHFINDER', platformId:'PLT-MTB-29', clientId:'CL-MUDDY', brandId:'BR-MF', projectId:'PRJ-MF-MY24', name:'Pathfinder', trim:'HT (XT 1×12s)', bomRef:'MF-PATHFINDER', targetFob:1557, status:'released' }
+      ],
+      suppliers: [
+        { id:'SUP-SHIMANO', name:'Shimano OEM (SP/EVANS)', code:'SHM', region:'JP / TW', currency:'USD', contact:'OEM Desk', leadDays:90 },
+        { id:'SUP-WJ', name:'WJ Spec Assembly', code:'WJ', region:'TW / CN', currency:'NTD', contact:'WJ Team', leadDays:45 },
+        { id:'SUP-KENDA', name:'KENDA Tire', code:'KND', region:'CN / TW', currency:'USD', contact:'Sales Dept', leadDays:35 },
+        { id:'SUP-TEKTRO', name:'TEKTRO / TRP', code:'TKT', region:'TW', currency:'NTD', contact:'OEM Sales', leadDays:40 }
+      ],
+      supplierQuotes: [
+        { id:'SQ-1', supplierId:'SUP-SHIMANO', internalNo:'RD-U2000', vendorNo:'ARDU2000GS', partName:'Shimano ESSA 8s RD', currency:'USD', unitCost:null, moq:100, leadDays:90, validUntil:'2027-03-31', status:'pending', note:'TBD - awaiting OEM quote' },
+        { id:'SQ-2', supplierId:'SUP-SHIMANO', internalNo:'BR-MT200', vendorNo:'EMT200KLF', partName:'Shimano MT200 Hydraulic Disc', currency:'USD', unitCost:null, moq:100, leadDays:90, validUntil:'2027-03-31', status:'pending', note:'TBD - awaiting OEM quote' },
+        { id:'SQ-3', supplierId:'SUP-WJ', internalNo:'CAFM01-SL(SIX CARBON)', vendorNo:'CAFM01-SL', partName:'Carbon Road Frame', currency:'USD', unitCost:294.00, moq:50, leadDays:60, validUntil:'2027-06-30', status:'active', note:'Catalog reference price' },
+        { id:'SQ-4', supplierId:'SUP-KENDA', internalNo:'RACE KING-29', vendorNo:'RK-29-22', partName:'29" MTB Tire', currency:'USD', unitCost:null, moq:200, leadDays:35, validUntil:'2027-04-30', status:'pending', note:'TBD - awaiting supplier login quote' }
+      ],
+      bomRecords: [
+        { id:'BOMR-1', clientId:'CL-EVANS', brandId:'BR-PINNACLE', projectId:'PRJ-PN-MY25', modelId:'MOD-ARKOSE', mode:'EBOM', version:'v1.0', status:'approved', bomRef:'PN-ARKOSE-1', updatedBy:'engineer', updatedAt:'2026-12-20 10:00', note:'Baseline engineering release' },
+        { id:'BOMR-2', clientId:'CL-EVANS', brandId:'BR-PINNACLE', projectId:'PRJ-PN-MY25', modelId:'MOD-ARKOSE', mode:'MBOM', version:'v1.0', status:'approved', bomRef:'PN-ARKOSE-1', updatedBy:'manager', updatedAt:'2026-12-21 14:20', note:'Factory assembly sequence & spares (5%)' },
+        { id:'BOMR-3', clientId:'CL-EVANS', brandId:'BR-PINNACLE', projectId:'PRJ-PN-MY25', modelId:'MOD-ARKOSE', mode:'SBOM', version:'v1.0', status:'released', bomRef:'PN-ARKOSE-1', updatedBy:'manager', updatedAt:'2026-12-22 09:30', note:'Customer quote FOB sheet' },
+        { id:'BOMR-4', clientId:'CL-MUDDY', brandId:'BR-MF', projectId:'PRJ-MF-MY24', modelId:'MOD-PATHFINDER', mode:'EBOM', version:'v2.1', status:'released', bomRef:'MF-PATHFINDER', updatedBy:'admin', updatedAt:'2026-12-18 16:40', note:'XT 12s MY24 production spec' }
+      ],
+      ecos: [
+        { id:'ECO-001', bomRecordId:'BOMR-1', clientId:'CL-EVANS', title:'Upgrade rotor spec to narrow-track SM-RT76', fromVal:'SM-RT30', toVal:'SM-RT76', reason:'R12 compatibility alignment', costDeltaUsd:4.20, status:'pending', requestedBy:'engineer', createdAt:'2026-12-26 11:15' }
+      ],
+      customerQuotes: [
+        {
+          id:'QT-2026-001', clientId:'CL-EVANS', brandId:'BR-PINNACLE', projectId:'PRJ-PN-MY25',
+          modelId:'MOD-ARKOSE', bomMode:'SBOM', bomVersion:'v1.0', qty:300,
+          partsUsd:260.00, procNtd:700, packNtd:125, toolingTotalUsd:1500, logisticsNtd:155,
+          adminPct:5, intPct:5, warPct:1, marginPct:16,
+          unitCostUsd:339.32, quotedFobUsd:403.95, validUntil:'2027-03-31', status:'sent', createdAt:'2026-12-22 10:00'
+        }
+      ],
+      users: [
+        { id:'U-ADMIN', username:'admin', passHash:quickHash('admin123'), displayName:'System Admin', role:'admin', clientId:null, supplierId:null, active:true },
+        { id:'U-MGR', username:'manager', passHash:quickHash('mgr123'), displayName:'Cost / PM Manager', role:'manager', clientId:null, supplierId:null, active:true },
+        { id:'U-ENG', username:'engineer', passHash:quickHash('eng123'), displayName:'R&D Engineer', role:'engineer', clientId:null, supplierId:null, active:true },
+        { id:'U-CLIENT', username:'evans', passHash:quickHash('evans123'), displayName:'Evans Cycles Buyer', role:'client', clientId:'CL-EVANS', supplierId:null, active:true },
+        { id:'U-SUP', username:'shimano', passHash:quickHash('sup123'), displayName:'Shimano OEM Vendor', role:'supplier', clientId:null, supplierId:'SUP-SHIMANO', active:true }
+      ],
+      auditLog: [
+        { ts:'2026-12-29 11:00:00', user:'system', role:'admin', action:'INIT', entity:'WORKSPACE', scope:'ALL', detail:'Initialized multi-client, multi-brand, platform, BOM, quote & supplier portal.' }
+      ]
+    };
+  }
+
+  let state = loadState();
+  let session = loadSession();
+  let activeSubTab = 'clients';
+
+  function loadState(){
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_ENT_KEY) || 'null');
+      if(raw && Array.isArray(raw.clients) && Array.isArray(raw.users)) return raw;
+    } catch(e){}
+    return defaultState();
+  }
+  function saveState(){
+    try { localStorage.setItem(LS_ENT_KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function loadSession(){
+    try {
+      const s = JSON.parse(localStorage.getItem(LS_ENT_SESSION) || 'null');
+      if(s && s.userId) return s;
+    } catch(e){}
+    // Default initial session = admin for immediate frictionless local access
+    return { userId:'U-ADMIN', username:'admin', displayName:'System Admin', role:'admin', clientId:null, supplierId:null };
+  }
+  function saveSession(){
+    try { localStorage.setItem(LS_ENT_SESSION, JSON.stringify(session)); } catch(e){}
+  }
+  function curUser(){
+    if(!session) return null;
+    const u = state.users.find(x => x.id === session.userId && x.active !== false);
+    return u || null;
+  }
+  function role(){
+    const u = curUser();
+    return u ? u.role : 'guest';
+  }
+  const ROLE_ALLOWED_TABS = {
+    guest:    ['overview'],
+    admin:    '*',
+    manager:  ['overview', 'anatomy', 'frame', 'bom', 'demo', 'bike'],
+    engineer: ['overview', 'anatomy', 'frame', 'bom', 'demo', 'bike'],
+    client:   ['overview', 'anatomy', 'frame', 'bom', 'demo'],
+    supplier: ['overview', 'anatomy', 'demo', 'bike']
+  };
+  function isTabAllowedForRole(tabId, r){
+    const rk = r || role();
+    const list = ROLE_ALLOWED_TABS[rk] || ROLE_ALLOWED_TABS.guest;
+    if(list === '*') return true;
+    if(list.includes(tabId)) return true;
+    if(String(tabId || '').startsWith('batch-page-')){
+      return ['admin', 'manager', 'engineer', 'client'].includes(rk);
+    }
+    return false;
+  }
+  function applyRoleTabAccess(){
+    const r = role();
+    const en = isEn();
+    const hidePrices = (r === 'client');
+    document.body.classList.toggle('role-hide-prices', hidePrices);
+
+    const banner = document.getElementById('client-no-price-banner');
+    if(banner){
+      banner.textContent = en
+        ? 'Client View Mode: pricing, cost structure, and FX information are hidden.'
+        : '客戶檢視模式：價格、成本結構與匯率資訊已隱藏。';
+    }
+
+    const openBtn = document.getElementById('ent-tb-open-hub');
+    if(openBtn){
+      openBtn.style.display = (r === 'admin') ? '' : 'none';
+    }
+
+    const navBtns = [...document.querySelectorAll('.tabs .tab-btn')];
+    let activeAllowed = true;
+    let activeBtn = null;
+    navBtns.forEach(btn => {
+      const tid = btn.dataset.tab || '';
+      const allowed = isTabAllowedForRole(tid, r);
+      btn.style.display = allowed ? '' : 'none';
+      if(btn.classList.contains('active')){
+        activeBtn = btn;
+        if(!allowed) activeAllowed = false;
+      }
+    });
+
+    if(!activeAllowed || !activeBtn){
+      const ovBtn = document.querySelector('.tabs .tab-btn[data-tab="overview"]');
+      const ovPanel = document.getElementById('overview');
+      if(ovBtn && ovPanel){
+        document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.toggle('active', b === ovBtn));
+        document.querySelectorAll('main .panel').forEach(p => p.classList.toggle('active', p === ovPanel));
+      }
+    }
+  }
+  window.isTabAllowedForRole = isTabAllowedForRole;
+  window.applyRoleTabAccess = applyRoleTabAccess;
+
+  function canEditCore(){ return ['admin','manager','engineer'].includes(role()); }
+  function canApprove(){ return ['admin','manager'].includes(role()); }
+  function canManageUsers(){ return role() === 'admin'; }
+  function isClientRole(){ return role() === 'client'; }
+  function isSupplierRole(){ return role() === 'supplier'; }
+  function isGuest(){ return !curUser(); }
+
+  function addAudit(action, entity, detail){
+    const u = curUser();
+    const scope = isSupplierRole() ? ('SUP:' + u.supplierId) : (isClientRole() ? ('CL:' + u.clientId) : state.activeClientId);
+    state.auditLog.unshift({
+      ts: nowStr(),
+      user: u ? u.username : 'guest',
+      role: u ? u.role : 'guest',
+      action, entity, scope, detail
+    });
+    if(state.auditLog.length > 500) state.auditLog.length = 500;
+    saveState();
+  }
+
+  function effectiveClientFilter(){
+    const u = curUser();
+    if(!u) return '__NONE__';
+    if(u.role === 'client') return u.clientId || '__NONE__';
+    if(u.role === 'supplier') return '__NONE__';
+    return state.activeClientId || 'ALL';
+  }
+  function matchClient(clientId){
+    const cf = effectiveClientFilter();
+    if(cf === '__NONE__') return false;
+    if(cf === 'ALL') return true;
+    return clientId === cf;
+  }
+  function matchBrand(brandId){
+    if(isClientRole() || isSupplierRole()) return true;
+    if(!state.activeBrandId || state.activeBrandId === 'ALL') return true;
+    return brandId === state.activeBrandId;
+  }
+  function clientName(id){
+    const c = state.clients.find(x => x.id === id);
+    return c ? c.name : (id || '—');
+  }
+  function brandName(id){
+    const b = state.brands.find(x => x.id === id);
+    return b ? b.name : (id || '—');
+  }
+  function projectName(id){
+    const p = state.projects.find(x => x.id === id);
+    return p ? p.name : (id || '—');
+  }
+  function supplierName(id){
+    const s = state.suppliers.find(x => x.id === id);
+    return s ? s.name : (id || '—');
+  }
+  function roleLabel(r){
+    const en = isEn();
+    const m = {
+      admin: en ? 'Admin' : '系統管理員',
+      manager: en ? 'Manager' : '主管／核准',
+      engineer: en ? 'Engineer' : '工程師／PM',
+      client: en ? 'Client Viewer' : '客戶檢視者',
+      supplier: en ? 'Supplier' : '零件供應商',
+      guest: en ? 'Signed Out' : '未登入'
+    };
+    return m[r] || r;
+  }
+  function statusLabel(s){
+    const en = isEn();
+    const m = {
+      draft: en ? 'Draft' : '草稿',
+      review: en ? 'In Review' : '審核中',
+      pending: en ? 'Pending' : '待審核',
+      approved: en ? 'Approved' : '已核准',
+      released: en ? 'Released' : '已凍結',
+      rejected: en ? 'Rejected' : '已退回',
+      active: en ? 'Active' : '啟用中',
+      expired: en ? 'Expired' : '已過期',
+      sent: en ? 'Sent' : '已報價',
+      accepted: en ? 'Accepted' : '已成交'
+    };
+    return m[s] || s;
+  }
+
+  function downloadFile(content, filename, mime){
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 500);
+  }
+
+  // ============================================================================
+  // Topbar & Login Modal
+  // ============================================================================
+  function renderTopbar(){
+    const en = isEn();
+    const u = curUser();
+    const r = role();
+
+    const userLbl = document.getElementById('ent-tb-user-lbl');
+    const roleBadge = document.getElementById('ent-tb-role-badge');
+    const clLbl = document.getElementById('ent-tb-client-lbl');
+    const clSel = document.getElementById('ent-tb-client');
+    const brLbl = document.getElementById('ent-tb-brand-lbl');
+    const brSel = document.getElementById('ent-tb-brand');
+    const openBtn = document.getElementById('ent-tb-open-hub');
+    const loginBtn = document.getElementById('ent-tb-login-btn');
+    const logoutBtn = document.getElementById('ent-tb-logout-btn');
+    const navTab = document.getElementById('tab-btn-enterprise');
+
+    if(navTab) navTab.textContent = en ? 'Workspace & Auth' : '多客戶／平台／權限';
+    applyRoleTabAccess();
+    if(userLbl) userLbl.textContent = u ? (u.displayName + ' (' + u.username + ')') : (en ? 'Not signed in' : '尚未登入');
+    if(roleBadge){
+      roleBadge.textContent = roleLabel(r);
+      roleBadge.className = 'ent-role-badge ' + r;
+    }
+    if(clLbl) clLbl.textContent = en ? 'Client:' : '客戶：';
+    if(brLbl) brLbl.textContent = en ? 'Brand:' : '品牌：';
+    if(openBtn) openBtn.textContent = en ? 'Workspace Hub' : '前往管理中心';
+    if(loginBtn) loginBtn.textContent = u ? (en ? 'Switch User' : '切換帳號') : (en ? 'Sign In' : '登入');
+    if(logoutBtn){
+      logoutBtn.textContent = en ? 'Sign Out' : '登出';
+      logoutBtn.style.display = u ? '' : 'none';
+    }
+
+    if(clSel){
+      clSel.innerHTML = '';
+      if(isSupplierRole()){
+        const o = document.createElement('option');
+        o.value = '__SUP__';
+        o.textContent = en ? ('Supplier: ' + supplierName(u.supplierId)) : ('供應商隔離：' + supplierName(u.supplierId));
+        clSel.appendChild(o);
+        clSel.disabled = true;
+      } else if(isClientRole()){
+        const o = document.createElement('option');
+        o.value = u.clientId;
+        o.textContent = clientName(u.clientId);
+        clSel.appendChild(o);
+        clSel.disabled = true;
+      } else if(isGuest()){
+        const o = document.createElement('option');
+        o.value = '__NONE__';
+        o.textContent = en ? 'Sign in required' : '請先登入';
+        clSel.appendChild(o);
+        clSel.disabled = true;
+      } else {
+        const allOpt = document.createElement('option');
+        allOpt.value = 'ALL';
+        allOpt.textContent = en ? 'All Clients' : '全部客戶';
+        clSel.appendChild(allOpt);
+        state.clients.forEach(c => {
+          const o = document.createElement('option');
+          o.value = c.id;
+          o.textContent = c.name;
+          clSel.appendChild(o);
+        });
+        clSel.value = state.clients.some(c => c.id === state.activeClientId) ? state.activeClientId : 'ALL';
+        clSel.disabled = false;
+      }
+    }
+
+    if(brSel){
+      brSel.innerHTML = '';
+      if(isSupplierRole() || isGuest()){
+        const o = document.createElement('option');
+        o.value = 'ALL';
+        o.textContent = en ? 'Restricted' : '受限隔離';
+        brSel.appendChild(o);
+        brSel.disabled = true;
+      } else {
+        const allOpt = document.createElement('option');
+        allOpt.value = 'ALL';
+        allOpt.textContent = en ? 'All Brands' : '全部品牌';
+        brSel.appendChild(allOpt);
+        const cf = effectiveClientFilter();
+        const brands = state.brands.filter(b => cf === 'ALL' || b.clientId === cf);
+        brands.forEach(b => {
+          const o = document.createElement('option');
+          o.value = b.id;
+          o.textContent = b.name;
+          brSel.appendChild(o);
+        });
+        brSel.value = brands.some(b => b.id === state.activeBrandId) ? state.activeBrandId : 'ALL';
+        brSel.disabled = false;
+      }
+    }
+  }
+
+  function renderLoginModal(){
+    const en = isEn();
+    const setT = (id, t) => { const e = document.getElementById(id); if(e) e.textContent = t; };
+    setT('ent-modal-title', en ? 'Sign In / Switch Account' : '登入／切換帳號');
+    setT('ent-modal-note', en
+      ? 'Supports internal roles, client-isolated viewers, and supplier self-service quote portals. Note: offline single-file HTML stores data in browser localStorage; real remote multi-user deployment requires a backend API.'
+      : '支援內部角色、客戶資料隔離帳號與零件供應商自助報價登入。提醒：本單檔 HTML 為離線瀏覽器端 localStorage 運作，若需正式跨裝置多人連線與資安驗證，請串接後端 API 與資料庫。');
+    setT('ent-login-user-lbl', en ? 'Username' : '帳號');
+    setT('ent-login-pass-lbl', en ? 'Password' : '密碼');
+    setT('ent-login-submit', en ? 'Sign In' : '立即登入');
+    setT('ent-demo-lbl', en ? 'Quick Demo Accounts (click to fill & sign in):' : '預設示範帳號（點擊自動填入並登入）：');
+
+    const demoList = document.getElementById('ent-demo-list');
+    if(demoList){
+      const demos = [
+        ['admin', 'admin123', roleLabel('admin'), en ? 'Full access & user management' : '完整權限＋帳號管理'],
+        ['manager', 'mgr123', roleLabel('manager'), en ? 'Approve BOM/ECO & customer quotes' : '核准 BOM／ECO 與客戶報價'],
+        ['engineer', 'eng123', roleLabel('engineer'), en ? 'Edit platforms, BOMs & submit ECO' : '維護平台、BOM 與提出 ECO'],
+        ['evans', 'evans123', roleLabel('client'), en ? 'Isolated to Evans Cycles UK only' : '僅見 Evans Cycles UK 客戶資料'],
+        ['shimano', 'sup123', roleLabel('supplier'), en ? 'Isolated to Shimano OEM quotes only' : '僅見 Shimano 自家報價與提報']
+      ];
+      demoList.innerHTML = demos.map(d =>
+        '<button type="button" class="ent-tb-btn" data-demo-u="'+d[0]+'" data-demo-p="'+d[1]+'" style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;text-align:left">'
+        + '<span><b>'+d[0]+'</b> / '+d[1]+' · <span style="color:#fcd34d">'+esc(d[2])+'</span></span>'
+        + '<span style="font-size:11px;color:#94a3b8">'+esc(d[3])+'</span>'
+        + '</button>'
+      ).join('');
+      demoList.querySelectorAll('[data-demo-u]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('ent-login-user').value = btn.dataset.demoU;
+          document.getElementById('ent-login-pass').value = btn.dataset.demoP;
+          doLogin();
+        });
+      });
+    }
+  }
+
+  function openLoginModal(){
+    renderLoginModal();
+    const err = document.getElementById('ent-login-err');
+    if(err) err.textContent = '';
+    document.getElementById('ent-login-modal')?.classList.add('open');
+  }
+  function closeLoginModal(){
+    document.getElementById('ent-login-modal')?.classList.remove('open');
+  }
+  function doLogin(){
+    const en = isEn();
+    const un = (document.getElementById('ent-login-user')?.value || '').trim();
+    const pw = document.getElementById('ent-login-pass')?.value || '';
+    const err = document.getElementById('ent-login-err');
+    const u = state.users.find(x => x.username === un && x.active !== false);
+    if(!u || u.passHash !== quickHash(pw)){
+      if(err) err.textContent = en ? 'Invalid username or password.' : '帳號或密碼錯誤，或帳號已停用。';
+      return;
+    }
+    session = { userId:u.id, username:u.username, displayName:u.displayName, role:u.role, clientId:u.clientId, supplierId:u.supplierId };
+    saveSession();
+    if(u.role === 'supplier') activeSubTab = 'suppliers';
+    else if(u.role === 'client') activeSubTab = 'clients';
+    addAudit('LOGIN', 'AUTH', u.username + ' (' + u.role + ') signed in');
+    closeLoginModal();
+    renderAll();
+  }
+
+  // ============================================================================
+  // Main Enterprise Hub Rendering
+  // ============================================================================
+  function renderAll(){
+    renderTopbar();
+    const en = isEn();
+    const setT = (id, t) => { const e = document.getElementById(id); if(e) e.textContent = t; };
+    setT('ent-title', en ? 'Multi-Client, Brand & Supplier Portal' : '多客戶・多品牌・供應商管理中心');
+    setT('ent-subtitle', en
+      ? 'Unified governance for Clients/Brands/Projects, Shared Platforms & Trims, Internal/Supplier Quotes, Multi-Mode BOM (EBOM/MBOM/SBOM) with ECOs, Costing/Quotes, RBAC & Audit Log.'
+      : '整合多客戶／品牌／專案歸屬、共用平台／車款／配置、零件主檔／供應商報價、多模式 BOM（EBOM/MBOM/SBOM）與工程變更 ECO、成本報價試算、權限隔離、備份與稽核紀錄。');
+
+    setT('esub-clients',   en ? '1. Clients / Brands / Projects' : '1. 客戶／品牌／專案');
+    setT('esub-platforms', en ? '2. Platforms / Models / Trims' : '2. 平台／車款／配置');
+    setT('esub-suppliers', en ? '3. Parts / Suppliers / Quotes' : '3. 零件／供應商／報價');
+    setT('esub-boms',      en ? '4. EBOM / MBOM / SBOM & ECO' : '4. 多模式 BOM 與 ECO');
+    setT('esub-costing',   en ? '5. Costing & Customer Quotes' : '5. 成本／客戶報價');
+    setT('esub-admin',     en ? '6. Backup / Users / Audit' : '6. 備份／權限／稽核');
+
+    // Enforce tab visibility for Supplier / Client roles
+    const showTab = (id, ok) => { const el = document.getElementById(id); if(el) el.style.display = ok ? '' : 'none'; };
+    if(isSupplierRole()){
+      showTab('esub-clients', false);
+      showTab('esub-platforms', false);
+      showTab('esub-suppliers', true);
+      showTab('esub-boms', false);
+      showTab('esub-costing', false);
+      showTab('esub-admin', false);
+      activeSubTab = 'suppliers';
+    } else if(isClientRole()){
+      showTab('esub-clients', true);
+      showTab('esub-platforms', true);
+      showTab('esub-suppliers', false);
+      showTab('esub-boms', true);
+      showTab('esub-costing', true);
+      showTab('esub-admin', false);
+      if(activeSubTab === 'suppliers' || activeSubTab === 'admin') activeSubTab = 'clients';
+    } else {
+      ['esub-clients','esub-platforms','esub-suppliers','esub-boms','esub-costing','esub-admin'].forEach(id => showTab(id, true));
+    }
+
+    document.querySelectorAll('.ent-subtab').forEach(b => b.classList.toggle('active', b.dataset.esub === activeSubTab));
+
+    const banner = document.getElementById('ent-scope-banner');
+    const u = curUser();
+    if(banner){
+      if(isGuest()){
+        banner.className = 'ent-banner warn';
+        banner.innerHTML = en ? '<b>Signed Out:</b> Click "Sign In" on the top bar to access client, brand, or supplier workspaces.' : '<b>尚未登入：</b>請點選上方「登入」按鈕選擇角色或供應商帳號。';
+      } else if(isSupplierRole()){
+        banner.className = 'ent-banner sup';
+        banner.innerHTML = en
+          ? ('<b>Supplier Isolation Active:</b> Signed in as <b>'+esc(supplierName(u.supplierId))+'</b>. You can only view and submit your own component quotes. Client data, BOMs, and selling prices are strictly hidden.')
+          : ('<b>供應商資料隔離生效中：</b>目前為 <b>'+esc(supplierName(u.supplierId))+'</b> 專屬視角，僅可檢視與提報自家零件報價；客戶資料、BOM 與對外報價已完全隱藏。');
+      } else if(isClientRole()){
+        banner.className = 'ent-banner cli';
+        banner.innerHTML = en
+          ? ('<b>Client Isolation Active:</b> Signed in as <b>'+esc(clientName(u.clientId))+'</b>. You can only view projects, trims, released BOMs, and quotes belonging to your account. Supplier unit costs and margins are hidden.')
+          : ('<b>客戶資料隔離生效中：</b>目前為 <b>'+esc(clientName(u.clientId))+'</b> 專屬視角，僅可檢視貴司所屬品牌、專案、BOM 與客戶報價；內部成本與其他客戶資料已隔離。');
+      } else {
+        banner.className = 'ent-banner';
+        const scopeTxt = state.activeClientId === 'ALL'
+          ? (en ? 'All Clients' : '全部客戶')
+          : (clientName(state.activeClientId) + (state.activeBrandId !== 'ALL' ? (' / ' + brandName(state.activeBrandId)) : ''));
+        banner.innerHTML = en
+          ? ('<b>Active Scope:</b> '+esc(scopeTxt)+' · Role: <b>'+esc(roleLabel(u.role))+'</b>. Switch client/brand on the top bar to isolate views and avoid cross-client mix-ups.')
+          : ('<b>目前作業範圍：</b>'+esc(scopeTxt)+' · 角色：<b>'+esc(roleLabel(u.role))+'</b>。可於頂部列切換客戶／品牌鎖定檢視範圍，避免資料混用。');
+      }
+    }
+
+    renderKpis();
+    const body = document.getElementById('ent-sub-body');
+    if(!body) return;
+    if(isGuest()){
+      body.innerHTML = '<div class="ent-card" style="text-align:center;padding:28px"><button type="button" class="btn" id="ent-signin-cta">' + (en ? 'Sign In Now' : '立即登入工作台') + '</button></div>';
+      document.getElementById('ent-signin-cta')?.addEventListener('click', openLoginModal);
+      return;
+    }
+    if(activeSubTab === 'clients') renderClientsTab(body);
+    else if(activeSubTab === 'platforms') renderPlatformsTab(body);
+    else if(activeSubTab === 'suppliers') renderSuppliersTab(body);
+    else if(activeSubTab === 'boms') renderBomsEcoTab(body);
+    else if(activeSubTab === 'costing') renderCostingTab(body);
+    else if(activeSubTab === 'admin') renderAdminTab(body);
+  }
+
+  function renderKpis(){
+    const kpiEl = document.getElementById('ent-kpis');
+    if(!kpiEl) return;
+    const en = isEn();
+    const u = curUser();
+    if(isGuest()){ kpiEl.innerHTML = ''; return; }
+    if(isSupplierRole()){
+      const myQ = state.supplierQuotes.filter(q => q.supplierId === u.supplierId);
+      const pend = myQ.filter(q => q.status === 'pending').length;
+      kpiEl.innerHTML =
+        '<div class="ent-kpi"><div class="ek-lbl">'+(en?'Supplier Account':'所屬供應商')+'</div><div class="ek-val" style="font-size:15px">'+esc(supplierName(u.supplierId))+'</div></div>'+
+        '<div class="ent-kpi"><div class="ek-lbl">'+(en?'My Quotes':'我的報價筆數')+'</div><div class="ek-val">'+myQ.length+'</div></div>'+
+        '<div class="ent-kpi"><div class="ek-lbl">'+(en?'Pending / RFQ':'待回覆／待審核')+'</div><div class="ek-val" style="color:#fcd34d">'+pend+'</div></div>';
+      return;
+    }
+    const cls = state.clients.filter(c => matchClient(c.id));
+    const brs = state.brands.filter(b => matchClient(b.clientId) && matchBrand(b.id));
+    const prjs = state.projects.filter(p => matchClient(p.clientId) && matchBrand(p.brandId));
+    const boms = state.bomRecords.filter(b => matchClient(b.clientId) && matchBrand(b.brandId));
+    const ecos = state.ecos.filter(e => matchClient(e.clientId) && e.status === 'pending');
+    const qts = state.customerQuotes.filter(q => matchClient(q.clientId) && matchBrand(q.brandId));
+    kpiEl.innerHTML =
+      '<div class="ent-kpi"><div class="ek-lbl">'+(en?'Clients / Brands':'客戶 / 品牌')+'</div><div class="ek-val">'+cls.length+' / '+brs.length+'</div><div class="ek-sub">'+prjs.length+(en?' projects':' 個專案')+'</div></div>'+
+      '<div class="ent-kpi"><div class="ek-lbl">'+(en?'Platforms / Models':'共用平台 / 車款')+'</div><div class="ek-val">'+state.platforms.length+' / '+state.models.filter(m=>matchClient(m.clientId)&&matchBrand(m.brandId)).length+'</div></div>'+
+      '<div class="ent-kpi"><div class="ek-lbl">'+(en?'BOM Records':'多模式 BOM')+'</div><div class="ek-val">'+boms.length+'</div><div class="ek-sub">EBOM / MBOM / SBOM</div></div>'+
+      '<div class="ent-kpi"><div class="ek-lbl">'+(en?'Pending ECOs':'待核准 ECO')+'</div><div class="ek-val" style="color:#fcd34d">'+ecos.length+'</div></div>'+
+      '<div class="ent-kpi"><div class="ek-lbl">'+(en?'Customer Quotes':'客戶報價單')+'</div><div class="ek-val" style="color:#6ee7b7">'+qts.length+'</div></div>';
+  }
+
+  // ---- TAB 1: Clients / Brands / Projects ----
+  function renderClientsTab(body){
+    const en = isEn();
+    const canEdit = canEditCore();
+    const clients = state.clients.filter(c => matchClient(c.id));
+    const brands = state.brands.filter(b => matchClient(b.clientId) && matchBrand(b.id));
+    const projects = state.projects.filter(p => matchClient(p.clientId) && matchBrand(p.brandId));
+
+    const addClientHtml = canEdit ? (
+      '<div class="ent-grid-form">'
+      + '<div class="ent-field"><label>'+(en?'Client Name':'客戶名稱')+'</label><input id="ec-name" placeholder="e.g. Trek EU"></div>'
+      + '<div class="ent-field"><label>'+(en?'Code':'客戶代碼')+'</label><input id="ec-code" placeholder="e.g. TRK"></div>'
+      + '<div class="ent-field"><label>'+(en?'Region':'地區')+'</label><input id="ec-reg" placeholder="EU / US / TW"></div>'
+      + '<div class="ent-field"><label>'+(en?'Notes':'備註')+'</label><input id="ec-note"></div>'
+      + '<div><button type="button" class="btn" id="ec-add-btn" style="width:100%">'+(en?'+ Add Client':'＋ 新增客戶')+'</button></div>'
+      + '</div>'
+    ) : '';
+
+    const addBrandHtml = canEdit ? (
+      '<div class="ent-grid-form">'
+      + '<div class="ent-field"><label>'+(en?'Client':'歸屬客戶')+'</label><select id="eb-client">'+state.clients.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')+'</select></div>'
+      + '<div class="ent-field"><label>'+(en?'Brand Name':'品牌名稱')+'</label><input id="eb-name" placeholder="e.g. Bontrager"></div>'
+      + '<div class="ent-field"><label>'+(en?'Code':'品牌代碼')+'</label><input id="eb-code" placeholder="e.g. BTG"></div>'
+      + '<div class="ent-field"><label>'+(en?'Notes':'備註')+'</label><input id="eb-note"></div>'
+      + '<div><button type="button" class="btn" id="eb-add-btn" style="width:100%">'+(en?'+ Add Brand':'＋ 新增品牌')+'</button></div>'
+      + '</div>'
+    ) : '';
+
+    const addProjHtml = canEdit ? (
+      '<div class="ent-grid-form">'
+      + '<div class="ent-field"><label>'+(en?'Brand':'歸屬品牌')+'</label><select id="ep-brand">'+state.brands.map(b=>'<option value="'+b.id+'" data-cid="'+b.clientId+'">'+esc(clientName(b.clientId)+' / '+b.name)+'</option>').join('')+'</select></div>'
+      + '<div class="ent-field"><label>'+(en?'Project Name':'專案名稱')+'</label><input id="ep-name" placeholder="e.g. MY27 Gravel Line"></div>'
+      + '<div class="ent-field"><label>'+(en?'Season':'年度/季別')+'</label><input id="ep-season" value="MY27"></div>'
+      + '<div class="ent-field"><label>'+(en?'Notes':'備註')+'</label><input id="ep-note"></div>'
+      + '<div><button type="button" class="btn" id="ep-add-btn" style="width:100%">'+(en?'+ Add Project':'＋ 新增專案')+'</button></div>'
+      + '</div>'
+    ) : '';
+
+    body.innerHTML =
+      '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Clients':'客戶清單')+'</div></div>'+addClientHtml
+      + '<div class="ent-tbl-wrap"><table class="ent-tbl"><thead><tr><th>'+(en?'Code':'代碼')+'</th><th>'+(en?'Client Name':'客戶名稱')+'</th><th>'+(en?'Region':'地區')+'</th><th>'+(en?'Notes':'備註')+'</th><th>'+(en?'Actions':'操作')+'</th></tr></thead><tbody>'
+      + clients.map(c => '<tr><td><code>'+esc(c.code)+'</code></td><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.region||'—')+'</td><td>'+esc(c.notes||'—')+'</td><td>'
+        + (canEdit ? '<button type="button" class="ent-tb-btn" data-ec-scope="'+c.id+'">'+(en?'Filter':'鎖定檢視')+'</button> ' : '')
+        + (canApprove() ? '<button type="button" class="ent-tb-btn danger" data-ec-del="'+c.id+'">'+(en?'Delete':'刪除')+'</button>' : '')
+        + '</td></tr>').join('')
+      + '</tbody></table></div></div>'
+
+      + '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Brands':'品牌歸屬')+'</div></div>'+addBrandHtml
+      + '<div class="ent-tbl-wrap"><table class="ent-tbl"><thead><tr><th>'+(en?'Code':'代碼')+'</th><th>'+(en?'Brand':'品牌名稱')+'</th><th>'+(en?'Owner Client':'歸屬客戶')+'</th><th>'+(en?'Notes':'備註')+'</th><th>'+(en?'Actions':'操作')+'</th></tr></thead><tbody>'
+      + brands.map(b => '<tr><td><code>'+esc(b.code)+'</code></td><td><b>'+esc(b.name)+'</b></td><td>'+esc(clientName(b.clientId))+'</td><td>'+esc(b.notes||'—')+'</td><td>'
+        + (canApprove() ? '<button type="button" class="ent-tb-btn danger" data-eb-del="'+b.id+'">'+(en?'Delete':'刪除')+'</button>' : '—')
+        + '</td></tr>').join('')
+      + '</tbody></table></div></div>'
+
+      + '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Projects':'專案清單')+'</div></div>'+addProjHtml
+      + '<div class="ent-tbl-wrap"><table class="ent-tbl"><thead><tr><th>'+(en?'Project':'專案名稱')+'</th><th>'+(en?'Client / Brand':'客戶／品牌')+'</th><th>'+(en?'Season':'年度')+'</th><th>'+(en?'Status':'狀態')+'</th><th>'+(en?'Notes':'備註')+'</th></tr></thead><tbody>'
+      + projects.map(p => '<tr><td><b>'+esc(p.name)+'</b></td><td>'+esc(clientName(p.clientId)+' / '+brandName(p.brandId))+'</td><td>'+esc(p.season)+'</td><td><span class="ent-pill '+p.status+'">'+statusLabel(p.status)+'</span></td><td>'+esc(p.notes||'—')+'</td></tr>').join('')
+      + '</tbody></table></div></div>';
+
+    document.getElementById('ec-add-btn')?.addEventListener('click', () => {
+      const name = (document.getElementById('ec-name')?.value || '').trim();
+      if(!name) return;
+      const c = { id:uid('CL'), name, code:(document.getElementById('ec-code')?.value||name.slice(0,4)).trim().toUpperCase(), region:(document.getElementById('ec-reg')?.value||'').trim(), notes:(document.getElementById('ec-note')?.value||'').trim(), active:true };
+      state.clients.push(c);
+      addAudit('CREATE', 'CLIENT', c.name);
+      renderAll();
+    });
+    document.getElementById('eb-add-btn')?.addEventListener('click', () => {
+      const name = (document.getElementById('eb-name')?.value || '').trim();
+      const cid = document.getElementById('eb-client')?.value;
+      if(!name || !cid) return;
+      const b = { id:uid('BR'), clientId:cid, name, code:(document.getElementById('eb-code')?.value||name.slice(0,3)).trim().toUpperCase(), notes:(document.getElementById('eb-note')?.value||'').trim() };
+      state.brands.push(b);
+      addAudit('CREATE', 'BRAND', b.name + ' -> ' + clientName(cid));
+      renderAll();
+    });
+    document.getElementById('ep-add-btn')?.addEventListener('click', () => {
+      const name = (document.getElementById('ep-name')?.value || '').trim();
+      const brSel = document.getElementById('ep-brand');
+      const bid = brSel?.value;
+      const cid = brSel?.selectedOptions[0]?.dataset.cid;
+      if(!name || !bid || !cid) return;
+      const p = { id:uid('PRJ'), clientId:cid, brandId:bid, name, season:(document.getElementById('ep-season')?.value||'MY27').trim(), status:'active', owner:session.username, notes:(document.getElementById('ep-note')?.value||'').trim() };
+      state.projects.push(p);
+      addAudit('CREATE', 'PROJECT', p.name);
+      renderAll();
+    });
+    body.querySelectorAll('[data-ec-scope]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeClientId = btn.dataset.ecScope;
+        state.activeBrandId = 'ALL';
+        addAudit('SCOPE_SWITCH', 'CLIENT', clientName(state.activeClientId));
+        renderAll();
+      });
+    });
+    body.querySelectorAll('[data-ec-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if(!confirm(en ? 'Delete this client?' : '確定刪除此客戶？')) return;
+        const id = btn.dataset.ecDel;
+        const nm = clientName(id);
+        state.clients = state.clients.filter(c => c.id !== id);
+        if(state.activeClientId === id) state.activeClientId = 'ALL';
+        addAudit('DELETE', 'CLIENT', nm);
+        renderAll();
+      });
+    });
+    body.querySelectorAll('[data-eb-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if(!confirm(en ? 'Delete this brand?' : '確定刪除此品牌？')) return;
+        const id = btn.dataset.ebDel;
+        const nm = brandName(id);
+        state.brands = state.brands.filter(b => b.id !== id);
+        addAudit('DELETE', 'BRAND', nm);
+        renderAll();
+      });
+    });
+  }
+
+  // ---- TAB 2: Platforms / Models / Trims ----
+  function renderPlatformsTab(body){
+    const en = isEn();
+    const canEdit = canEditCore();
+    const models = state.models.filter(m => matchClient(m.clientId) && matchBrand(m.brandId));
+
+    const addPltHtml = canEdit ? (
+      '<div class="ent-grid-form">'
+      + '<div class="ent-field"><label>'+(en?'Platform Code':'平台圖號')+'</label><input id="epl-code" placeholder="FG-ROAD-27"></div>'
+      + '<div class="ent-field"><label>'+(en?'Platform Name':'平台名稱')+'</label><input id="epl-name" placeholder="700C Carbon Aero"></div>'
+      + '<div class="ent-field"><label>'+(en?'Wheel / Axle':'輪徑／軸規')+'</label><input id="epl-axle" placeholder="700C / 12x142 TA"></div>'
+      + '<div class="ent-field"><label>'+(en?'BB / Brake':'五通／煞車介面')+'</label><input id="epl-bb" placeholder="T47 / Flat Mount"></div>'
+      + '<div><button type="button" class="btn" id="epl-add-btn" style="width:100%">'+(en?'+ Add Platform':'＋ 新增共用平台')+'</button></div>'
+      + '</div>'
+    ) : '';
+
+    const addModHtml = canEdit ? (
+      '<div class="ent-grid-form">'
+      + '<div class="ent-field"><label>'+(en?'Base Platform':'基礎共用平台')+'</label><select id="em-plt">'+state.platforms.map(p=>'<option value="'+p.id+'">'+esc(p.name+' ('+p.code+')')+'</option>').join('')+'</select></div>'
+      + '<div class="ent-field"><label>'+(en?'Project':'歸屬專案')+'</label><select id="em-prj">'+state.projects.map(p=>'<option value="'+p.id+'" data-cid="'+p.clientId+'" data-bid="'+p.brandId+'">'+esc(brandName(p.brandId)+' · '+p.name)+'</option>').join('')+'</select></div>'
+      + '<div class="ent-field"><label>'+(en?'Model Name':'車款名稱')+'</label><input id="em-name" placeholder="e.g. Arkose"></div>'
+      + '<div class="ent-field"><label>'+(en?'Trim / Spec':'衍生配置')+'</label><input id="em-trim" placeholder="e.g. R3 (GRX 1x12s)"></div>'
+      + '<div class="ent-field"><label>'+(en?'Target FOB (USD)':'目標 FOB (USD)')+'</label><input type="number" id="em-fob" value="550"></div>'
+      + '<div><button type="button" class="btn" id="em-add-btn" style="width:100%">'+(en?'+ Derive Model/Trim':'＋ 衍生車款配置')+'</button></div>'
+      + '</div>'
+    ) : '';
+
+    body.innerHTML =
+      '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Shared Platforms':'共用基礎平台（車架／幾何／標準介面）')+'</div></div>'+addPltHtml
+      + '<div class="ent-tbl-wrap"><table class="ent-tbl"><thead><tr><th>'+(en?'Drawing #':'圖號')+'</th><th>'+(en?'Platform':'平台名稱')+'</th><th>'+(en?'Wheel / Axle':'輪徑／軸規')+'</th><th>'+(en?'BB / Brake':'五通／煞車')+'</th><th>'+(en?'Models':'衍生車款數')+'</th><th>'+(en?'Actions':'操作')+'</th></tr></thead><tbody>'
+      + state.platforms.map(p => {
+        const cnt = state.models.filter(m => m.platformId === p.id).length;
+        return '<tr><td><code>'+esc(p.code)+'</code></td><td><b>'+esc(p.name)+'</b></td><td>'+esc((p.wheel||'')+' · '+(p.axle||''))+'</td><td>'+esc((p.bb||'')+' · '+(p.brake||''))+'</td><td>'+cnt+'</td><td>'
+          + (p.geoKey ? '<button type="button" class="ent-tb-btn" data-open-geo="'+esc(p.geoKey)+'">'+(en?'Open Frame Geo':'開啟車架幾何')+'</button>' : '—')
+          + '</td></tr>';
+      }).join('')
+      + '</tbody></table></div></div>'
+
+      + '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Derived Models & Trims':'衍生車款與配置')+'</div></div>'+addModHtml
+      + '<div class="ent-tbl-wrap"><table class="ent-tbl"><thead><tr><th>'+(en?'Platform':'來源平台')+'</th><th>'+(en?'Brand / Project':'品牌／專案')+'</th><th>'+(en?'Model / Trim':'車款／配置')+'</th><th>'+(en?'BOM Ref':'對應 BOM')+'</th><th>'+(en?'Target FOB':'目標價')+'</th><th>'+(en?'Status':'狀態')+'</th></tr></thead><tbody>'
+      + models.map(m => {
+        const plt = state.platforms.find(x => x.id === m.platformId);
+        return '<tr><td><code>'+esc(plt?plt.code:m.platformId)+'</code></td><td>'+esc(brandName(m.brandId)+' · '+projectName(m.projectId))+'</td><td><b>'+esc(m.name)+'</b> <span class="muted">'+esc(m.trim)+'</span></td><td><code>'+esc(m.bomRef||'—')+'</code></td><td>USD $'+Number(m.targetFob||0).toLocaleString()+'</td><td><span class="ent-pill '+m.status+'">'+statusLabel(m.status)+'</span></td></tr>';
+      }).join('')
+      + '</tbody></table></div></div>';
+
+    document.getElementById('epl-add-btn')?.addEventListener('click', () => {
+      const code = (document.getElementById('epl-code')?.value||'').trim();
+      const name = (document.getElementById('epl-name')?.value||'').trim();
+      if(!code || !name) return;
+      state.platforms.push({ id:uid('PLT'), code, name, wheel:'', axle:(document.getElementById('epl-axle')?.value||'').trim(), bb:(document.getElementById('epl-bb')?.value||'').trim(), brake:'', geoKey:'' });
+      addAudit('CREATE', 'PLATFORM', code + ' ' + name);
+      renderAll();
+    });
+    document.getElementById('em-add-btn')?.addEventListener('click', () => {
+      const name = (document.getElementById('em-name')?.value||'').trim();
+      const prjSel = document.getElementById('em-prj');
+      const opt = prjSel?.selectedOptions[0];
+      if(!name || !opt) return;
+      state.models.push({
+        id:uid('MOD'),
+        platformId:document.getElementById('em-plt')?.value,
+        clientId:opt.dataset.cid, brandId:opt.dataset.bid, projectId:opt.value,
+        name, trim:(document.getElementById('em-trim')?.value||'').trim(),
+        bomRef:'', targetFob:Number(document.getElementById('em-fob')?.value)||0, status:'draft'
+      });
+      addAudit('CREATE', 'MODEL_TRIM', name);
+      renderAll();
+    });
+    body.querySelectorAll('[data-open-geo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if(typeof window.fmLoadPresetByKey === 'function') window.fmLoadPresetByKey(btn.dataset.openGeo);
+        else { const tb = document.querySelector('.tab-btn[data-tab="frame"]'); if(tb) tb.click(); }
+      });
+    });
+  }
+
+  // ---- TAB 3: Parts / Suppliers / Quotes (with Supplier Self-Service!) ----
+  function renderSuppliersTab(body){
+    const en = isEn();
+    const u = curUser();
+    const supRole = isSupplierRole();
+    const canEdit = canEditCore() || supRole;
+    const fx = getFx();
+    const quotes = supRole
+      ? state.supplierQuotes.filter(q => q.supplierId === u.supplierId)
+      : state.supplierQuotes;
+
+    const addSupHtml = (!supRole && canEditCore()) ? (
+      '<div class="ent-grid-form">'
+      + '<div class="ent-field"><label>'+(en?'Supplier Name':'供應商名稱')+'</label><input id="es-name" placeholder="e.g. PROWHEEL"></div>'
+      + '<div class="ent-field"><label>'+(en?'Code':'代碼')+'</label><input id="es-code" placeholder="PW"></div>'
+      + '<div class="ent-field"><label>'+(en?'Currency':'幣別')+'</label><select id="es-cur"><option>USD</option><option>NTD</option><option>RMB</option><option>JPY</option><option>EUR</option></select></div>'
+      + '<div class="ent-field"><label>'+(en?'Lead Days':'交期（天）')+'</label><input type="number" id="es-lead" value="45"></div>'
+      + '<div><button type="button" class="btn" id="es-add-btn" style="width:100%">'+(en?'+ Add Supplier':'＋ 新增供應商')+'</button></div>'
+      + '</div>'
+    ) : '';
+
+    const supSelectHtml = supRole
+      ? '<input type="hidden" id="esq-sup" value="'+u.supplierId+'"><input value="'+esc(supplierName(u.supplierId))+'" disabled>'
+      : '<select id="esq-sup">'+state.suppliers.map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join('')+'</select>';
+
+    const addQuoteHtml = canEdit ? (
+      '<div class="ent-grid-form">'
+      + '<div class="ent-field"><label>'+(en?'Supplier':'供應商')+'</label>'+supSelectHtml+'</div>'
+      + '<div class="ent-field"><label>'+(en?'Internal Part No.':'內部料號')+'</label><input id="esq-ino" placeholder="RD-U2000"></div>'
+      + '<div class="ent-field"><label>'+(en?'Vendor Part No.':'供應商料號')+'</label><input id="esq-vno" placeholder="ARDU2000GS"></div>'
+      + '<div class="ent-field"><label>'+(en?'Part Name':'品名')+'</label><input id="esq-name" placeholder="Shimano RD"></div>'
+      + '<div class="ent-field"><label>'+(en?'Currency':'幣別')+'</label><select id="esq-cur"><option>USD</option><option>NTD</option><option>RMB</option><option>JPY</option><option>EUR</option></select></div>'
+      + '<div class="ent-field"><label>'+(en?'Unit Cost (blank=TBD)':'單價（留空＝待補價）')+'</label><input type="number" step="0.01" id="esq-cost"></div>'
+      + '<div class="ent-field"><label>MOQ</label><input type="number" id="esq-moq" value="100"></div>'
+      + '<div class="ent-field"><label>'+(en?'Lead Days':'交期')+'</label><input type="number" id="esq-lead" value="60"></div>'
+      + '<div><button type="button" class="btn" id="esq-add-btn" style="width:100%">'+(supRole?(en?'Submit Quote':'提報新報價'):(en?'+ Add Quote':'＋ 新增報價'))+'</button></div>'
+      + '</div>'
+    ) : '';
+
+    const parts = getPartsArray();
+    const sharedPartsPreview = !supRole ? (
+      '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Part Master Lookup & Sharing':'內部料號查詢／共用檢查（即時串接主檔 '+parts.length.toLocaleString()+' 筆）')+'</div>'
+      + '<input type="search" id="epm-q" placeholder="'+(en?'Search part no., name, category...':'搜尋料號、品名、分類…')+'" style="background:#0b1220;color:#f8fafc;border:1px solid rgba(148,163,184,.35);border-radius:7px;padding:5px 9px;font-size:12px;min-width:220px">'
+      + '</div><div id="epm-results" class="ent-tbl-wrap"></div></div>'
+    ) : '';
+
+    body.innerHTML =
+      (!supRole ? '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Suppliers':'供應商名錄')+'</div></div>'+addSupHtml
+      + '<div class="ent-tbl-wrap"><table class="ent-tbl"><thead><tr><th>'+(en?'Code':'代碼')+'</th><th>'+(en?'Supplier':'供應商名稱')+'</th><th>'+(en?'Region':'地區')+'</th><th>'+(en?'Currency':'幣別')+'</th><th>'+(en?'Lead Days':'交期')+'</th></tr></thead><tbody>'
+      + state.suppliers.map(s => '<tr><td><code>'+esc(s.code)+'</code></td><td><b>'+esc(s.name)+'</b></td><td>'+esc(s.region||'—')+'</td><td>'+esc(s.currency)+'</td><td>'+esc(s.leadDays||'—')+'</td></tr>').join('')
+      + '</tbody></table></div></div>' : '')
+
+      + '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(supRole?(en?'My Component Quotes & RFQ':'我的零件報價與待回覆詢價'):(en?'Supplier Quotes':'零件／供應商報價管理'))+'</div></div>'+addQuoteHtml
+      + '<div class="ent-tbl-wrap"><table class="ent-tbl"><thead><tr><th>'+(en?'Supplier':'供應商')+'</th><th>'+(en?'Internal No.':'內部料號')+'</th><th>'+(en?'Vendor No.':'供應商料號')+'</th><th>'+(en?'Part Name':'品名')+'</th><th>'+(en?'Unit Cost':'單價')+'</th><th>USD Eq.</th><th>MOQ</th><th>'+(en?'Status':'狀態')+'</th><th>'+(en?'Actions':'操作')+'</th></tr></thead><tbody>'
+      + quotes.map(q => {
+        const hasPrice = q.unitCost !== null && q.unitCost !== '' && isFinite(Number(q.unitCost));
+        const usdEq = hasPrice ? ('$' + toUsd(q.unitCost, q.currency, fx).toFixed(2)) : (en ? 'TBD' : '待補價');
+        const costStr = hasPrice ? (q.currency + ' ' + Number(q.unitCost).toLocaleString()) : '<span style="color:#fcd34d">'+(en?'TBD':'待補價')+'</span>';
+        return '<tr><td>'+esc(supplierName(q.supplierId))+'</td><td><code>'+esc(q.internalNo)+'</code></td><td><code>'+esc(q.vendorNo||'—')+'</code></td><td>'+esc(q.partName||'—')+'</td><td>'+costStr+'</td><td>'+usdEq+'</td><td>'+q.moq+'</td><td><span class="ent-pill '+q.status+'">'+statusLabel(q.status)+'</span></td><td>'
+          + (canApprove() && q.status === 'pending' ? '<button type="button" class="ent-tb-btn ok" data-sq-app="'+q.id+'">'+(en?'Approve':'核准')+'</button> ' : '')
+          + (canEdit ? '<button type="button" class="ent-tb-btn" data-sq-upd="'+q.id+'">'+(en?'Edit Price':'更新報價')+'</button>' : '')
+          + '</td></tr>';
+      }).join('')
+      + '</tbody></table></div></div>'
+      + sharedPartsPreview;
+
+    document.getElementById('es-add-btn')?.addEventListener('click', () => {
+      const name = (document.getElementById('es-name')?.value||'').trim();
+      if(!name) return;
+      state.suppliers.push({ id:uid('SUP'), name, code:(document.getElementById('es-code')?.value||name.slice(0,3)).toUpperCase(), region:'', currency:document.getElementById('es-cur')?.value||'USD', leadDays:Number(document.getElementById('es-lead')?.value)||45 });
+      addAudit('CREATE', 'SUPPLIER', name);
+      renderAll();
+    });
+    document.getElementById('esq-add-btn')?.addEventListener('click', () => {
+      const ino = (document.getElementById('esq-ino')?.value||'').trim();
+      const rawCost = (document.getElementById('esq-cost')?.value||'').trim();
+      if(!ino) return;
+      const q = {
+        id:uid('SQ'),
+        supplierId:document.getElementById('esq-sup')?.value,
+        internalNo:ino,
+        vendorNo:(document.getElementById('esq-vno')?.value||'').trim(),
+        partName:(document.getElementById('esq-name')?.value||'').trim(),
+        currency:document.getElementById('esq-cur')?.value||'USD',
+        unitCost:rawCost === '' ? null : Number(rawCost),
+        moq:Number(document.getElementById('esq-moq')?.value)||100,
+        leadDays:Number(document.getElementById('esq-lead')?.value)||60,
+        validUntil:'2027-12-31',
+        status:supRole ? 'pending' : (rawCost === '' ? 'pending' : 'active'),
+        note:''
+      };
+      state.supplierQuotes.unshift(q);
+      addAudit('QUOTE_SUBMIT', 'SUPPLIER_QUOTE', q.internalNo + ' (' + (q.unitCost === null ? 'TBD' : q.currency+' '+q.unitCost) + ')');
+      renderAll();
+    });
+    body.querySelectorAll('[data-sq-app]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = state.supplierQuotes.find(x => x.id === btn.dataset.sqApp);
+        if(!q) return;
+        q.status = 'active';
+        addAudit('APPROVE', 'SUPPLIER_QUOTE', q.internalNo);
+        renderAll();
+      });
+    });
+    body.querySelectorAll('[data-sq-upd]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = state.supplierQuotes.find(x => x.id === btn.dataset.sqUpd);
+        if(!q) return;
+        const val = prompt((en ? 'Enter new unit cost ('+q.currency+', leave blank for TBD):' : '輸入新單價（'+q.currency+'，留空為待補價）：'), q.unitCost === null ? '' : String(q.unitCost));
+        if(val === null) return;
+        q.unitCost = val.trim() === '' ? null : Number(val);
+        q.status = supRole ? 'pending' : (q.unitCost === null ? 'pending' : 'active');
+        addAudit('UPDATE', 'SUPPLIER_QUOTE', q.internalNo + ' -> ' + (q.unitCost === null ? 'TBD' : q.currency+' '+q.unitCost));
+        renderAll();
+      });
+    });
+
+    const pSearch = document.getElementById('epm-q');
+    const pRes = document.getElementById('epm-results');
+    const renderPartHits = () => {
+      if(!pRes) return;
+      const kw = (pSearch?.value || '').trim().toLowerCase();
+      const hits = kw ? parts.filter(p => (p.no+' '+(p.name||'')+' '+(p.cat||'')).toLowerCase().includes(kw)).slice(0, 20) : parts.slice(0, 12);
+      pRes.innerHTML = '<table class="ent-tbl"><thead><tr><th>'+(en?'Part No.':'料號')+'</th><th>'+(en?'Category':'分類')+'</th><th>'+(en?'Name':'品名')+'</th><th>'+(en?'Ref Price':'參考價')+'</th><th>'+(en?'Shared Quotes':'關聯報價')+'</th></tr></thead><tbody>'
+        + hits.map(p => {
+          const qc = state.supplierQuotes.filter(q => String(q.internalNo).toUpperCase() === String(p.no).toUpperCase()).length;
+          const cStr = (p.cost === null || p.cost === undefined || p.cost === '') ? (en?'TBD':'待補價') : ((p.cur||p.curr||'NTD')+' '+p.cost);
+          return '<tr><td><code>'+esc(p.no)+'</code></td><td>'+esc(p.cat||'—')+'</td><td>'+esc((p.name||'').slice(0,48))+'</td><td>'+esc(cStr)+'</td><td>'+qc+'</td></tr>';
+        }).join('') + '</tbody></table>';
+    };
+    if(pSearch) pSearch.addEventListener('input', renderPartHits);
+    renderPartHits();
+  }
+
+  // ---- TAB 4: Multi-Mode BOM (EBOM / MBOM / SBOM) + Version / Approval / ECO ----
+  function renderBomsEcoTab(body){
+    const en = isEn();
+    const canEdit = canEditCore();
+    const canApp = canApprove();
+    const boms = state.bomRecords.filter(b => matchClient(b.clientId) && matchBrand(b.brandId));
+    const ecos = state.ecos.filter(e => matchClient(e.clientId));
+
+    const addBomHtml = canEdit ? (
+      '<div class="ent-grid-form">'
+      + '<div class="ent-field"><label>'+(en?'Model / Trim':'車款／配置')+'</label><select id="ebm-mod">'+state.models.map(m=>'<option value="'+m.id+'" data-cid="'+m.clientId+'" data-bid="'+m.brandId+'" data-pid="'+m.projectId+'">'+esc(brandName(m.brandId)+' · '+m.name+' '+m.trim)+'</option>').join('')+'</select></div>'
+      + '<div class="ent-field"><label>'+(en?'BOM Mode':'BOM 模式')+'</label><select id="ebm-mode"><option value="EBOM">EBOM ('+(en?'Engineering':'工程')+')</option><option value="MBOM">MBOM ('+(en?'Manufacturing':'製造')+')</option><option value="SBOM">SBOM ('+(en?'Sales/Quote':'銷售報價')+')</option></select></div>'
+      + '<div class="ent-field"><label>'+(en?'Version':'版本')+'</label><input id="ebm-ver" value="v1.0"></div>'
+      + '<div class="ent-field"><label>'+(en?'BOM Ref ID':'關聯 BOM ID')+'</label><input id="ebm-ref" placeholder="PN-ARKOSE-1"></div>'
+      + '<div class="ent-field"><label>'+(en?'Note':'說明')+'</label><input id="ebm-note"></div>'
+      + '<div><button type="button" class="btn" id="ebm-add-btn" style="width:100%">'+(en?'+ Add BOM Ver.':'＋ 新增 BOM 版本')+'</button></div>'
+      + '</div>'
+    ) : '';
+
+    const addEcoHtml = canEdit ? (
+      '<div class="ent-grid-form">'
+      + '<div class="ent-field"><label>'+(en?'Target BOM':'目標 BOM')+'</label><select id="eeco-bom">'+boms.map(b=>'<option value="'+b.id+'" data-cid="'+b.clientId+'">'+esc(b.id+' · '+b.mode+' '+b.version)+'</option>').join('')+'</select></div>'
+      + '<div class="ent-field"><label>'+(en?'Change Title':'變更主旨')+'</label><input id="eeco-title" placeholder="Swap rotor / fork / tire"></div>'
+      + '<div class="ent-field"><label>'+(en?'From → To':'原規格 → 新規格')+'</label><input id="eeco-diff" placeholder="SM-RT30 -> SM-RT76"></div>'
+      + '<div class="ent-field"><label>'+(en?'Cost Delta (USD)':'預估成本差 (USD)')+'</label><input type="number" step="0.01" id="eeco-delta" value="0"></div>'
+      + '<div><button type="button" class="btn" id="eeco-add-btn" style="width:100%">'+(en?'+ Submit ECO':'＋ 提出工程變更 ECO')+'</button></div>'
+      + '</div>'
+    ) : '';
+
+    body.innerHTML =
+      '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Multi-Mode BOM Versions (EBOM / MBOM / SBOM)':'三種 BOM 並存管理（EBOM 工程 / MBOM 製造 / SBOM 銷售報價）')+'</div></div>'+addBomHtml
+      + '<div class="ent-tbl-wrap"><table class="ent-tbl"><thead><tr><th>ID</th><th>'+(en?'Mode':'模式')+'</th><th>'+(en?'Version':'版本')+'</th><th>'+(en?'Brand / Project':'品牌／專案')+'</th><th>'+(en?'BOM Ref':'關聯 BOM')+'</th><th>'+(en?'Status':'核准狀態')+'</th><th>'+(en?'Actions':'操作')+'</th></tr></thead><tbody>'
+      + boms.map(b => '<tr><td><code>'+esc(b.id)+'</code></td><td><span class="ent-pill '+b.mode.toLowerCase()+'">'+esc(b.mode)+'</span></td><td><b>'+esc(b.version)+'</b></td><td>'+esc(brandName(b.brandId)+' · '+projectName(b.projectId))+'</td><td><code>'+esc(b.bomRef||'—')+'</code></td><td><span class="ent-pill '+b.status+'">'+statusLabel(b.status)+'</span></td><td>'
+        + (canEdit && b.status === 'draft' ? '<button type="button" class="ent-tb-btn warn" data-bm-rev="'+b.id+'">'+(en?'Submit':'送審')+'</button> ' : '')
+        + (canApp && (b.status === 'review' || b.status === 'draft') ? '<button type="button" class="ent-tb-btn ok" data-bm-app="'+b.id+'">'+(en?'Approve':'核准')+'</button> ' : '')
+        + (canApp && b.status === 'approved' ? '<button type="button" class="ent-tb-btn" data-bm-rel="'+b.id+'">'+(en?'Release':'凍結發行')+'</button>' : '')
+        + '</td></tr>').join('')
+      + '</tbody></table></div></div>'
+
+      + '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Engineering Change Orders (ECO)':'工程變更單（ECO）紀錄與核准')+'</div></div>'+addEcoHtml
+      + '<div class="ent-tbl-wrap"><table class="ent-tbl"><thead><tr><th>ECO</th><th>BOM</th><th>'+(en?'Change':'變更內容')+'</th><th>'+(en?'From → To':'異動明細')+'</th><th>'+(en?'Cost Δ':'成本影響')+'</th><th>'+(en?'Status':'狀態')+'</th><th>'+(en?'Actions':'操作')+'</th></tr></thead><tbody>'
+      + ecos.map(e => '<tr><td><code>'+esc(e.id)+'</code></td><td><code>'+esc(e.bomRecordId)+'</code></td><td><b>'+esc(e.title)+'</b></td><td>'+esc((e.fromVal||'')+' → '+(e.toVal||''))+'</td><td>'+(Number(e.costDeltaUsd)>=0?'+':'')+'$'+Number(e.costDeltaUsd||0).toFixed(2)+'</td><td><span class="ent-pill '+e.status+'">'+statusLabel(e.status)+'</span></td><td>'
+        + (canApp && e.status === 'pending' ? '<button type="button" class="ent-tb-btn ok" data-eco-app="'+e.id+'">'+(en?'Approve':'核准')+'</button> <button type="button" class="ent-tb-btn danger" data-eco-rej="'+e.id+'">'+(en?'Reject':'退回')+'</button>' : '—')
+        + '</td></tr>').join('')
+      + '</tbody></table></div></div>';
+
+    document.getElementById('ebm-add-btn')?.addEventListener('click', () => {
+      const opt = document.getElementById('ebm-mod')?.selectedOptions[0];
+      if(!opt) return;
+      const b = {
+        id:uid('BOMR'), clientId:opt.dataset.cid, brandId:opt.dataset.bid, projectId:opt.dataset.pid, modelId:opt.value,
+        mode:document.getElementById('ebm-mode')?.value||'EBOM',
+        version:(document.getElementById('ebm-ver')?.value||'v1.0').trim(),
+        status:'draft',
+        bomRef:(document.getElementById('ebm-ref')?.value||'').trim(),
+        updatedBy:session.username, updatedAt:nowStr(),
+        note:(document.getElementById('ebm-note')?.value||'').trim()
+      };
+      state.bomRecords.unshift(b);
+      addAudit('CREATE', 'BOM', b.id + ' ' + b.mode + ' ' + b.version);
+      renderAll();
+    });
+    document.getElementById('eeco-add-btn')?.addEventListener('click', () => {
+      const title = (document.getElementById('eeco-title')?.value||'').trim();
+      const opt = document.getElementById('eeco-bom')?.selectedOptions[0];
+      if(!title || !opt) return;
+      const parts = (document.getElementById('eeco-diff')?.value||'').split(/->|→/);
+      const eco = {
+        id:uid('ECO'), bomRecordId:opt.value, clientId:opt.dataset.cid, title,
+        fromVal:(parts[0]||'').trim(), toVal:(parts[1]||'').trim(),
+        reason:'', costDeltaUsd:Number(document.getElementById('eeco-delta')?.value)||0,
+        status:'pending', requestedBy:session.username, createdAt:nowStr()
+      };
+      state.ecos.unshift(eco);
+      addAudit('ECO', 'ECO', eco.id + ' ' + title);
+      renderAll();
+    });
+    body.querySelectorAll('[data-bm-rev]').forEach(btn => btn.addEventListener('click', () => {
+      const b = state.bomRecords.find(x => x.id === btn.dataset.bmRev);
+      if(b){ b.status = 'review'; b.updatedAt = nowStr(); b.updatedBy = session.username; addAudit('UPDATE', 'BOM', b.id + ' -> review'); renderAll(); }
+    }));
+    body.querySelectorAll('[data-bm-app]').forEach(btn => btn.addEventListener('click', () => {
+      const b = state.bomRecords.find(x => x.id === btn.dataset.bmApp);
+      if(b){ b.status = 'approved'; b.updatedAt = nowStr(); b.updatedBy = session.username; addAudit('APPROVE', 'BOM', b.id + ' -> approved'); renderAll(); }
+    }));
+    body.querySelectorAll('[data-bm-rel]').forEach(btn => btn.addEventListener('click', () => {
+      const b = state.bomRecords.find(x => x.id === btn.dataset.bmRel);
+      if(b){ b.status = 'released'; b.updatedAt = nowStr(); b.updatedBy = session.username; addAudit('APPROVE', 'BOM', b.id + ' -> released'); renderAll(); }
+    }));
+    body.querySelectorAll('[data-eco-app]').forEach(btn => btn.addEventListener('click', () => {
+      const e = state.ecos.find(x => x.id === btn.dataset.ecoApp);
+      if(e){ e.status = 'approved'; addAudit('APPROVE', 'ECO', e.id + ' approved'); renderAll(); }
+    }));
+    body.querySelectorAll('[data-eco-rej]').forEach(btn => btn.addEventListener('click', () => {
+      const e = state.ecos.find(x => x.id === btn.dataset.ecoRej);
+      if(e){ e.status = 'rejected'; addAudit('REJECT', 'ECO', e.id + ' rejected'); renderAll(); }
+    }));
+  }
+
+  // ---- TAB 5: Costing & Customer Quotes (linked to FX & Supplier Cost Structure) ----
+  function renderCostingTab(body){
+    const en = isEn();
+    const cs = getActiveCs();
+    const fx = cs.fx || getFx();
+    const canEdit = canEditCore();
+    const hideCost = isClientRole();
+    const quotes = state.customerQuotes.filter(q => matchClient(q.clientId) && matchBrand(q.brandId));
+
+    const calcHtml = (!hideCost && canEdit) ? (
+      '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Live Cost Roll-up & Quote Builder':'成本試算與客戶報價產生器（連動全域匯率與供應商成本結構）')+'</div>'
+      + '<span class="ent-pill released">'+esc((en?cs.supplierNameEn:cs.supplierNameZh)+' · USD/NTD '+fx.NTD)+'</span></div>'
+      + '<div class="ent-grid-form">'
+      + '<div class="ent-field"><label>'+(en?'Model / Trim':'報價車款')+'</label><select id="eqc-mod">'+state.models.map(m=>'<option value="'+m.id+'" data-cid="'+m.clientId+'" data-bid="'+m.brandId+'" data-pid="'+m.projectId+'">'+esc(brandName(m.brandId)+' · '+m.name+' '+m.trim)+'</option>').join('')+'</select></div>'
+      + '<div class="ent-field"><label>'+(en?'Order Qty':'訂單數量')+'</label><input type="number" id="eqc-qty" value="300" min="1"></div>'
+      + '<div class="ent-field"><label>'+(en?'Parts Cost (USD)':'零件材料費 (USD)')+'</label><input type="number" step="0.01" id="eqc-parts" value="260"></div>'
+      + '<div class="ent-field"><label>'+(en?'Processing / Asm (NTD)':'加工／組裝費 (NTD)')+'</label><input type="number" id="eqc-proc" value="700"></div>'
+      + '<div class="ent-field"><label>'+(en?'Packing / Box (NTD)':'包裝費 (NTD)')+'</label><input type="number" id="eqc-pack" value="125"></div>'
+      + '<div class="ent-field"><label>'+(en?'Tooling Total (USD)':'模具總攤提 (USD)')+'</label><input type="number" id="eqc-tool" value="1500"></div>'
+      + '<div class="ent-field"><label>'+(en?'Logistics / FOB (NTD)':'物流運費 (NTD)')+'</label><input type="number" id="eqc-log" value="155"></div>'
+      + '<div class="ent-field"><label>'+(en?'Admin / OH (%)':'管理費率 (%)')+'</label><input type="number" step="0.5" id="eqc-adm" value="5"></div>'
+      + '<div class="ent-field"><label>'+(en?'Target Margin (%)':'目標毛利率 (%)')+'</label><input type="number" step="0.5" id="eqc-mgn" value="16"></div>'
+      + '</div>'
+      + '<div id="eqc-live-summary" class="ent-banner" style="margin-bottom:10px"></div>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+      + '<button type="button" class="btn" id="eqc-save-btn">'+(en?'Save Customer Quote':'儲存正式客戶報價單')+'</button>'
+      + '<button type="button" class="ent-tb-btn" id="eqc-export-csv">'+(en?'Export Quotes CSV':'匯出報價 CSV')+'</button>'
+      + '</div></div>'
+    ) : '';
+
+    body.innerHTML = calcHtml
+      + '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Customer Quotes':'客戶報價紀錄')+'</div></div>'
+      + '<div class="ent-tbl-wrap"><table class="ent-tbl"><thead><tr><th>'+(en?'Quote #':'報價單號')+'</th><th>'+(en?'Client / Brand':'客戶／品牌')+'</th><th>Qty</th>'
+      + (!hideCost ? '<th>'+(en?'Unit Cost':'單位總成本')+'</th><th>'+(en?'Margin':'毛利率')+'</th>' : '')
+      + '<th>'+(en?'FOB Quote (USD)':'FOB 報價 (USD)')+'</th><th>'+(en?'Valid Until':'效期')+'</th><th>'+(en?'Status':'狀態')+'</th><th>'+(en?'Actions':'操作')+'</th></tr></thead><tbody>'
+      + quotes.map(q => '<tr><td><code>'+esc(q.id)+'</code></td><td>'+esc(clientName(q.clientId)+' / '+brandName(q.brandId))+'</td><td>'+q.qty+'</td>'
+        + (!hideCost ? '<td>$'+Number(q.unitCostUsd||0).toFixed(2)+'</td><td>'+Number(q.marginPct||0).toFixed(1)+'%</td>' : '')
+        + '<td><b style="color:#6ee7b7">$'+Number(q.quotedFobUsd||0).toFixed(2)+'</b></td><td>'+esc(q.validUntil)+'</td><td><span class="ent-pill '+q.status+'">'+statusLabel(q.status)+'</span></td><td>'
+        + (canApprove() && q.status === 'draft' ? '<button type="button" class="ent-tb-btn ok" data-qt-send="'+q.id+'">'+(en?'Mark Sent':'標記已寄出')+'</button>' : '—')
+        + '</td></tr>').join('')
+      + '</tbody></table></div></div>';
+
+    const readCalc = () => {
+      const n = (id, fb) => { const v = parseFloat(document.getElementById(id)?.value); return isFinite(v) ? v : fb; };
+      const qty = Math.max(1, n('eqc-qty', 300));
+      const partsUsd = n('eqc-parts', 260);
+      const procUsd = n('eqc-proc', 700) / (fx.NTD || 30);
+      const packUsd = n('eqc-pack', 125) / (fx.NTD || 30);
+      const toolUsd = n('eqc-tool', 0) / qty;
+      const logUsd = n('eqc-log', 155) / (fx.NTD || 30);
+      const admPct = n('eqc-adm', 5);
+      const intPct = cs.intPct || 5;
+      const warPct = cs.warPct || 1;
+      const mgnPct = Math.min(80, Math.max(0, n('eqc-mgn', 16)));
+      const sub = partsUsd + procUsd + packUsd + toolUsd + logUsd;
+      const feesUsd = partsUsd * ((admPct + intPct + warPct) / 100);
+      const unitCostUsd = sub + feesUsd;
+      const quotedFobUsd = unitCostUsd / (1 - mgnPct / 100);
+      return { qty, partsUsd, procUsd, packUsd, toolUsd, logUsd, admPct, intPct, warPct, mgnPct, feesUsd, unitCostUsd, quotedFobUsd };
+    };
+    const updateSummary = () => {
+      const el = document.getElementById('eqc-live-summary');
+      if(!el) return;
+      const r = readCalc();
+      el.innerHTML = en
+        ? ('Parts <b>$'+r.partsUsd.toFixed(2)+'</b> + Proc <b>$'+r.procUsd.toFixed(2)+'</b> + Pack <b>$'+r.packUsd.toFixed(2)+'</b> + Tooling/u <b>$'+r.toolUsd.toFixed(2)+'</b> + Logistics <b>$'+r.logUsd.toFixed(2)+'</b> + Admin/Int/War ('+(r.admPct+r.intPct+r.warPct).toFixed(1)+'%) <b>$'+r.feesUsd.toFixed(2)+'</b> = Unit Cost <b>$'+r.unitCostUsd.toFixed(2)+'</b> → Suggested FOB ('+r.mgnPct+'% margin): <b style="color:#6ee7b7">USD $'+r.quotedFobUsd.toFixed(2)+'</b>')
+        : ('零件 <b>$'+r.partsUsd.toFixed(2)+'</b> ＋ 加工 <b>$'+r.procUsd.toFixed(2)+'</b> ＋ 包裝 <b>$'+r.packUsd.toFixed(2)+'</b> ＋ 模具攤提 <b>$'+r.toolUsd.toFixed(2)+'</b> ＋ 物流 <b>$'+r.logUsd.toFixed(2)+'</b> ＋ 管理/利率/保固 ('+(r.admPct+r.intPct+r.warPct).toFixed(1)+'%) <b>$'+r.feesUsd.toFixed(2)+'</b> ＝ 單位成本 <b>$'+r.unitCostUsd.toFixed(2)+'</b> → 建議 FOB 報價（毛利 '+r.mgnPct+'%）：<b style="color:#6ee7b7">USD $'+r.quotedFobUsd.toFixed(2)+'</b>');
+    };
+    ['eqc-qty','eqc-parts','eqc-proc','eqc-pack','eqc-tool','eqc-log','eqc-adm','eqc-mgn'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', updateSummary);
+    });
+    updateSummary();
+
+    document.getElementById('eqc-save-btn')?.addEventListener('click', () => {
+      const opt = document.getElementById('eqc-mod')?.selectedOptions[0];
+      if(!opt) return;
+      const r = readCalc();
+      const q = {
+        id:uid('QT'), clientId:opt.dataset.cid, brandId:opt.dataset.bid, projectId:opt.dataset.pid,
+        modelId:opt.value, bomMode:'SBOM', bomVersion:'v1.0', qty:r.qty,
+        partsUsd:r.partsUsd, procNtd:Number(document.getElementById('eqc-proc')?.value)||0,
+        packNtd:Number(document.getElementById('eqc-pack')?.value)||0,
+        toolingTotalUsd:Number(document.getElementById('eqc-tool')?.value)||0,
+        logisticsNtd:Number(document.getElementById('eqc-log')?.value)||0,
+        adminPct:r.admPct, intPct:r.intPct, warPct:r.warPct, marginPct:r.mgnPct,
+        unitCostUsd:r.unitCostUsd, quotedFobUsd:r.quotedFobUsd,
+        validUntil:'2027-06-30', status:'draft', createdAt:nowStr()
+      };
+      state.customerQuotes.unshift(q);
+      addAudit('CREATE', 'CUSTOMER_QUOTE', q.id + ' FOB $' + q.quotedFobUsd.toFixed(2));
+      renderAll();
+    });
+    document.getElementById('eqc-export-csv')?.addEventListener('click', () => {
+      const hdr = ['QuoteID','Client','Brand','Qty','UnitCostUSD','MarginPct','FOBQuoteUSD','ValidUntil','Status'];
+      const rows = quotes.map(q => [q.id, clientName(q.clientId), brandName(q.brandId), q.qty, q.unitCostUsd.toFixed(2), q.marginPct, q.quotedFobUsd.toFixed(2), q.validUntil, q.status].map(v => '"'+String(v).replace(/"/g,'""')+'"').join(','));
+      downloadFile('\uFEFF' + [hdr.join(',')].concat(rows).join('\r\n'), 'customer_quotes.csv', 'text/csv;charset=utf-8;');
+      addAudit('BACKUP_EXPORT', 'QUOTE_CSV', quotes.length + ' quotes');
+    });
+    body.querySelectorAll('[data-qt-send]').forEach(btn => btn.addEventListener('click', () => {
+      const q = state.customerQuotes.find(x => x.id === btn.dataset.qtSend);
+      if(q){ q.status = 'sent'; addAudit('UPDATE', 'CUSTOMER_QUOTE', q.id + ' -> sent'); renderAll(); }
+    }));
+  }
+
+  // ---- TAB 6: Backup / Users & Roles / Audit Log ----
+  function renderAdminTab(body){
+    const en = isEn();
+    const isAdm = canManageUsers();
+
+    const usersHtml = '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Users & Role Permissions (RBAC)':'多人帳號與角色權限管理（RBAC）')+'</div></div>'
+      + (isAdm ? (
+        '<div class="ent-grid-form">'
+        + '<div class="ent-field"><label>'+(en?'Username':'登入帳號')+'</label><input id="eu-user" placeholder="buyer2"></div>'
+        + '<div class="ent-field"><label>'+(en?'Password':'密碼')+'</label><input type="password" id="eu-pass" placeholder="••••••"></div>'
+        + '<div class="ent-field"><label>'+(en?'Display Name':'顯示名稱')+'</label><input id="eu-name" placeholder="Client Buyer"></div>'
+        + '<div class="ent-field"><label>'+(en?'Role':'角色')+'</label><select id="eu-role"><option value="admin">admin</option><option value="manager">manager</option><option value="engineer">engineer</option><option value="client">client</option><option value="supplier">supplier</option></select></div>'
+        + '<div class="ent-field"><label>'+(en?'Bind Client / Supplier':'綁定客戶／供應商')+'</label><select id="eu-bind"><option value="">—</option>'
+        + state.clients.map(c=>'<option value="CL:'+c.id+'">[Client] '+esc(c.name)+'</option>').join('')
+        + state.suppliers.map(s=>'<option value="SUP:'+s.id+'">[Supplier] '+esc(s.name)+'</option>').join('')
+        + '</select></div>'
+        + '<div><button type="button" class="btn" id="eu-add-btn" style="width:100%">'+(en?'+ Add User':'＋ 新增帳號')+'</button></div>'
+        + '</div>'
+      ) : '<div class="ent-banner warn">'+(en?'Only Admin accounts can add or disable users.':'僅「系統管理員 (admin)」可新增或停用帳號。')+'</div>')
+      + '<div class="ent-tbl-wrap"><table class="ent-tbl"><thead><tr><th>'+(en?'Username':'帳號')+'</th><th>'+(en?'Name':'名稱')+'</th><th>'+(en?'Role':'角色')+'</th><th>'+(en?'Data Scope':'資料隔離綁定')+'</th><th>'+(en?'Status':'狀態')+'</th><th>'+(en?'Actions':'操作')+'</th></tr></thead><tbody>'
+      + state.users.map(u => {
+        const sc = u.clientId ? clientName(u.clientId) : (u.supplierId ? supplierName(u.supplierId) : (en?'Global / All':'全域'));
+        return '<tr><td><code>'+esc(u.username)+'</code></td><td>'+esc(u.displayName)+'</td><td><span class="ent-role-badge '+u.role+'">'+esc(roleLabel(u.role))+'</span></td><td>'+esc(sc)+'</td><td><span class="ent-pill '+(u.active!==false?'active':'expired')+'">'+(u.active!==false?statusLabel('active'):(en?'Disabled':'停用'))+'</span></td><td>'
+          + (isAdm && u.username !== 'admin' ? '<button type="button" class="ent-tb-btn danger" data-eu-tog="'+u.id+'">'+(u.active!==false?(en?'Disable':'停用'):(en?'Enable':'啟用'))+'</button>' : '—')
+          + '</td></tr>';
+      }).join('')
+      + '</tbody></table></div></div>';
+
+    const backupHtml = '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Full Workspace Backup / Import / Export':'資料備份匯出與還原（JSON）')+'</div></div>'
+      + '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">'
+      + '<button type="button" class="btn" id="ebk-export">'+(en?'Export Full Backup (JSON)':'匯出完整備份（JSON）')+'</button>'
+      + '<label class="ent-tb-btn warn" style="cursor:pointer;padding:8px 14px">'+(en?'Import Backup (JSON)':'匯入還原備份（JSON）')+'<input type="file" id="ebk-import" accept="application/json,.json" style="display:none"></label>'
+      + '<button type="button" class="ent-tb-btn" id="eaud-csv">'+(en?'Export Audit Log (CSV)':'匯出稽核紀錄（CSV）')+'</button>'
+      + '</div></div>';
+
+    const auditHtml = '<div class="ent-card"><div class="ent-card-head"><div class="ent-card-title">'+(en?'Operation Audit Log':'操作稽核紀錄')+' ('+state.auditLog.length+')</div>'
+      + '<input type="search" id="eaud-q" placeholder="'+(en?'Filter user, action, detail...':'篩選帳號、動作、明細…')+'" style="background:#0b1220;color:#f8fafc;border:1px solid rgba(148,163,184,.35);border-radius:7px;padding:5px 9px;font-size:12px;min-width:220px">'
+      + '</div><div id="eaud-tbl" class="ent-tbl-wrap"></div></div>';
+
+    body.innerHTML = backupHtml + usersHtml + auditHtml;
+
+    document.getElementById('eu-add-btn')?.addEventListener('click', () => {
+      const un = (document.getElementById('eu-user')?.value||'').trim();
+      const pw = document.getElementById('eu-pass')?.value||'';
+      if(!un || !pw) return;
+      if(state.users.some(x => x.username === un)){ alert(en?'Username already exists.':'帳號已存在。'); return; }
+      const r = document.getElementById('eu-role')?.value||'client';
+      const bind = document.getElementById('eu-bind')?.value||'';
+      state.users.push({
+        id:uid('U'), username:un, passHash:quickHash(pw),
+        displayName:(document.getElementById('eu-name')?.value||un).trim(),
+        role:r,
+        clientId:bind.startsWith('CL:') ? bind.slice(3) : null,
+        supplierId:bind.startsWith('SUP:') ? bind.slice(4) : null,
+        active:true
+      });
+      addAudit('CREATE', 'USER', un + ' (' + r + ')');
+      renderAll();
+    });
+    body.querySelectorAll('[data-eu-tog]').forEach(btn => btn.addEventListener('click', () => {
+      const u = state.users.find(x => x.id === btn.dataset.euTog);
+      if(u){ u.active = (u.active === false); addAudit('UPDATE', 'USER', u.username + ' active=' + u.active); renderAll(); }
+    }));
+
+    document.getElementById('ebk-export')?.addEventListener('click', () => {
+      addAudit('BACKUP_EXPORT', 'FULL_JSON', 'Exported workspace backup');
+      const payload = { exportedAt:nowStr(), enterprise:state, globalFx:getFx(), activeCostStruct:getActiveCs() };
+      downloadFile(JSON.stringify(payload, null, 2), 'bike_db_enterprise_backup_' + new Date().toISOString().slice(0,10) + '.json', 'application/json;charset=utf-8');
+    });
+    document.getElementById('ebk-import')?.addEventListener('change', (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if(!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || '{}'));
+          const ent = data.enterprise || data;
+          if(!Array.isArray(ent.clients) || !Array.isArray(ent.users)) throw new Error('Invalid schema');
+          if(!confirm(en ? 'Replace current workspace data with this backup?' : '確定以此備份檔覆蓋目前工作台資料？')) return;
+          state = ent;
+          addAudit('BACKUP_IMPORT', 'FULL_JSON', 'Imported ' + f.name);
+          renderAll();
+        } catch(e){
+          alert(en ? 'Invalid backup JSON file.' : '備份檔格式無效，無法匯入。');
+        }
+      };
+      reader.readAsText(f);
+    });
+    document.getElementById('eaud-csv')?.addEventListener('click', () => {
+      const hdr = ['Timestamp','User','Role','Action','Entity','Scope','Detail'];
+      const rows = state.auditLog.map(a => [a.ts,a.user,a.role,a.action,a.entity,a.scope,a.detail].map(v => '"'+String(v||'').replace(/"/g,'""')+'"').join(','));
+      downloadFile('\uFEFF' + [hdr.join(',')].concat(rows).join('\r\n'), 'audit_log.csv', 'text/csv;charset=utf-8;');
+    });
+
+    const aq = document.getElementById('eaud-q');
+    const at = document.getElementById('eaud-tbl');
+    const drawAudit = () => {
+      if(!at) return;
+      const kw = (aq?.value||'').trim().toLowerCase();
+      const rows = (kw ? state.auditLog.filter(a => (a.user+' '+a.action+' '+a.entity+' '+a.detail).toLowerCase().includes(kw)) : state.auditLog).slice(0, 80);
+      at.innerHTML = '<table class="ent-tbl"><thead><tr><th>'+(en?'Time':'時間')+'</th><th>'+(en?'User':'帳號')+'</th><th>'+(en?'Action':'動作')+'</th><th>'+(en?'Entity':'對象')+'</th><th>'+(en?'Scope':'範圍')+'</th><th>'+(en?'Detail':'明細')+'</th></tr></thead><tbody>'
+        + rows.map(a => '<tr><td style="white-space:nowrap">'+esc(a.ts)+'</td><td>'+esc(a.user)+'</td><td><code>'+esc(a.action)+'</code></td><td>'+esc(a.entity)+'</td><td>'+esc(a.scope)+'</td><td>'+esc(a.detail)+'</td></tr>').join('')
+        + '</tbody></table>';
+    };
+    aq?.addEventListener('input', drawAudit);
+    drawAudit();
+  }
+
+  // ============================================================================
+  // Init & Event Wiring
+  // ============================================================================
+  function initEnterprise(){
+    // Wire topbar events
+    document.getElementById('ent-tb-client')?.addEventListener('change', (e) => {
+      if(isClientRole() || isSupplierRole() || isGuest()) return;
+      state.activeClientId = e.target.value;
+      state.activeBrandId = 'ALL';
+      addAudit('SCOPE_SWITCH', 'CLIENT', state.activeClientId);
+      renderAll();
+    });
+    document.getElementById('ent-tb-brand')?.addEventListener('change', (e) => {
+      if(isSupplierRole() || isGuest()) return;
+      state.activeBrandId = e.target.value;
+      addAudit('SCOPE_SWITCH', 'BRAND', state.activeBrandId);
+      renderAll();
+    });
+    document.getElementById('ent-tb-open-hub')?.addEventListener('click', () => {
+      const tb = document.querySelector('.tab-btn[data-tab="enterprise"]');
+      if(tb) tb.click();
+    });
+    document.getElementById('ent-tb-login-btn')?.addEventListener('click', openLoginModal);
+    document.getElementById('ent-tb-logout-btn')?.addEventListener('click', () => {
+      addAudit('LOGOUT', 'AUTH', (session && session.username) || '');
+      session = null;
+      saveSession();
+      renderAll();
+      openLoginModal();
+    });
+    document.getElementById('ent-modal-close')?.addEventListener('click', closeLoginModal);
+    document.getElementById('ent-login-submit')?.addEventListener('click', doLogin);
+    document.getElementById('ent-login-pass')?.addEventListener('keydown', (e) => { if(e.key === 'Enter') doLogin(); });
+    document.querySelectorAll('.ent-subtab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeSubTab = btn.dataset.esub;
+        renderAll();
+      });
+    });
+    document.addEventListener('langchange', renderAll);
+    window.addEventListener('bike-lang-change', renderAll);
+
+    // Expose safe API for other modules if needed
+    window.BIKE_ENTERPRISE = {
+      getState: () => state,
+      getCurrentUser: curUser,
+      addAudit,
+      openLoginModal,
+      refresh: renderAll
+    };
+
+    // Capture-phase guard for disallowed tabs
+    const tabsContainer = document.querySelector('.tabs');
+    if(tabsContainer && !tabsContainer.dataset.rbacBound){
+      tabsContainer.dataset.rbacBound = '1';
+      tabsContainer.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('.tab-btn') : null;
+        if(!btn) return;
+        const tid = btn.dataset.tab || '';
+        if(!isTabAllowedForRole(tid)){
+          e.preventDefault();
+          e.stopPropagation();
+          if(isGuest()) openLoginModal();
+        }
+      }, true);
+    }
+
+    // Re-apply role visibility whenever a dynamic batch BOM tab is mounted
+    const tabsWrap = document.querySelector('.tabs .wrap');
+    if(tabsWrap && typeof MutationObserver !== 'undefined'){
+      const mo = new MutationObserver(() => applyRoleTabAccess());
+      mo.observe(tabsWrap, { childList: true });
+    }
+
+    renderAll();
+    applyRoleTabAccess();
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initEnterprise);
+  else initEnterprise();
 })();
 </script>
 </body>
