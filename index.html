@@ -736,43 +736,53 @@ tr.bom-issue-subrow.warn > td{background:rgba(120,53,15,.18)!important;box-shado
 
 /* === Enterprise Multi-Client / Brand / Supplier Workspace === */
 #ent-topbar {
-  background: linear-gradient(90deg, rgba(15,23,42,.96), rgba(30,41,59,.92));
-  border-bottom: 1px solid rgba(56,189,248,.28);
-  padding: 7px 0;
-  font-size: 12.5px;
-  color: #cbd5e1;
+  background: linear-gradient(90deg, rgba(15,23,42,.98), rgba(30,41,59,.95));
+  border-bottom: 1.5px solid rgba(56,189,248,.38);
+  padding: 14px 0;
+  min-height: 68px;
+  font-size: 16px;
+  color: #e2e8f0;
   position: relative;
   z-index: 30;
+  display: flex;
+  align-items: center;
 }
 #ent-topbar .ent-tb-inner {
-  max-width: 1260px;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 18px;
   flex-wrap: wrap;
 }
-.ent-tb-group { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.ent-tb-group { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+#ent-tb-user-lbl { font-size:17px; font-weight:700; color:#f8fafc; letter-spacing:.2px; }
+#ent-tb-client-lbl, #ent-tb-brand-lbl { font-size:15px !important; font-weight:600; color:#cbd5e1 !important; }
 .ent-role-badge {
-  display:inline-flex; align-items:center; gap:4px;
-  padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700;
-  background:rgba(56,189,248,.16); color:#7dd3fc; border:1px solid rgba(56,189,248,.38);
+  display:inline-flex; align-items:center; gap:5px;
+  padding:6px 16px; border-radius:999px; font-size:14.5px; font-weight:700;
+  background:rgba(56,189,248,.18); color:#7dd3fc; border:1px solid rgba(56,189,248,.45);
+  line-height:1.2;
 }
-.ent-role-badge.admin { background:rgba(244,63,94,.16); color:#fda4af; border-color:rgba(244,63,94,.42); }
-.ent-role-badge.manager { background:rgba(245,158,11,.16); color:#fcd34d; border-color:rgba(245,158,11,.42); }
-.ent-role-badge.engineer { background:rgba(16,185,129,.16); color:#6ee7b7; border-color:rgba(16,185,129,.42); }
-.ent-role-badge.client { background:rgba(168,85,247,.16); color:#d8b4fe; border-color:rgba(168,85,247,.42); }
-.ent-role-badge.supplier { background:rgba(249,115,22,.16); color:#fdba74; border-color:rgba(249,115,22,.42); }
+.ent-role-badge.admin { background:rgba(244,63,94,.18); color:#fda4af; border-color:rgba(244,63,94,.48); }
+.ent-role-badge.manager { background:rgba(245,158,11,.18); color:#fcd34d; border-color:rgba(245,158,11,.48); }
+.ent-role-badge.engineer { background:rgba(16,185,129,.18); color:#6ee7b7; border-color:rgba(16,185,129,.48); }
+.ent-role-badge.client { background:rgba(168,85,247,.18); color:#d8b4fe; border-color:rgba(168,85,247,.48); }
+.ent-role-badge.supplier { background:rgba(249,115,22,.18); color:#fdba74; border-color:rgba(249,115,22,.48); }
 .ent-tb-select {
-  background:#0b1220; color:#f8fafc; border:1px solid rgba(148,163,184,.35);
-  border-radius:6px; padding:3px 8px; font-size:12px; max-width:190px;
+  background:#0b1220; color:#f8fafc; border:1px solid rgba(148,163,184,.45);
+  border-radius:8px; padding:8px 14px; font-size:15px; font-weight:600;
+  min-width:210px; max-width:300px; height:42px; cursor:pointer;
 }
+.ent-tb-select:focus { outline:none; border-color:#38bdf8; box-shadow:0 0 0 2px rgba(56,189,248,.25); }
 .ent-tb-btn {
-  cursor:pointer; background:rgba(56,189,248,.14); color:#7dd3fc;
-  border:1px solid rgba(56,189,248,.38); border-radius:6px;
-  padding:3px 10px; font-size:12px; font-weight:600; white-space:nowrap;
+  cursor:pointer; background:rgba(56,189,248,.16); color:#7dd3fc;
+  border:1px solid rgba(56,189,248,.45); border-radius:8px;
+  padding:8px 18px; font-size:15px; font-weight:700; white-space:nowrap;
+  height:42px; display:inline-flex; align-items:center; justify-content:center;
 }
 .ent-tb-btn:hover { background:rgba(56,189,248,.26); }
 .ent-tb-btn.warn { background:rgba(245,158,11,.14); color:#fcd34d; border-color:rgba(245,158,11,.42); }
@@ -908,6 +918,717 @@ body.role-hide-prices #bom-add-form {
   display:none !important;
 }
 </style>
+<style id="sidebar-contrast-theme">
+/* === High-Contrast Admin Shell (Dark Sidebar + Crisp Light Workspace) === */
+:root{
+  --bg:#e9eef4;
+  --panel:#ffffff;
+  --panel2:#f8fafc;
+  --line:#cbd5e1;
+  --ink:#090d16;
+  --sub:#334155;
+  --accent:#0f766e;
+  --accent2:#059669;
+  --amber:#b45309;
+  --chip:#edf2f5;
+  --sb-bg:#0a1218;
+  --sb-bg2:#112029;
+  --sb-active:#0f766e;
+  --sb-line:rgba(255,255,255,.09);
+  --sb-ink:#ffffff;
+  --sb-muted:#cbd5e1;
+  --sb-accent:#34d399;
+  --sb-w:256px;
+}
+
+body{
+  background:var(--bg) !important;
+  color:var(--ink) !important;
+  min-height:100vh;
+}
+
+/* Hide legacy wide dark hero (title/brand moved into dark sidebar) */
+header.hero{ display:none !important; }
+
+/* Fixed Left Dark Sidebar */
+nav.tabs{
+  position:fixed !important;
+  top:0 !important; left:0 !important; bottom:0 !important;
+  width:var(--sb-w) !important;
+  background:var(--sb-bg) !important;
+  border-right:1px solid #0b1419 !important;
+  border-bottom:none !important;
+  backdrop-filter:none !important;
+  z-index:60 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  padding:0 !important;
+  transition:transform .22s ease;
+}
+nav.tabs::-webkit-scrollbar{ width:6px; }
+nav.tabs::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.15); border-radius:6px; }
+
+.sb-brand{
+  display:flex; align-items:center; gap:11px;
+  padding:18px 18px 14px;
+}
+.sb-logo{
+  width:36px; height:36px; border-radius:10px; flex:0 0 36px;
+  background:linear-gradient(135deg,#6ee7b7,#10b981);
+  color:#082f27; font-weight:900; font-size:18px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 8px rgba(16,185,129,.35);
+}
+.sb-brand-title{
+  font-size:14.5px; font-weight:800; color:#f8fafc; line-height:1.25;
+}
+.sb-brand-sub{
+  font-size:10px; letter-spacing:1.1px; color:var(--sb-muted); text-transform:uppercase; margin-top:2px;
+}
+.sb-workspace-card{
+  margin:2px 14px 12px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--sb-line);
+}
+.sb-ws-name{ font-size:12.5px; font-weight:700; color:#e2e8f0; }
+.sb-ws-sub{ font-size:11px; color:#94a3b8; margin-top:2px; }
+
+.sb-section-lbl{
+  font-size:10.5px; font-weight:700; letter-spacing:1.2px;
+  color:#64748b; text-transform:uppercase;
+  padding:8px 18px 6px;
+}
+
+nav.tabs .wrap{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:3px !important;
+  padding:0 10px 14px !important;
+  margin:0 !important;
+  max-width:none !important;
+  overflow:visible !important;
+  flex:1 1 auto;
+}
+
+nav.tabs .tab-btn{
+  width:100% !important;
+  min-height:40px !important;
+  padding:8px 12px !important;
+  border-radius:8px !important;
+  border:1px solid transparent !important;
+  border-left:3px solid transparent !important;
+  background:transparent !important;
+  color:#b6c4d1 !important;
+  font-size:13.5px !important;
+  font-weight:500 !important;
+  text-align:left !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:9px !important;
+  white-space:normal !important;
+  line-height:1.3 !important;
+  transition:background .15s ease, color .15s ease;
+}
+nav.tabs .tab-btn::before{
+  content:"•";
+  font-size:14px;
+  opacity:.55;
+  width:16px;
+  text-align:center;
+  flex:0 0 16px;
+}
+nav.tabs .tab-btn[data-tab="overview"]::before{ content:"▦"; font-size:13px; }
+nav.tabs .tab-btn[data-tab="anatomy"]::before{ content:"🚲"; font-size:12px; }
+nav.tabs .tab-btn[data-tab="frame"]::before{ content:"📐"; font-size:12px; }
+nav.tabs .tab-btn[data-tab="bom"]::before{ content:"▤"; font-size:13px; }
+nav.tabs .tab-btn[data-tab="demo"]::before{ content:"⇄"; font-size:13px; }
+nav.tabs .tab-btn[data-tab="bike"]::before{ content:"⚙"; font-size:13px; }
+nav.tabs .tab-btn[data-tab="oshw"]::before{ content:"⬡"; font-size:13px; }
+nav.tabs .tab-btn[data-tab="schema"]::before{ content:"⛁"; font-size:13px; }
+nav.tabs .tab-btn[data-tab="jev"]::before{ content:"✦"; font-size:13px; }
+nav.tabs .tab-btn[data-tab="pinnacle"]::before{ content:"◈"; font-size:13px; }
+
+nav.tabs .tab-btn:hover{
+  background:var(--sb-bg2) !important;
+  color:#f8fafc !important;
+}
+nav.tabs .tab-btn.active{
+  background:var(--sb-active) !important;
+  color:#ffffff !important;
+  font-weight:700 !important;
+  border-color:rgba(255,255,255,.08) !important;
+  border-left:3px solid var(--sb-accent) !important;
+  box-shadow:0 2px 6px rgba(0,0,0,.22);
+}
+nav.tabs .tab-btn.active::before{
+  opacity:1;
+  color:var(--sb-accent);
+}
+
+.sb-footer{
+  padding:14px 18px 18px;
+  border-top:1px solid var(--sb-line);
+  font-size:11px;
+  color:#64748b;
+  line-height:1.5;
+  margin-top:auto;
+}
+
+/* Role-gated sidebar tabs must actually hide despite display:flex !important */
+nav.tabs .tab-btn.role-hidden,
+nav.tabs .tab-btn[style*="display: none"],
+nav.tabs .tab-btn[style*="display:none"]{
+  display:none !important;
+}
+
+/* Pin dark Enterprise RBAC Topbar to the top on scroll & shift right of fixed left sidebar */
+#ent-topbar{
+  position:sticky !important;
+  top:0 !important;
+  z-index:50 !important;
+  margin-left:var(--sb-w) !important;
+  width:auto !important;
+  box-sizing:border-box !important;
+  box-shadow:0 4px 16px rgba(9,13,22,.28) !important;
+}
+#ent-topbar .ent-tb-inner{
+  padding:0 28px !important;
+  box-sizing:border-box !important;
+}
+html{ scroll-padding-top:calc(var(--ent-tb-h, 68px) + 64px); }
+@media(max-width:960px){
+  #ent-topbar{ margin-left:0 !important; }
+}
+
+/* Sticky High-Contrast White Topbar (sits directly beneath pinned #ent-topbar) */
+.sb-topbar{
+  position:sticky; top:var(--ent-tb-h, 68px); z-index:40;
+  margin-left:var(--sb-w);
+  height:56px;
+  background:#ffffff;
+  border-bottom:1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 24px;
+  gap:12px;
+}
+.sb-topbar-left{ display:flex; align-items:center; gap:10px; min-width:0; }
+.sb-menu-btn{
+  display:none;
+  width:36px; height:36px; border-radius:8px;
+  background:#f1f5f9; border:1px solid var(--line); color:#0f172a;
+  font-size:18px; cursor:pointer; align-items:center; justify-content:center;
+}
+.sb-breadcrumb{
+  font-size:13.5px; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.sb-breadcrumb b{ color:#0f172a; font-weight:700; }
+.sb-topbar-right{ display:flex; align-items:center; gap:10px; flex:0 0 auto; }
+.sb-demo-pill{
+  font-size:12px; font-weight:600; color:#0f766e;
+  background:#ecfdf5; border:1px solid #a7f3d0;
+  padding:4px 11px; border-radius:999px;
+}
+
+/* Move language toggle cleanly inside topbar */
+.lang-toggle-fixed{
+  position:static !important;
+  top:auto !important; right:auto !important;
+  background:#f1f5f9 !important;
+  border:1px solid #cbd5e1 !important;
+  box-shadow:none !important;
+  padding:3px !important;
+  border-radius:999px !important;
+}
+.lang-toggle .lang-btn{
+  color:#475569 !important;
+  font-weight:700 !important;
+  font-size:12.5px !important;
+  padding:4px 12px !important;
+  border-radius:999px !important;
+}
+.lang-toggle .lang-btn.active{
+  background:#0f766e !important;
+  color:#ffffff !important;
+}
+
+/* Main Content Area Shifted Right */
+main.wrap{
+  margin-left:var(--sb-w) !important;
+  margin-right:0 !important;
+  max-width:none !important;
+  width:auto !important;
+  box-sizing:border-box !important;
+  padding:24px 28px 60px 32px !important;
+}
+footer{
+  margin-left:var(--sb-w) !important;
+  background:#ffffff;
+  border-top:1px solid var(--line) !important;
+  color:#64748b !important;
+}
+
+/* Typography & Panels on Light Canvas */
+main h2{ color:#0f172a !important; font-weight:800; letter-spacing:-.2px; }
+main h3{ color:#0f766e !important; }
+main h4{ color:#0f172a !important; }
+main .muted{ color:#475569 !important; }
+main a{ color:#0f766e !important; }
+
+/* Cards, Tables & Structural Blocks */
+main .card,
+main .query-bar,
+main .an-gen-bar,
+main .bsc-kpi,
+main .bsc-chart-box,
+main .bom-model-card,
+main .bom-summary-strip,
+main .ov-stat-card,
+main #bom-global-fx-wrap,
+main #bom-spec-cost-wrap,
+main #batch-bom-box{
+  background:#ffffff !important;
+  border:1px solid #d5dfe6 !important;
+  color:#0f172a !important;
+  box-shadow:0 1px 3px rgba(15,23,42,.05), 0 4px 14px rgba(15,23,42,.03) !important;
+}
+main #bom-global-fx-wrap{
+  border-left:4px solid #d97706 !important;
+  background:#fffdf7 !important;
+}
+main #bom-spec-cost-wrap{
+  border-left:4px solid #0f766e !important;
+}
+main #batch-bom-box{
+  border-left:4px solid #0284c7 !important;
+}
+main .an-gen-bar{
+  border-left:4px solid #0f766e !important;
+}
+
+main .ov-hero-banner{
+  background:linear-gradient(135deg,#ecfdf5 0%,#f0f9ff 55%,#fefce8 100%) !important;
+  border:1px solid #bae6fd !important;
+}
+main .ov-hero-banner h2{
+  background:none !important;
+  -webkit-background-clip:initial !important;
+  background-clip:initial !important;
+  color:#0f172a !important;
+}
+main .ov-hero-banner .muted{ color:#334155 !important; }
+
+main .bsc-field{
+  background:#f8fafc !important;
+  border:1px solid #cbd5e1 !important;
+}
+main .bsc-field label{ color:#334155 !important; font-weight:600; }
+main .bsc-title{ color:#0f172a !important; }
+main .bsc-sub{ color:#475569 !important; }
+main .bsc-note{
+  background:#f0fdfa !important;
+  border-left:4px solid #0f766e !important;
+  color:#1e293b !important;
+}
+main .bsc-badge{
+  background:#e0f2fe !important;
+  color:#0369a1 !important;
+  border-color:#7dd3fc !important;
+}
+main .bsc-badge.ok{
+  background:#dcfce7 !important;
+  color:#166534 !important;
+  border-color:#86efac !important;
+}
+main .bsc-badge.warn{
+  background:#fef3c7 !important;
+  color:#92400e !important;
+  border-color:#fcd34d !important;
+}
+main .bsc-mini-btn,
+main .bsc-collapse-btn{
+  background:#f0fdfa !important;
+  color:#0f766e !important;
+  border:1px solid #99f6e4 !important;
+  font-weight:700 !important;
+}
+main .bsc-mini-btn:hover,
+main .bsc-collapse-btn:hover{
+  background:#ccfbf1 !important;
+}
+main .bsc-collapsed-summary{
+  background:#fef3c7 !important;
+  color:#92400e !important;
+  border:1px solid #fcd34d !important;
+}
+
+/* Tables */
+main table{
+  background:#ffffff !important;
+  border:1px solid var(--line);
+  color:#0f172a !important;
+}
+main th{
+  background:#f1f5f9 !important;
+  color:#1e293b !important;
+  border-bottom:1px solid #cbd5e1 !important;
+  font-weight:700 !important;
+}
+main td{
+  color:#334155 !important;
+  border-bottom:1px solid #e2e8f0 !important;
+}
+main tbody tr:hover td{
+  background:#f8fafc !important;
+}
+
+/* Inputs, Selects, Textareas */
+main input[type="text"],
+main input[type="number"],
+main input[type="search"],
+main select,
+main textarea,
+main .bom-input,
+main .field select{
+  background:#ffffff !important;
+  color:#0f172a !important;
+  border:1px solid #cbd5e1 !important;
+}
+main input::placeholder,
+main textarea::placeholder{
+  color:#94a3b8 !important;
+}
+main input:focus,
+main select:focus,
+main textarea:focus{
+  outline:none !important;
+  border-color:#0f766e !important;
+  box-shadow:0 0 0 3px rgba(15,118,110,.14) !important;
+}
+
+/* Buttons */
+main .btn{
+  background:#0f766e !important;
+  color:#ffffff !important;
+  border:1px solid #0f766e !important;
+}
+main .btn:hover{
+  background:#115e59 !important;
+}
+main .btn.sec{
+  background:#ffffff !important;
+  color:#1e293b !important;
+  border:1px solid #cbd5e1 !important;
+}
+main .btn.sec:hover{
+  background:#f1f5f9 !important;
+  color:#0f172a !important;
+}
+main .btn.an-gen-btn{
+  background:#0f766e !important;
+  border-color:#0f766e !important;
+  color:#ffffff !important;
+}
+
+/* Code / Pre blocks remain dark slate for readability */
+main pre{
+  background:#111d24 !important;
+  color:#e2e8f0 !important;
+  border:1px solid #1e293b !important;
+}
+main code{
+  background:#eef2f6;
+  color:#0f172a;
+  padding:1px 5px;
+  border-radius:4px;
+}
+main pre code{ background:transparent; color:inherit; padding:0; }
+
+/* Tags / Chips / Callouts */
+main .chip,
+main .spec-tag{
+  background:#edf2f5 !important;
+  border-color:#cbd5e1 !important;
+  color:#0f766e !important;
+}
+main .callout{
+  background:#f0fdfa !important;
+  border-left:4px solid #0f766e !important;
+  color:#1e293b !important;
+}
+main .ver.on{ background:#dcfce7 !important; color:#166534 !important; }
+main .ver.off{ background:#f1f5f9 !important; color:#475569 !important; }
+
+/* === Strict High-Contrast Polarity (Dark BG => Light Text, Light BG => Dark Text) === */
+:root{
+  --bg:#e9eef4 !important;
+  --panel:#ffffff !important;
+  --panel2:#f8fafc !important;
+  --line:#cbd5e1 !important;
+  --ink:#090d16 !important;
+  --sub:#334155 !important;
+  --accent:#0f766e !important;
+  --accent2:#047857 !important;
+  --amber:#92400e !important;
+  --chip:#e2e8f0 !important;
+}
+
+body{
+  background:#e9eef4 !important;
+  color:#090d16 !important;
+}
+
+/* Deep Dark Left Sidebar -> Bright White / Light Text */
+nav.tabs{
+  background:#0a1218 !important;
+  color:#ffffff !important;
+  border-right:2px solid #04080b !important;
+  box-shadow:4px 0 18px rgba(0,0,0,.28) !important;
+}
+nav.tabs .tab-btn{
+  color:#e2e8f0 !important;
+}
+nav.tabs .tab-btn:hover{
+  color:#ffffff !important;
+  background:#172a36 !important;
+}
+nav.tabs .tab-btn.active{
+  color:#ffffff !important;
+  background:#0f766e !important;
+  border-color:#14b8a6 !important;
+  font-weight:700 !important;
+  box-shadow:0 2px 10px rgba(15,118,110,.45) !important;
+}
+nav.tabs .sb-brand-title,
+nav.tabs .sb-ws-name{ color:#ffffff !important; }
+nav.tabs .sb-brand-sub,
+nav.tabs .sb-ws-sub,
+nav.tabs .sb-section-lbl,
+nav.tabs .sb-footer{ color:#cbd5e1 !important; }
+nav.tabs .sb-workspace-card{
+  background:#112029 !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+}
+
+/* Crisp White Topbar -> Deep Dark Text */
+.sb-topbar{
+  background:#ffffff !important;
+  border-bottom:1.5px solid #cbd5e1 !important;
+  box-shadow:0 2px 10px rgba(9,13,22,.06) !important;
+}
+.sb-breadcrumb{ color:#334155 !important; font-weight:500 !important; }
+.sb-breadcrumb b{ color:#090d16 !important; font-weight:800 !important; }
+.sb-menu-btn{
+  background:#f1f5f9 !important;
+  color:#090d16 !important;
+  border:1.5px solid #94a3b8 !important;
+}
+
+/* Light Workspace Cards, Panels, RBAC Enterprise Cards, Tables -> Deep Dark Text */
+main section.panel,
+main .card,
+main .ent-card,
+main .bsc-kpi,
+main .bom-model-card,
+main .bom-summary-strip,
+main .an-gen-bar,
+main .an-stage,
+main #batch-bom-box,
+main #bom-global-fx-wrap,
+main #bom-spec-cost-wrap,
+main #bsc-custom-editor,
+main details{
+  background:#ffffff !important;
+  color:#090d16 !important;
+  border:1.5px solid #cbd5e1 !important;
+  box-shadow:0 2px 10px rgba(15,23,42,.06) !important;
+}
+main #bom-global-fx-wrap{
+  background:#fffdf5 !important;
+  border:1.5px solid #d97706 !important;
+}
+main .bom-model-card.active{
+  background:#ecfdf5 !important;
+  border:2px solid #0f766e !important;
+  box-shadow:0 0 0 3px rgba(15,118,110,.2) !important;
+}
+main details > summary{
+  color:#090d16 !important;
+  border-bottom:1px solid #e2e8f0;
+}
+
+/* Convert inline dark-rgba container backgrounds inside main to crisp light surfaces */
+main [style*="background:rgba(15,23,42"],
+main [style*="background: rgba(15,23,42"],
+main [style*="background:rgba(30,41,59"],
+main [style*="background: rgba(30,41,59"],
+main [style*="background:rgba(7,13,25"],
+main [style*="background: rgba(7,13,25"],
+main [style*="background:#0b1220"],
+main [style*="background: #0b1220"],
+main [style*="background:#0f172a"],
+main [style*="background: #0f172a"],
+main [style*="background:#070d19"],
+main [style*="background: #070d19"],
+main [style*="background:#1e293b"],
+main [style*="background: #1e293b"]{
+  background:#f8fafc !important;
+  border-color:#cbd5e1 !important;
+  color:#090d16 !important;
+}
+main [style*="background:rgba(120,53,15"]{
+  background:#fffbeb !important;
+  border-color:#f59e0b !important;
+  color:#78350f !important;
+}
+main [style*="background:rgba(127,29,29"]{
+  background:#fef2f2 !important;
+  border-color:#ef4444 !important;
+  color:#7f1d1d !important;
+}
+main [style*="border:1px solid rgba(255,255,255"]{
+  border-color:#cbd5e1 !important;
+}
+
+/* Typography on Light Workspace */
+main h1, main h2, main h4{ color:#090d16 !important; }
+main h3{ color:#0f5c55 !important; }
+main .muted, main .sub, main .small, main .q-note,
+main .bsc-sub, main .bsc-kpi .k-lbl, main .bsc-kpi .k-sub,
+main .bom-model-meta, main .ov-stat-lbl, main .ov-card-desc,
+main .field label, main .bsc-field label,
+main #bb-header-hint, main #an-compat-hint,
+main #bb-cost-preview, main #an-gen-cost-preview{
+  color:#334155 !important;
+}
+main .bsc-kpi .k-val{ color:#090d16 !important; }
+main .bsc-kpi.amber .k-val{ color:#92400e !important; }
+main .bsc-kpi.green .k-val{ color:#065f46 !important; }
+main .bsc-kpi.red .k-val{ color:#991b1b !important; }
+
+/* Tables on Light Workspace */
+main th{
+  background:#e2e8f0 !important;
+  color:#090d16 !important;
+  border-bottom:2px solid #94a3b8 !important;
+  font-weight:700 !important;
+}
+main td{
+  color:#090d16 !important;
+  border-bottom:1px solid #cbd5e1 !important;
+}
+main tbody tr:nth-child(even) td{ background:#f8fafc !important; }
+main tbody tr:hover td{ background:#e0f2fe !important; }
+
+/* Form Inputs / Selects / Textareas on Light Workspace */
+main input[type="text"],
+main input[type="number"],
+main input[type="search"],
+main input[type="password"],
+main input[type="email"],
+main select,
+main textarea,
+main .bom-input,
+main .field select,
+main .bsc-field input,
+main .bsc-field select{
+  background:#ffffff !important;
+  color:#090d16 !important;
+  border:1.5px solid #64748b !important;
+  font-weight:500;
+}
+main input::placeholder,
+main textarea::placeholder{
+  color:#475569 !important;
+  opacity:1 !important;
+}
+
+/* Explicit Dark / Colored Action Buttons & Badges -> Crisp White Text */
+main .btn:not(.sec),
+main button.an-gen-btn,
+main #bb-run-btn,
+main #data-reset-btn,
+main [data-bp-del],
+main button[style*="background:rgba(220,38,38"],
+main button[style*="background:#dc2626"],
+main button[style*="background:linear-gradient(135deg,#0284c7"]{
+  background:#0f766e !important;
+  color:#ffffff !important;
+  border:1px solid #0d5e58 !important;
+  font-weight:700 !important;
+}
+main [data-bp-del],
+main button[style*="background:rgba(220,38,38"],
+main button[style*="background:#dc2626"],
+main #data-reset-btn{
+  background:#b91c1c !important;
+  border-color:#991b1b !important;
+  color:#ffffff !important;
+}
+main .btn.sec,
+main .bsc-mini-btn,
+main .bsc-collapse-btn{
+  background:#0f172a !important;
+  color:#ffffff !important;
+  border:1.5px solid #0f172a !important;
+  font-weight:600 !important;
+}
+main .btn.sec:hover,
+main .bsc-mini-btn:hover,
+main .bsc-collapse-btn:hover{
+  background:#1e293b !important;
+  color:#ffffff !important;
+}
+
+/* Semantic Light Status Badges -> Deep Dark Text */
+main .ver.on{ background:#dcfce7 !important; color:#14532d !important; border:1px solid #86efac !important; }
+main .ver.off{ background:#e2e8f0 !important; color:#1e293b !important; border:1px solid #94a3b8 !important; }
+main .bsc-badge{ background:#e0f2fe !important; color:#0c4a6e !important; border:1px solid #7dd3fc !important; }
+main .bsc-badge.ok{ background:#dcfce7 !important; color:#14532d !important; border:1px solid #86efac !important; }
+main .bsc-badge.warn{ background:#fef3c7 !important; color:#78350f !important; border:1px solid #fcd34d !important; }
+main .bsc-collapsed-summary,
+main #bb-collapsed-summary{
+  background:#fef3c7 !important;
+  color:#78350f !important;
+  border:1px solid #f59e0b !important;
+}
+
+/* RBAC Enterprise & Auth Modal crisp polarity */
+.rbac-lock-banner,
+#rbac-login-modal .rbac-card,
+.ent-subtabs button{
+  font-weight:600;
+}
+.ent-subtabs button.active{
+  background:#0f766e !important;
+  color:#ffffff !important;
+  border-color:#0f766e !important;
+}
+.ent-subtabs button:not(.active){
+  background:#e2e8f0 !important;
+  color:#090d16 !important;
+  border:1px solid #94a3b8 !important;
+}
+#rbac-login-modal > div,
+.modal-card{
+  background:#0f172a !important;
+  color:#f8fafc !important;
+  border:1.5px solid #334155 !important;
+}
+#rbac-login-modal > div label,
+#rbac-login-modal > div h2,
+#rbac-login-modal > div h3,
+#rbac-login-modal > div p,
+#rbac-login-modal > div td,
+#rbac-login-modal > div th{
+  color:#f8fafc !important;
+}
+footer{ color:#334155 !important; font-weight:500; }
+</style>
+
 </head>
 <body>
 <div class="lang-toggle lang-toggle-fixed" id="lang-switch" role="group" aria-label="Language switcher">
@@ -928,10 +1649,10 @@ body.role-hide-prices #bom-add-form {
     <div class="ent-tb-group">
       <span id="ent-tb-user-lbl" style="font-weight:700;color:#f8fafc"></span>
       <span id="ent-tb-role-badge" class="ent-role-badge"></span>
-      <span style="color:#475569">|</span>
-      <label for="ent-tb-client" id="ent-tb-client-lbl" style="color:#94a3b8;font-size:11.5px"></label>
+      <span style="color:#64748b;font-size:18px;margin:0 2px">|</span>
+      <label for="ent-tb-client" id="ent-tb-client-lbl" style="color:#cbd5e1;font-size:15px;font-weight:600"></label>
       <select id="ent-tb-client" class="ent-tb-select"></select>
-      <label for="ent-tb-brand" id="ent-tb-brand-lbl" style="color:#94a3b8;font-size:11.5px"></label>
+      <label for="ent-tb-brand" id="ent-tb-brand-lbl" style="color:#cbd5e1;font-size:15px;font-weight:600"></label>
       <select id="ent-tb-brand" class="ent-tb-select"></select>
     </div>
     <div class="ent-tb-group">
@@ -2476,6 +3197,16 @@ const panels=[...document.querySelectorAll('.panel')];
 window.BOM_VIEW_MODE = 'main';
 function switchTab(target){
   if(target==='pinnacle') target='bom';
+  if(typeof window.isTabAllowedForRole === 'function' && !window.isTabAllowedForRole(target)){
+    const hasUser = window.__entApi && typeof window.__entApi.curUser === 'function' && !!window.__entApi.curUser();
+    if(!hasUser && window.__entApi && typeof window.__entApi.openLoginModal === 'function'){
+      window.__entApi.openLoginModal();
+    } else if(typeof showToast === 'function'){
+      const en = (window.__isEn && window.__isEn());
+      showToast(en ? 'Your current role does not have permission to open this page.' : '目前登入角色無權限檢視此分頁。');
+    }
+    return;
+  }
   const targetBtn=btns.find(x=>x.dataset.tab===target);
   const targetPanel=panels.find(p=>p.id===target);
   if(!targetBtn||!targetPanel) return;
@@ -4104,12 +4835,12 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     // R2: Cassette freehub lock
     const cassettes = matchParts(/CS-|飛輪|CASSETTE/);
     const hubs = matchParts(/FH-|後花鼓|FREEHUB|REAR HUB/);
-    const hasMicroSpline = hasRe(/MICROs*SPLINE|CS-M8100-12|CS-M8200-12|CS-M7100-12|10-45T|10-51T|9-45T/);
+    const hasMicroSpline = hasRe(/MICRO\s*SPLINE|CS-M8100-12|CS-M8200-12|CS-M7100-12|10-45T|10-51T|9-45T/);
     const hasHG8to11 = hasRe(/CS-HG400-8|CS-HG|HG/);
     if (cassettes.length && hubs.length) {
       const hubTxt = hubs.map(txt).join(' ');
-      const hubIsMS = /MICROs*SPLINE/.test(hubTxt);
-      const hubIsHG = /HG/.test(hubTxt) && !hubIsMS;
+      const hubIsMS = /MICRO\s*SPLINE/.test(hubTxt);
+      const hubIsHG = /\bHG\b/.test(hubTxt) && !hubIsMS;
       if (hasMicroSpline && hubIsHG) {
         res.push({ id:'R2', status:'err', msg: en ? 'Conflict: MICRO SPLINE cassette paired with HG rear hub.' : '錯誤：MICRO SPLINE 寬齒比飛輪誤配 HG 後花鼓。' });
       } else if (hasRe(/CS-HG400-8/) && hubIsMS) {
@@ -4122,7 +4853,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     }
 
     // R3: RD cage & 1x vs FD
-    const is1xCrank = hasRe(/FC-U2000-1|1X|1×/);
+    const is1xCrank = hasRe(/FC-U2000-1|\b1X\b|1×/);
     const hasFD = parts.some(p => /前變/.test(String(p.cat || '')) || /^FD-/.test(String(p.no || '').toUpperCase()));
     if (is1xCrank && hasFD) {
       res.push({ id:'R3', status:'err', msg: en ? 'Conflict: 1x crankset paired with a front derailleur.' : '錯誤：單盤（1×）大盤不可搭配前變速器。' });
@@ -4139,8 +4870,8 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const rdParts = parts.filter(p => /後變/.test(String(p.cat || '')) || /^RD-/.test(String(p.no || '').toUpperCase()));
     const getSpd = p => {
       const sp = p.iface && p.iface['速別'];
-      if (sp) { const m = String(sp).match(/(d{1,2})/); if (m) return +m[1]; }
-      const m2 = txt(p).match(/(?:^|[^0-9])(8|9|10|11|12)s*(?:S|SPD|SPEED|速)(?:[^0-9]|$)/);
+      if (sp) { const m = String(sp).match(/(\d{1,2})/); if (m) return +m[1]; }
+      const m2 = txt(p).match(/(?:^|[^0-9])(8|9|10|11|12)\s*(?:S|SPD|SPEED|速)(?:[^0-9]|$)/);
       return m2 ? +m2[1] : null;
     };
     const cSpds = [...new Set(chainParts.map(getSpd).filter(Boolean))];
@@ -4158,7 +4889,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     // R5: BB / Crank spindle lock
     const hasEssaCrank = hasRe(/FC-U2000-1/);
     const hasHT2BB = hasRe(/SM-BBR60|BB-RS501|SM-BB72|BB-RS500|HOLLOWTECH|24MM/);
-    const hasSquareBB = hasRe(/BB-UN101|BB-UN300|SQUAREs*TAPER|方孔/);
+    const hasSquareBB = hasRe(/BB-UN101|BB-UN300|SQUARE\s*TAPER|方孔/);
     if (hasEssaCrank && hasHT2BB) {
       res.push({ id:'R5', status:'err', msg: en ? 'Conflict: ESSA FC-U2000-1 requires Square Taper BB, not Hollowtech II.' : '錯誤：ESSA FC-U2000-1 為方孔軸心，不可搭 24mm Hollowtech II 五通。' });
     } else if (hasEssaCrank && hasSquareBB) {
@@ -4174,10 +4905,10 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     const hasBH59 = parts.some(p => /SM-BH59/i.test(String(p.no || '')) || /SM-BH59/i.test(String((p.iface && p.iface['油管']) || '')));
     const frameParts = parts.filter(p => /車架/.test(String(p.cat || '')));
     const caliperParts = parts.filter(p => /煞車|卡鉗/.test(String(p.cat || '')) || /^BR-/.test(String(p.no || '').toUpperCase()));
-    const hasFMFrame = frameParts.some(p => /平鎖|(FM)|FLATs*MOUNT/.test(txt(p)));
-    const hasPMFrame = frameParts.some(p => /柱式|(PM)|POSTs*MOUNT/.test(txt(p)));
-    const hasPMCaliper = caliperParts.some(p => /BR-MT200|柱式|(PM)|POSTs*MOUNT/.test(txt(p)));
-    const hasFMCaliper = caliperParts.some(p => /BR-RX|平鎖|(FM)|FLATs*MOUNT/.test(txt(p)));
+    const hasFMFrame = frameParts.some(p => /平鎖|\(FM\)|FLAT\s*MOUNT/.test(txt(p)));
+    const hasPMFrame = frameParts.some(p => /柱式|\(PM\)|POST\s*MOUNT/.test(txt(p)));
+    const hasPMCaliper = caliperParts.some(p => /BR-MT200|柱式|\(PM\)|POST\s*MOUNT/.test(txt(p)));
+    const hasFMCaliper = caliperParts.some(p => /BR-RX|平鎖|\(FM\)|FLAT\s*MOUNT/.test(txt(p)));
     if (hasBH90 && hasBH59) {
       res.push({ id:'R6', status:'err', msg: en ? 'Conflict: Mixed SM-BH90 and SM-BH59 hydraulic hoses.' : '錯誤：混用 SM-BH90 與 SM-BH59 油管接頭規格。' });
     } else if (hasPMFrame && hasFMCaliper) {
@@ -4193,7 +4924,7 @@ Object.entries(AN_WEB_IMGS).forEach(([k, url])=>{
     }
 
     // R7: Hub O.L.D. lock
-    const hasQRHub = hasRe(/QC400|QRs*135|QRs*100/);
+    const hasQRHub = hasRe(/QC400|QR\s*135|QR\s*100/);
     const hasThruFrame = frameParts.some(p => /12X142|142X12|12X148|148X12|BOOST/.test(txt(p)));
     const hasBoostHub = hasRe(/TC500.*-B|BOOST|148X12|12X148/);
     const has142Frame = frameParts.some(p => /12X142|142X12/.test(txt(p)));
@@ -9505,7 +10236,8 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
     });
 
     mainEl.appendChild(sec);
-    if(switchToIt || wasActive) activateTab(page.pageId);
+    if(typeof window.applyRoleTabAccess === 'function') window.applyRoleTabAccess();
+    if((switchToIt || wasActive) && (typeof window.isTabAllowedForRole !== 'function' || window.isTabAllowedForRole(page.pageId))) activateTab(page.pageId);
   }
 
   function renderRows(){
@@ -10353,6 +11085,7 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
       const tid = btn.dataset.tab || '';
       const allowed = isTabAllowedForRole(tid, r);
       btn.style.display = allowed ? '' : 'none';
+      btn.classList.toggle('role-hidden', !allowed);
       if(btn.classList.contains('active')){
         activeBtn = btn;
         if(!allowed) activeAllowed = false;
@@ -10367,8 +11100,12 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
         document.querySelectorAll('main .panel').forEach(p => p.classList.toggle('active', p === ovPanel));
       }
     }
+    try {
+      window.dispatchEvent(new CustomEvent('bike-role-change', { detail: { role: r } }));
+    } catch(e){}
   }
   window.isTabAllowedForRole = isTabAllowedForRole;
+  window.getCurrentRoleKey = role;
   window.applyRoleTabAccess = applyRoleTabAccess;
 
   function canEditCore(){ return ['admin','manager','engineer'].includes(role()); }
@@ -11461,6 +12198,246 @@ document.addEventListener('frametubechange', () => { computeAndDraw(); });
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initEnterprise);
   else initEnterprise();
+})();
+</script>
+
+<script>
+(function(){
+
+  function parseRgb(str){
+    if(!str) return null;
+    const m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+    if(!m) return null;
+    return { r:+m[1], g:+m[2], b:+m[3], a:(m[4]===undefined?1:+m[4]) };
+  }
+  function lum(c){
+    const s = [c.r, c.g, c.b].map(v => {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126*s[0] + 0.7152*s[1] + 0.0722*s[2];
+  }
+  function getEffectiveBg(el){
+    let cur = el;
+    while(cur && cur.nodeType === 1){
+      const bg = parseRgb(getComputedStyle(cur).backgroundColor);
+      if(bg && bg.a >= 0.45) return bg;
+      cur = cur.parentElement;
+    }
+    return { r:233, g:238, b:244, a:1 };
+  }
+  function enforcePolarityContrast(){
+    const mainEl = document.querySelector('main');
+    if(!mainEl) return;
+    const targets = mainEl.querySelectorAll('h1,h2,h3,h4,p,span,div,label,td,th,a,b,strong,button');
+    targets.forEach(el => {
+      if(el.closest('svg') || el.tagName === 'SVG') return;
+      let hasText = false;
+      for(let i=0;i<el.childNodes.length;i++){
+        if(el.childNodes[i].nodeType === 3 && el.childNodes[i].textContent.trim()){
+          hasText = true; break;
+        }
+      }
+      if(!hasText) return;
+      const bg = getEffectiveBg(el);
+      const fg = parseRgb(getComputedStyle(el).color);
+      if(!fg) return;
+      const bL = lum(bg), fL = lum(fg);
+      const ratio = (Math.max(bL, fL) + 0.05) / (Math.min(bL, fL) + 0.05);
+      if(ratio >= 4.2) return;
+      if(bL < 0.35){
+        el.style.setProperty('color', '#f8fafc', 'important');
+      } else {
+        el.style.setProperty('color', '#090d16', 'important');
+      }
+    });
+  }
+  let _hcTimer = null;
+  function schedulePolarity(){
+    clearTimeout(_hcTimer);
+    _hcTimer = setTimeout(enforcePolarityContrast, 120);
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(enforcePolarityContrast, 180);
+    const mo = new MutationObserver(schedulePolarity);
+    const mainEl = document.querySelector('main');
+    if(mainEl) mo.observe(mainEl, { childList:true, subtree:true, attributes:true, attributeFilter:['class','style'] });
+  });
+  document.addEventListener('click', (e) => {
+    if(e.target.closest('.tab-btn, button, summary')) schedulePolarity();
+  });
+  document.addEventListener('langchange', schedulePolarity);
+  window.addEventListener('bike-lang-change', schedulePolarity);
+})();
+</script>
+
+<script id="sidebar-shell-js">
+(function(){
+  function isEn(){
+    if(window.__isEn) return window.__isEn();
+    return document.documentElement.lang === 'en';
+  }
+
+  function setupSidebar(){
+    const nav = document.querySelector('nav.tabs');
+    const navWrap = nav && nav.querySelector('.wrap');
+    const mainEl = document.querySelector('main');
+    if(!nav || !navWrap || !mainEl) return;
+    if(document.getElementById('sb-topbar')) return;
+
+    const brand = document.createElement('div');
+    brand.className = 'sb-brand';
+    brand.innerHTML =
+      '<div class="sb-logo">B</div>' +
+      '<div>' +
+        '<div class="sb-brand-title" id="sb-brand-title">智能硬體與自行車</div>' +
+        '<div class="sb-brand-sub" id="sb-brand-sub">OEM / ODM DATABASE</div>' +
+      '</div>';
+
+    const wsCard = document.createElement('div');
+    wsCard.className = 'sb-workspace-card';
+    wsCard.innerHTML =
+      '<div class="sb-ws-name" id="sb-ws-name">製造端工作空間</div>' +
+      '<div class="sb-ws-sub" id="sb-ws-sub">本機環境・即時資料</div>';
+
+    const secLbl = document.createElement('div');
+    secLbl.className = 'sb-section-lbl';
+    secLbl.id = 'sb-sec-lbl';
+    secLbl.textContent = 'WORKSPACE';
+
+    const sbFooter = document.createElement('div');
+    sbFooter.className = 'sb-footer';
+    sbFooter.id = 'sb-footer';
+    sbFooter.innerHTML = '自行車零件與 BOM 資料庫<br>資料僅儲存於目前瀏覽器';
+
+    nav.insertBefore(brand, navWrap);
+    nav.insertBefore(wsCard, navWrap);
+    nav.insertBefore(secLbl, navWrap);
+    nav.appendChild(sbFooter);
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'sb-backdrop';
+    backdrop.id = 'sb-backdrop';
+    document.body.appendChild(backdrop);
+
+    const topbar = document.createElement('header');
+    topbar.className = 'sb-topbar';
+    topbar.id = 'sb-topbar';
+    topbar.innerHTML =
+      '<div class="sb-topbar-left">' +
+        '<button type="button" class="sb-menu-btn" id="sb-menu-btn" aria-label="Menu">☰</button>' +
+        '<div class="sb-breadcrumb" id="sb-breadcrumb">工作空間 / <b>總覽</b></div>' +
+      '</div>' +
+      '<div class="sb-topbar-right" id="sb-topbar-right">' +
+        '<span class="sb-demo-pill" id="sb-status-pill">● 離線工作模式</span>' +
+      '</div>';
+    document.body.insertBefore(topbar, mainEl);
+
+    const langSw = document.getElementById('lang-switch');
+    const tbRight = document.getElementById('sb-topbar-right');
+    if(langSw && tbRight){
+      tbRight.appendChild(langSw);
+    }
+
+    function getRoleWorkspaceMeta(en){
+      const rk = (typeof window.getCurrentRoleKey === 'function') ? window.getCurrentRoleKey() : 'guest';
+      const meta = {
+        admin:    { zh:'系統管理員工作空間', subZh:'完整權限・跨客戶與平台管理',   en:'Admin Workspace',       subEn:'Full access · All clients & hub' },
+        manager:  { zh:'主管審核工作空間',   subZh:'內部檢視・報價與審核權限',     en:'Manager Workspace',     subEn:'Internal · Pricing & approvals' },
+        engineer: { zh:'工程研發工作空間',   subZh:'內部研發・零件／BOM／幾何編輯', en:'Engineer Workspace',    subEn:'R&D · Parts, BOM & geometry' },
+        client:   { zh:'客戶專屬工作空間',   subZh:'僅授權車型・隱藏成本與價格',   en:'Client Workspace',      subEn:'Scoped view · Prices hidden' },
+        supplier: { zh:'供應商工作空間',     subZh:'僅顯示供應商隔離資料',         en:'Supplier Workspace',    subEn:'Scoped supplier catalog only' },
+        guest:    { zh:'訪客瀏覽模式',       subZh:'請登入帳號以解鎖功能',         en:'Guest View',            subEn:'Sign in to unlock modules' }
+      };
+      const m = meta[rk] || meta.guest;
+      return { name: en ? m.en : m.zh, sub: en ? m.subEn : m.subZh, role: rk };
+    }
+
+    function syncShellText(){
+      const en = isEn();
+      const bt = document.getElementById('sb-brand-title');
+      const wn = document.getElementById('sb-ws-name');
+      const ws = document.getElementById('sb-ws-sub');
+      const ft = document.getElementById('sb-footer');
+      const sp = document.getElementById('sb-status-pill');
+      const rm = getRoleWorkspaceMeta(en);
+      if(bt) bt.textContent = en ? 'Bike Parts & BOM' : '智能硬體與自行車';
+      if(wn) wn.textContent = rm.name;
+      if(ws) ws.textContent = rm.sub;
+      if(ft) ft.innerHTML = en
+        ? 'Bike Parts &amp; BOM Database<br>Stored locally in your browser'
+        : '自行車零件與 BOM 資料庫<br>資料僅儲存於目前瀏覽器';
+      if(sp) sp.textContent = en ? '● Offline Mode' : '● 離線工作模式';
+
+      // Re-sync sidebar button visibility whenever shell refreshes
+      if(typeof window.isTabAllowedForRole === 'function'){
+        nav.querySelectorAll('.tab-btn').forEach(btn => {
+          const allowed = window.isTabAllowedForRole(btn.dataset.tab || '', rm.role);
+          btn.style.display = allowed ? '' : 'none';
+          btn.classList.toggle('role-hidden', !allowed);
+        });
+      }
+
+      const activeBtn = nav.querySelector('.tab-btn.active');
+      const curLabel = activeBtn ? activeBtn.textContent.trim() : (en ? 'Overview' : '總覽');
+      const bc = document.getElementById('sb-breadcrumb');
+      if(bc) bc.innerHTML = rm.name + ' / <b>' + curLabel.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])) + '</b>';
+    }
+
+    nav.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if(!btn) return;
+      setTimeout(() => {
+        syncShellText();
+        nav.classList.remove('sb-open');
+        backdrop.classList.remove('open');
+      }, 20);
+    });
+
+    const menuBtn = document.getElementById('sb-menu-btn');
+    if(menuBtn){
+      menuBtn.addEventListener('click', () => {
+        const open = nav.classList.toggle('sb-open');
+        backdrop.classList.toggle('open', open);
+      });
+    }
+    backdrop.addEventListener('click', () => {
+      nav.classList.remove('sb-open');
+      backdrop.classList.remove('open');
+    });
+
+    document.addEventListener('langchange', () => setTimeout(syncShellText, 30));
+    window.addEventListener('bike-lang-change', () => setTimeout(syncShellText, 30));
+    window.addEventListener('bike-role-change', () => syncShellText());
+
+    syncShellText();
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupSidebar);
+  else setupSidebar();
+})();
+</script>
+<script>
+(function(){
+  function syncEntTopbarHeight(){
+    const tb = document.getElementById('ent-topbar');
+    if(!tb) return;
+    const h = Math.ceil(tb.getBoundingClientRect().height || 68);
+    document.documentElement.style.setProperty('--ent-tb-h', h + 'px');
+  }
+  function initSync(){
+    syncEntTopbarHeight();
+    const tb = document.getElementById('ent-topbar');
+    if(tb && typeof ResizeObserver !== 'undefined'){
+      new ResizeObserver(syncEntTopbarHeight).observe(tb);
+    }
+    window.addEventListener('resize', syncEntTopbarHeight);
+    window.addEventListener('load', syncEntTopbarHeight);
+    window.addEventListener('bike-lang-change', syncEntTopbarHeight);
+    document.addEventListener('langchange', syncEntTopbarHeight);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSync);
+  else initSync();
 })();
 </script>
 </body>
